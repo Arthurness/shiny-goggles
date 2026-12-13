@@ -1,0 +1,72 @@
+# DeskPal: a Desktop Mate-style AI companion for Android
+
+A character floats above your other apps, wanders along the bottom of the screen, falls asleep
+when ignored, and chats with you by text or voice using an LLM.
+
+**Status: first scaffold, written without access to an Android toolchain, so it has not been
+compiled or run. Expect to fix a few small compile errors on first sync.**
+
+## What's here
+
+| Piece | File |
+|---|---|
+| Floating overlay + chat UI + drag/tap | `OverlayService.kt` |
+| Wander / stand / sleep behaviour | `character/IdleBehavior.kt` |
+| Character abstraction (Live2D plugs in here) | `character/CharacterView.kt` |
+| Placeholder blob so it runs with no model | `character/PlaceholderCharacterView.kt` |
+| Cloud LLM (Claude Messages API) | `ai/CloudLlmBackend.kt` |
+| On-device LLM (MediaPipe, Gemma `.task`) | `ai/LocalLlmBackend.kt` |
+| Speech-to-text, text-to-speech, lip-sync flap | `voice/VoiceIO.kt` |
+| Persona prompt + `[happy]`-style emotion tags | `Persona.kt` |
+| Settings screen | `MainActivity.kt` |
+
+The model is told to start every reply with an emotion tag. `Persona.parse` turns that into a
+`CharState`, so the character reacts to what it says.
+
+## Run it
+
+1. Open this folder in Android Studio (Gradle 8.7 / JDK 17). Let it sync.
+2. Run on a real device (Android 8+; emulator overlays and speech work poorly).
+3. In the app: grant overlay permission, grant mic/notifications, enter your API key, Start.
+4. Tap the character to open the chat box. Drag to move it. Leave it alone for 90 s and it sleeps.
+
+On-device mode: download a MediaPipe-compatible model (e.g. a Gemma `.task` file), then
+`adb push model.task /sdcard/Android/data/com.example.deskpal/files/model.task`.
+
+## Adding Live2D
+
+Live2D's Cubism SDK needs you to accept its licence on their site, so it can't be bundled here.
+
+1. Download **Cubism SDK for Java** from live2d.com, and check its licence terms for your use
+   (free for small/individual use, paid above a revenue threshold; published apps need the
+   Cubism SDK release licence).
+2. Copy the SDK's `Core` (`live2dcubismcore.aar`/`.so`) and `Framework` sources into the project, and
+   add your model folder (`.model3.json`, `.moc3`, textures, motions) to `app/src/main/assets/`.
+3. Create `Live2DCharacterView : GLSurfaceView, CharacterView` using the SDK's sample
+   renderer (`LAppModel`/`LAppView` in the Demo project). Make it transparent:
+   ```kotlin
+   setEGLContextClientVersion(2)
+   setEGLConfigChooser(8, 8, 8, 8, 16, 0)
+   setZOrderOnTop(true)
+   holder.setFormat(PixelFormat.TRANSLUCENT)
+   ```
+4. Implement the interface:
+   - `setState` -> start a motion group / expression (STAND -> `Idle`, HAPPY -> expression `f01`, etc.;
+     names depend on your model).
+   - `setMouthOpen` -> set parameter `ParamMouthOpenY` each frame.
+   - `setFacingLeft` -> flip the model matrix horizontally.
+   - Optional: drive `ParamAngleX/Y` from drag position for head-follow.
+5. In `OverlayService`, change the `character` field type to `CharacterView` and construct your
+   Live2D view instead of `PlaceholderCharacterView`, adding `character.view` to the layout.
+   (The few `character.setOnTouchListener` calls go on `character.view`.)
+
+## Known rough edges / next steps
+
+- Keyboard over an overlay window can be fussy; `SOFT_INPUT_ADJUST_RESIZE` is set but behaviour
+  varies by device and keyboard.
+- Wandering moves the whole window with `updateViewLayout` at 20 Hz. Fine for a prototype; for smoother
+  motion animate the character inside a full-width, touch-through window instead.
+- API key is stored in plain SharedPreferences. For anything you distribute, route requests through
+  your own server (change `endpoint` in `CloudLlmBackend`).
+- Ideas: persistent memory of past chats, reacting to the foreground app, proactive check-ins via
+  notifications, wake-word, streaming replies.
