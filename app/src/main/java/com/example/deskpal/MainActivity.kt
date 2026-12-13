@@ -9,20 +9,25 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import com.example.deskpal.actions.PalAccessibilityService
 import java.io.File
 
-/** Settings screen: persona, AI backend, model import, permissions, start/stop. */
+/** Settings screen: character, AI backend, abilities, model import, permissions, start/stop. */
 class MainActivity : Activity() {
     private lateinit var s: AppSettings
     private lateinit var modelStatus: TextView
     private lateinit var localPath: EditText
+    private lateinit var controlStatus: TextView
+    private lateinit var memoryStatus: TextView
     private val pickModel = 42
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,17 +35,79 @@ class MainActivity : Activity() {
         s = AppSettings(this)
         val pad = (16 * resources.displayMetrics.density).toInt()
 
-        fun label(t: String) = TextView(this).apply { text = t; setPadding(0, pad, 0, 0) }
-        fun field(hintText: String, value: String, secret: Boolean = false) = EditText(this).apply {
-            hint = hintText
-            setText(value)
-            setSingleLine()
-            if (secret) inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        fun label(t: String, big: Boolean = false) = TextView(this).apply {
+            text = t; setPadding(0, pad, 0, 0); if (big) textSize = 18f
+        }
+        fun field(hintText: String, value: String, secret: Boolean = false, multi: Boolean = false) =
+            EditText(this).apply {
+                hint = hintText
+                setText(value)
+                if (multi) {
+                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                    minLines = 2
+                } else {
+                    setSingleLine()
+                    if (secret) inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                }
+            }
+
+        // ---------- character ----------
+        val name = field("Name", s.name)
+        val gender = field("Gender (girl, boy, non-binary, anything)", s.gender)
+        val personality = field("Personality", s.personality, multi = true)
+        val style = field("How they talk", s.style, multi = true)
+        val bodyColor = field("Body colour (hex, e.g. FFC1D6)", s.bodyColor)
+        val hairColor = field("Hair colour (hex)", s.hairColor)
+        val lookCats = RadioButton(this).apply { text = "Cat ears"; id = 10 }
+        val lookSpiky = RadioButton(this).apply { text = "Short spiky hair"; id = 11 }
+        val lookLong = RadioButton(this).apply { text = "Long hair"; id = 12 }
+        val lookGroup = RadioGroup(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(lookCats); addView(lookSpiky); addView(lookLong)
+            check(10 + s.look.coerceIn(0, 2))
         }
 
-        val name = field("Character name", s.name)
+        val pitchLabel = TextView(this)
+        val pitchBar = SeekBar(this).apply { max = 150; progress = ((s.pitch - 0.5f) * 100).toInt() }
+        pitchBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) { pitchLabel.text = "Voice pitch: %.2f".format(0.5f + p / 100f) }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
+        pitchLabel.text = "Voice pitch: %.2f".format(s.pitch)
+        val rateLabel = TextView(this)
+        val rateBar = SeekBar(this).apply { max = 150; progress = ((s.rate - 0.5f) * 100).toInt() }
+        rateBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) { rateLabel.text = "Speaking speed: %.2f".format(0.5f + p / 100f) }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
+        rateLabel.text = "Speaking speed: %.2f".format(s.rate)
 
-        // 1 = Claude, 2 = on-device, 3 = OpenAI-compatible (Gemini etc.)
+        val templateRow = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            AppSettings.TEMPLATES.forEach { t ->
+                addView(Button(context).apply {
+                    text = "Start from: ${t.label}"
+                    setOnClickListener {
+                        name.setText(t.name); gender.setText(t.gender)
+                        personality.setText(t.personality); style.setText(t.style)
+                        bodyColor.setText(t.body); hairColor.setText(t.hair)
+                        lookGroup.check(10 + t.look)
+                        pitchBar.progress = ((t.pitch - 0.5f) * 100).toInt()
+                        rateBar.progress = ((t.rate - 0.5f) * 100).toInt()
+                    }
+                })
+            }
+        }
+
+        memoryStatus = TextView(this)
+        val forgetBtn = Button(this).apply {
+            text = "Forget everything it remembers about me"
+            setOnClickListener { s.clearMemories(); refreshMemory() }
+        }
+
+        // ---------- AI backend ----------
         val compat = RadioButton(this).apply { text = "Gemini / OpenAI-compatible (free options)"; id = 3 }
         val cloud = RadioButton(this).apply { text = "Claude API (paid)"; id = 1 }
         val local = RadioButton(this).apply { text = "On-device model (offline)"; id = 2 }
@@ -48,7 +115,6 @@ class MainActivity : Activity() {
             addView(compat); addView(cloud); addView(local)
             check(when (s.backend) { "local" -> 2; "cloud" -> 1; else -> 3 })
         }
-
         val compatBase = field("Base URL", s.compatBase)
         val compatKey = field("API key", s.compatKey, secret = true)
         val compatModel = field("Model name", s.compatModel)
@@ -60,7 +126,6 @@ class MainActivity : Activity() {
                 group.check(3)
             }
         }
-
         val apiKey = field("Anthropic API key", s.apiKey, secret = true)
         val model = field("Claude model", s.model)
 
@@ -70,16 +135,40 @@ class MainActivity : Activity() {
             text = "Choose model file (.task)…"
             setOnClickListener {
                 startActivityForResult(
-                    Intent(Intent.ACTION_OPEN_DOCUMENT)
-                        .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("*/*"),
+                    Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),
                     pickModel
                 )
             }
         }
 
+        // ---------- abilities ----------
+        val fullControl = CheckBox(this).apply {
+            text = "Allow full control (tap, scroll, Home/Back, read screen when I ask)"
+            isChecked = s.fullControl
+        }
+        controlStatus = TextView(this)
+        val a11yBtn = Button(this).apply {
+            text = "Open Accessibility settings"
+            setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        }
+        val restrictedBtn = Button(this).apply {
+            text = "Can't switch it on? Open app info"
+            setOnClickListener {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+        }
+
         fun save() {
             s.name = name.text.toString().ifBlank { "Mimi" }
+            s.gender = gender.text.toString().trim()
+            s.personality = personality.text.toString().trim()
+            s.style = style.text.toString().trim()
+            s.bodyColor = bodyColor.text.toString().trim()
+            s.hairColor = hairColor.text.toString().trim()
+            s.look = lookGroup.checkedRadioButtonId - 10
+            s.pitch = 0.5f + pitchBar.progress / 100f
+            s.rate = 0.5f + rateBar.progress / 100f
+            s.fullControl = fullControl.isChecked
             s.compatBase = compatBase.text.toString().trim()
             s.compatKey = compatKey.text.toString().trim()
             s.compatModel = compatModel.text.toString().trim()
@@ -104,7 +193,7 @@ class MainActivity : Activity() {
             }
         }
         val startBtn = Button(this).apply {
-            text = "3. Start companion"
+            text = "3. Start / restart companion"
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     Toast.makeText(this@MainActivity, "Grant the overlay permission first", Toast.LENGTH_LONG).show()
@@ -125,19 +214,43 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad * 2, pad, pad)
             addView(TextView(context).apply { text = "DeskPal"; textSize = 26f })
-            addView(label("Name")); addView(name)
-            addView(label("AI backend")); addView(group)
+
+            addView(label("Character", big = true))
+            addView(templateRow)
+            addView(name); addView(gender); addView(personality); addView(style)
+            addView(label("Look")); addView(lookGroup); addView(bodyColor); addView(hairColor)
+            addView(pitchLabel); addView(pitchBar); addView(rateLabel); addView(rateBar)
+            addView(memoryStatus); addView(forgetBtn)
+
+            addView(label("AI backend", big = true)); addView(group)
             addView(label("Gemini / OpenAI-compatible"))
             addView(geminiPreset); addView(compatBase); addView(compatKey); addView(compatModel)
-            addView(label("Claude"))
-            addView(apiKey); addView(model)
+            addView(label("Claude")); addView(apiKey); addView(model)
             addView(label("On-device model"))
             addView(importBtn); addView(modelStatus); addView(localPath)
-            addView(label("Setup"))
+
+            addView(label("Abilities", big = true))
+            addView(fullControl); addView(controlStatus); addView(a11yBtn); addView(restrictedBtn)
+
+            addView(label("Setup", big = true))
             addView(overlayBtn); addView(micBtn); addView(startBtn); addView(stopBtn)
         }
         setContentView(ScrollView(this).apply { addView(col) })
         refreshModelStatus()
+        refreshMemory()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        controlStatus.text = if (PalAccessibilityService.instance != null) {
+            "Accessibility service: ON"
+        } else {
+            "Accessibility service: OFF. Turn on DeskPal under Accessibility. On Android 13+ you may first need app info > three dots > Allow restricted settings."
+        }
+    }
+
+    private fun refreshMemory() {
+        memoryStatus.text = "Remembers ${s.memories().size} things about you."
     }
 
     private fun refreshModelStatus() {

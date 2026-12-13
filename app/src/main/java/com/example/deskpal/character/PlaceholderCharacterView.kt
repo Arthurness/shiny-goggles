@@ -2,6 +2,7 @@ package com.example.deskpal.character
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -20,12 +21,29 @@ class PlaceholderCharacterView(context: Context) : View(context), CharacterView 
 
     private val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFC1D6.toInt() }
     private val earPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFF9FBE.toInt() }
+    private val hairPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF7A4B8C.toInt() }
+    private var look = 0   // 0 = cat ears, 1 = spiky short hair, 2 = long hair
     private val blush = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x55FF6F91 }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF333333.toInt() }
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xFF333333.toInt(); style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
     }
     private val zPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF5577AA.toInt() }
+
+    fun setBodyColor(c: Int) {
+        bodyPaint.color = c
+        val hsv = FloatArray(3)
+        Color.colorToHSV(c, hsv)
+        hsv[2] *= 0.85f
+        earPaint.color = Color.HSVToColor(hsv)
+        invalidate()
+    }
+
+    fun setLook(look: Int, hairColor: Int) {
+        this.look = look
+        hairPaint.color = hairColor
+        invalidate()
+    }
 
     override fun setState(state: CharState) { this.state = state; invalidate() }
     override fun setFacingLeft(left: Boolean) { facingLeft = left; invalidate() }
@@ -50,8 +68,11 @@ class PlaceholderCharacterView(context: Context) : View(context), CharacterView 
         c.drawLine(w * 0.38f, h * 0.84f, w * 0.38f + swing, h * 0.97f, line)
         c.drawLine(w * 0.62f, h * 0.84f, w * 0.62f - swing, h * 0.97f, line)
 
+        // long hair behind the head
+        if (look == 2) c.drawOval(RectF(w * 0.10f, h * 0.13f + bob, w * 0.90f, h * 0.93f + bob), hairPaint)
+
         // ears
-        for (side in listOf(-1, 1)) {
+        for (side in if (look == 0) listOf(-1, 1) else emptyList<Int>()) {
             val ex = w / 2 + side * w * 0.25f
             val p = Path().apply {
                 moveTo(ex - w * 0.09f, h * 0.24f + bob)
@@ -64,6 +85,24 @@ class PlaceholderCharacterView(context: Context) : View(context), CharacterView 
 
         // body
         c.drawOval(RectF(w * 0.15f, h * 0.17f + bob, w * 0.85f, h * 0.86f + bob), bodyPaint)
+
+        // hair cap / bangs and spikes
+        if (look != 0) {
+            c.drawArc(RectF(w * 0.15f, h * 0.17f + bob, w * 0.85f, h * 0.52f + bob), 180f, 180f, true, hairPaint)
+        }
+        if (look == 1) {
+            for (i in 0..4) {
+                val x0 = w * 0.2f + i * w * 0.12f
+                val tip = h * 0.09f + (i % 2) * h * 0.03f + bob
+                val p = Path().apply {
+                    moveTo(x0, h * 0.27f + bob)
+                    lineTo(x0 + w * 0.06f, tip)
+                    lineTo(x0 + w * 0.12f, h * 0.27f + bob)
+                    close()
+                }
+                c.drawPath(p, hairPaint)
+            }
+        }
 
         // face
         val ey = h * 0.47f + bob

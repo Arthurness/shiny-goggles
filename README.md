@@ -70,3 +70,24 @@ Live2D's Cubism SDK needs you to accept its licence on their site, so it can't b
   your own server (change `endpoint` in `CloudLlmBackend`).
 - Ideas: persistent memory of past chats, reacting to the foreground app, proactive check-ins via
   notifications, wake-word, streaming replies.
+
+## Voice commands, actions and characters (v2)
+
+**Instant commands** (no AI call): "go left", "go right", "stop", "come here", "sleep", "wake up", "faster", "slower".
+
+**AI actions.** The AI can add `[do: ...]` tags to its reply: `open_app`, `open_url`, `take_photo`
+(opens the camera; you press the shutter), `torch_on/off`, `uninstall_app`, and with Full control
+`go_home`, `go_back`, `recents`, `notifications`, `screenshot`, `scroll_up/down`, `tap`, `read_screen`.
+
+Safety rules built in:
+- Uninstalling, tapping on screen and reading the screen always ask you first (Yes/No bubble).
+- Uninstall only opens Android's own confirmation; system apps are refused.
+- The accessibility service refuses to act on Android's installer/permission dialogs.
+- Screen text is never saved to chat history. With a cloud AI it is sent to that provider when you approve a read.
+
+**Full control setup.** Settings > Accessibility > DeskPal > On. On Android 13+ sideloaded apps may first need
+App info > three-dot menu > "Allow restricted settings".
+
+**Characters.** Name, gender, personality, speaking style, hair/body colour, look (cat ears / spiky / long hair),
+voice pitch and speed are all editable. Three starting templates are included. The companion also keeps
+a short memory of facts you tell it (`[remember: ...]`) and the last 30 messages across restarts.
