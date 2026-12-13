@@ -16,10 +16,14 @@ import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import java.io.File
 
-/** Minimal settings screen: persona, AI backend, permissions, start/stop. */
+/** Settings screen: persona, AI backend, model import, permissions, start/stop. */
 class MainActivity : Activity() {
     private lateinit var s: AppSettings
+    private lateinit var modelStatus: TextView
+    private lateinit var localPath: EditText
+    private val pickModel = 42
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,23 +39,54 @@ class MainActivity : Activity() {
         }
 
         val name = field("Character name", s.name)
-        val apiKey = field("Anthropic API key", s.apiKey, secret = true)
-        val model = field("Model", s.model)
-        val localPath = field("Local model path", s.localModelPath)
 
-        val cloud = RadioButton(this).apply { text = "Cloud (Claude API)"; id = 1 }
-        val local = RadioButton(this).apply { text = "On-device (MediaPipe .task model)"; id = 2 }
+        // 1 = Claude, 2 = on-device, 3 = OpenAI-compatible (Gemini etc.)
+        val compat = RadioButton(this).apply { text = "Gemini / OpenAI-compatible (free options)"; id = 3 }
+        val cloud = RadioButton(this).apply { text = "Claude API (paid)"; id = 1 }
+        val local = RadioButton(this).apply { text = "On-device model (offline)"; id = 2 }
         val group = RadioGroup(this).apply {
-            addView(cloud); addView(local)
-            check(if (s.backend == "local") 2 else 1)
+            addView(compat); addView(cloud); addView(local)
+            check(when (s.backend) { "local" -> 2; "cloud" -> 1; else -> 3 })
+        }
+
+        val compatBase = field("Base URL", s.compatBase)
+        val compatKey = field("API key", s.compatKey, secret = true)
+        val compatModel = field("Model name", s.compatModel)
+        val geminiPreset = Button(this).apply {
+            text = "Fill in Gemini settings"
+            setOnClickListener {
+                compatBase.setText(AppSettings.GEMINI_BASE)
+                compatModel.setText(AppSettings.GEMINI_MODEL)
+                group.check(3)
+            }
+        }
+
+        val apiKey = field("Anthropic API key", s.apiKey, secret = true)
+        val model = field("Claude model", s.model)
+
+        localPath = field("Local model path", s.localModelPath)
+        modelStatus = TextView(this)
+        val importBtn = Button(this).apply {
+            text = "Choose model file (.task)…"
+            setOnClickListener {
+                startActivityForResult(
+                    Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("*/*"),
+                    pickModel
+                )
+            }
         }
 
         fun save() {
             s.name = name.text.toString().ifBlank { "Mimi" }
+            s.compatBase = compatBase.text.toString().trim()
+            s.compatKey = compatKey.text.toString().trim()
+            s.compatModel = compatModel.text.toString().trim()
             s.apiKey = apiKey.text.toString().trim()
             s.model = model.text.toString().ifBlank { "claude-haiku-5-5" }
             s.localModelPath = localPath.text.toString().ifBlank { s.defaultLocalModelPath() }
-            s.backend = if (group.checkedRadioButtonId == 2) "local" else "cloud"
+            s.backend = when (group.checkedRadioButtonId) { 2 -> "local"; 1 -> "cloud"; else -> "openai" }
         }
 
         val overlayBtn = Button(this).apply {
@@ -92,10 +127,55 @@ class MainActivity : Activity() {
             addView(TextView(context).apply { text = "DeskPal"; textSize = 26f })
             addView(label("Name")); addView(name)
             addView(label("AI backend")); addView(group)
-            addView(apiKey); addView(model); addView(localPath)
+            addView(label("Gemini / OpenAI-compatible"))
+            addView(geminiPreset); addView(compatBase); addView(compatKey); addView(compatModel)
+            addView(label("Claude"))
+            addView(apiKey); addView(model)
+            addView(label("On-device model"))
+            addView(importBtn); addView(modelStatus); addView(localPath)
             addView(label("Setup"))
             addView(overlayBtn); addView(micBtn); addView(startBtn); addView(stopBtn)
         }
         setContentView(ScrollView(this).apply { addView(col) })
+        refreshModelStatus()
+    }
+
+    private fun refreshModelStatus() {
+        val f = File(s.localModelPath)
+        modelStatus.text = if (f.exists()) {
+            "Model ready: ${f.name} (${f.length() / (1024 * 1024)} MB)"
+        } else {
+            "No model imported yet."
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == pickModel && resultCode == RESULT_OK) data?.data?.let { importModel(it) }
+    }
+
+    /** Copies the chosen file into the app's private storage (no Android/data access needed). */
+    private fun importModel(uri: Uri) {
+        modelStatus.text = "Importing… large files take a minute or two. Keep this screen open."
+        Thread {
+            val dest = File(s.defaultLocalModelPath())
+            val tmp = File(dest.path + ".part")
+            try {
+                val input = contentResolver.openInputStream(uri) ?: throw java.io.IOException("Can't open that file")
+                input.use { i -> tmp.outputStream().use { o -> i.copyTo(o, 1 shl 20) } }
+                if (dest.exists()) dest.delete()
+                if (!tmp.renameTo(dest)) throw java.io.IOException("Couldn't save the model")
+                s.localModelPath = dest.absolutePath
+                runOnUiThread {
+                    localPath.setText(dest.absolutePath)
+                    refreshModelStatus()
+                    Toast.makeText(this, "Model imported. Choose On-device and press Start.", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                tmp.delete()
+                runOnUiThread { modelStatus.text = "Import failed: ${e.message}" }
+            }
+        }.start()
     }
 }
