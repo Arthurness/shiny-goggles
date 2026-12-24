@@ -71,6 +71,16 @@ class AppSettings(private val ctx: Context) {
         get() = p.getFloat("rate", t0.rate)
         set(v) = p.edit().putFloat("rate", v).apply()
 
+    // ---- 3D model ----
+    var animMapping: String
+        get() = str("animMapping", "")
+        set(v) = put("animMapping", v)
+    var yawOffset: Float
+        get() = p.getFloat("yawOffset", 0f)
+        set(v) = p.edit().putFloat("yawOffset", v).apply()
+
+    fun modelFile(): File = File(ctx.filesDir, "character.glb")
+
     // ---- abilities ----
     var fullControl: Boolean
         get() = p.getBoolean("fullControl", false)

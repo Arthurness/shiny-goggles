@@ -91,3 +91,13 @@ App info > three-dot menu > "Allow restricted settings".
 **Characters.** Name, gender, personality, speaking style, hair/body colour, look (cat ears / spiky / long hair),
 voice pitch and speed are all editable. Three starting templates are included. The companion also keeps
 a short memory of facts you tell it (`[remember: ...]`) and the last 30 messages across restarts.
+
+## 3D characters (v3)
+
+Import a `.glb` in the app (Settings > 3D character). It is rendered with Filament and its built-in
+animations are mapped to poses (stand, walk, sleep, talk, happy, sad, surprised) by name, editable in settings.
+- `.obj` is converted to `.glb` on import (grey, geometry only, no animations).
+- FBX/USD and others are not read on the phone. Convert to `.glb` first (Blender, or a free online converter).
+- "Add animations" merges animations from a second `.glb` by matching bone names, so it only works when both files
+  use the same skeleton (e.g. Mixamo). Bone scale/rest-pose differences can still make it look off.
+- If something crashes, the app now shows the last error at the top of its screen with a Copy button.

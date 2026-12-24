@@ -6,6 +6,10 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.InputType
 import android.widget.Button
@@ -19,6 +23,8 @@ import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import com.example.deskpal.actions.PalAccessibilityService
+import com.example.deskpal.character.AnimMapping
+import com.example.deskpal.character.GlbTools
 import java.io.File
 
 /** Settings screen: character, AI backend, abilities, model import, permissions, start/stop. */
@@ -28,10 +34,18 @@ class MainActivity : Activity() {
     private lateinit var localPath: EditText
     private lateinit var controlStatus: TextView
     private lateinit var memoryStatus: TextView
+    private lateinit var modelStatus3d: TextView
+    private lateinit var animMapField: EditText
+    private lateinit var yawField: EditText
+    private lateinit var crashBox: LinearLayout
+    private lateinit var crashText: TextView
     private val pickModel = 42
+    private val pickCharacter = 43
+    private val pickAnimations = 44
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashLog.install(this)
         s = AppSettings(this)
         val pad = (16 * resources.displayMetrics.density).toInt()
 
@@ -158,7 +172,66 @@ class MainActivity : Activity() {
             }
         }
 
+        // ---------- 3D character ----------
+        modelStatus3d = TextView(this)
+        val importCharBtn = Button(this).apply {
+            text = "Choose 3D model (.glb or .obj)…"
+            setOnClickListener {
+                startActivityForResult(
+                    Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),
+                    pickCharacter
+                )
+            }
+        }
+        val addAnimBtn = Button(this).apply {
+            text = "Add animations from another .glb…"
+            setOnClickListener {
+                if (!s.modelFile().exists()) {
+                    Toast.makeText(this@MainActivity, "Choose a 3D model first", Toast.LENGTH_LONG).show()
+                } else {
+                    startActivityForResult(
+                        Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),
+                        pickAnimations
+                    )
+                }
+            }
+        }
+        animMapField = field("Which animation for each pose, e.g. WALK=Walking", s.animMapping, multi = true)
+        yawField = field("Turn model (degrees) if it faces the wrong way", s.yawOffset.toString())
+        val removeModelBtn = Button(this).apply {
+            text = "Go back to the drawn placeholder"
+            setOnClickListener {
+                s.modelFile().delete()
+                s.animMapping = ""
+                animMapField.setText("")
+                refresh3d()
+            }
+        }
+
+        // ---------- last crash ----------
+        crashText = TextView(this).apply { textSize = 11f; setTextIsSelectable(true) }
+        val copyCrash = Button(this).apply {
+            text = "Copy error"
+            setOnClickListener {
+                (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                    .setPrimaryClip(ClipData.newPlainText("DeskPal error", CrashLog.last(this@MainActivity)))
+                Toast.makeText(this@MainActivity, "Copied", Toast.LENGTH_SHORT).show()
+            }
+        }
+        val clearCrash = Button(this).apply {
+            text = "Clear"
+            setOnClickListener { CrashLog.clear(this@MainActivity); refreshCrash() }
+        }
+        crashBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(label("Last error (copy this and send it to get it fixed)", big = true))
+            addView(crashText)
+            addView(LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; addView(copyCrash); addView(clearCrash) })
+        }
+
         fun save() {
+            s.animMapping = animMapField.text.toString().trim()
+            s.yawOffset = yawField.text.toString().trim().toFloatOrNull() ?: 0f
             s.name = name.text.toString().ifBlank { "Mimi" }
             s.gender = gender.text.toString().trim()
             s.personality = personality.text.toString().trim()
@@ -214,6 +287,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad * 2, pad, pad)
             addView(TextView(context).apply { text = "DeskPal"; textSize = 26f })
+            addView(crashBox)
 
             addView(label("Character", big = true))
             addView(templateRow)
@@ -221,6 +295,13 @@ class MainActivity : Activity() {
             addView(label("Look")); addView(lookGroup); addView(bodyColor); addView(hairColor)
             addView(pitchLabel); addView(pitchBar); addView(rateLabel); addView(rateBar)
             addView(memoryStatus); addView(forgetBtn)
+
+            addView(label("3D character (optional)", big = true))
+            addView(TextView(context).apply {
+                text = "Use a .glb file (animations travel inside it). FBX, USD and others can't be loaded on the phone: convert them to .glb first with Blender or a free online converter. .obj works but is grey and has no animations."
+            })
+            addView(importCharBtn); addView(modelStatus3d); addView(addAnimBtn)
+            addView(animMapField); addView(yawField); addView(removeModelBtn)
 
             addView(label("AI backend", big = true)); addView(group)
             addView(label("Gemini / OpenAI-compatible"))
@@ -238,6 +319,8 @@ class MainActivity : Activity() {
         setContentView(ScrollView(this).apply { addView(col) })
         refreshModelStatus()
         refreshMemory()
+        refresh3d()
+        refreshCrash()
     }
 
     override fun onResume() {
@@ -247,6 +330,89 @@ class MainActivity : Activity() {
         } else {
             "Accessibility service: OFF. Turn on DeskPal under Accessibility. On Android 13+ you may first need app info > three dots > Allow restricted settings."
         }
+    }
+
+    private fun refreshCrash() {
+        val t = CrashLog.last(this)
+        crashBox.visibility = if (t.isBlank()) android.view.View.GONE else android.view.View.VISIBLE
+        crashText.text = t
+    }
+
+    private fun refresh3d() {
+        val f = s.modelFile()
+        modelStatus3d.text = if (!f.exists()) {
+            "No 3D model. Using the drawn placeholder."
+        } else {
+            val names = runCatching { GlbTools.animationNames(GlbTools.readJsonOnly(f)) }.getOrDefault(emptyList())
+            "3D model ready (${f.length() / (1024 * 1024)} MB). Animations: " +
+                if (names.isEmpty()) "none" else names.joinToString(", ")
+        }
+    }
+
+    private fun displayName(uri: Uri): String =
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) it.getString(0) else null
+        } ?: uri.lastPathSegment ?: "file"
+
+    private fun importCharacter(uri: Uri) {
+        val name = displayName(uri)
+        val ext = name.substringAfterLast('.', "").lowercase()
+        if (ext != "glb" && ext != "obj") {
+            modelStatus3d.text = "Can't load .$ext directly. Convert it to .glb (Blender or a free online converter) and choose that."
+            return
+        }
+        modelStatus3d.text = "Importing…"
+        Thread {
+            try {
+                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    ?: throw java.io.IOException("Can't open that file")
+                val glb = if (ext == "obj") GlbTools.objToGlb(String(bytes, Charsets.UTF_8)) else bytes
+                val names = GlbTools.animationNames(GlbTools.readGlb(glb).first)   // validates the file
+                s.modelFile().writeBytes(glb)
+                s.animMapping = AnimMapping.format(AnimMapping.auto(names))
+                runOnUiThread {
+                    animMapField.setText(s.animMapping)
+                    refresh3d()
+                    Toast.makeText(this, "Model imported. Press Start to see it.", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Throwable) {
+                runOnUiThread { modelStatus3d.text = "Import failed: ${e.message ?: e.javaClass.simpleName}" }
+            }
+        }.start()
+    }
+
+    private fun importAnimations(uri: Uri) {
+        val name = displayName(uri)
+        if (!name.lowercase().endsWith(".glb")) {
+            modelStatus3d.text = "Animation files must be .glb. Convert FBX or others to .glb first."
+            return
+        }
+        modelStatus3d.text = "Adding animations…"
+        Thread {
+            try {
+                val extra = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    ?: throw java.io.IOException("Can't open that file")
+                val (merged, added) = GlbTools.mergeAnimations(
+                    s.modelFile().readBytes(), extra, name.substringBeforeLast('.')
+                )
+                if (added == 0) {
+                    runOnUiThread { modelStatus3d.text = "No animations matched this character's bones, so nothing was added. The files need the same skeleton (bone names)." }
+                    return@Thread
+                }
+                s.modelFile().writeBytes(merged)
+                val names = GlbTools.animationNames(GlbTools.readGlb(merged).first)
+                val have = AnimMapping.parse(s.animMapping)
+                val full = LinkedHashMap(AnimMapping.auto(names)); full.putAll(have)
+                s.animMapping = AnimMapping.format(full)
+                runOnUiThread {
+                    animMapField.setText(s.animMapping)
+                    refresh3d()
+                    Toast.makeText(this, "Added $added animation(s). Press Start to apply.", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Throwable) {
+                runOnUiThread { modelStatus3d.text = "Adding animations failed: ${e.message ?: e.javaClass.simpleName}" }
+            }
+        }.start()
     }
 
     private fun refreshMemory() {
@@ -265,7 +431,13 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == pickModel && resultCode == RESULT_OK) data?.data?.let { importModel(it) }
+        if (resultCode != RESULT_OK) return
+        val uri = data?.data ?: return
+        when (requestCode) {
+            pickModel -> importModel(uri)
+            pickCharacter -> importCharacter(uri)
+            pickAnimations -> importAnimations(uri)
+        }
     }
 
     /** Copies the chosen file into the app's private storage (no Android/data access needed). */

@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.provider.Settings
+import android.text.InputType
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -31,10 +32,15 @@ import com.example.deskpal.actions.DeviceActions
 import com.example.deskpal.actions.PalAccessibilityService
 import com.example.deskpal.ai.ChatMessage
 import com.example.deskpal.ai.LlmBackend
+import com.example.deskpal.character.AnimMapping
 import com.example.deskpal.character.CharState
+import com.example.deskpal.character.CharacterView
+import com.example.deskpal.character.ModelCharacterView
 import com.example.deskpal.character.IdleBehavior
 import com.example.deskpal.character.PlaceholderCharacterView
 import com.example.deskpal.voice.VoiceIO
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -53,17 +59,28 @@ class OverlayService : Service(), IdleBehavior.Host {
     }
 
     private val handler = Handler(Looper.getMainLooper())
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e ->
+            CrashLog.record(this, e)
+            busy = false
+            if (::idle.isInitialized) idle.paused = chatOpen
+            if (::bubbleScroll.isInitialized) {
+                showBubble("Something went wrong: ${e.javaClass.simpleName}: ${e.message}".take(200), 10_000)
+            }
+        }
+    )
 
     private lateinit var wm: WindowManager
     private lateinit var params: WindowManager.LayoutParams
     private lateinit var root: LinearLayout
     private lateinit var bubble: TextView
+    private lateinit var bubbleScroll: MaxHeightScrollView
     private lateinit var confirmRow: LinearLayout
     private lateinit var confirmText: TextView
     private lateinit var inputRow: LinearLayout
     private lateinit var input: EditText
-    private lateinit var character: PlaceholderCharacterView   // swap for a Live2D CharacterView
+    private lateinit var character: CharacterView
+    private var startupNote: String? = null
     private lateinit var voice: VoiceIO
     private lateinit var idle: IdleBehavior
     private lateinit var settings: AppSettings
@@ -73,13 +90,18 @@ class OverlayService : Service(), IdleBehavior.Host {
     private var chatOpen = false
     private var busy = false
     private var pending: (() -> Unit)? = null
-    private val hideBubble = Runnable { bubble.visibility = View.GONE }
+    private val hideBubble = Runnable { bubbleScroll.visibility = View.GONE }
     private val confirmTimeout = Runnable { cancelPending("Okay, never mind.") }
 
     private val dm get() = resources.displayMetrics
     private fun dp(v: Int) = (v * dm.density).toInt()
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        CrashLog.install(this)
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) { stopSelf(); return START_NOT_STICKY }
@@ -124,20 +146,22 @@ class OverlayService : Service(), IdleBehavior.Host {
         wm = getSystemService(WINDOW_SERVICE) as WindowManager
         history.addAll(settings.loadHistory())
 
-        character = PlaceholderCharacterView(this).apply {
-            setBodyColor(settings.color(settings.bodyColor, 0xFFFFC1D6.toInt()))
-            setLook(settings.look, settings.color(settings.hairColor, 0xFF7A4B8C.toInt()))
-        }
+        character = createCharacter()
         voice = VoiceIO(this) { character.setMouthOpen(it) }
         voice.configure(settings.gender, settings.pitch, settings.rate)
 
         bubble = TextView(this).apply {
-            visibility = View.GONE
             setTextColor(Color.BLACK)
             textSize = 14f
-            maxWidth = dp(230)
+            maxWidth = dp(260)
             setPadding(dp(12), dp(8), dp(12), dp(8))
             background = rounded(Color.WHITE, 14)
+        }
+
+        bubbleScroll = MaxHeightScrollView(this, (dm.heightPixels * 0.35f).toInt()).apply {
+            visibility = View.GONE
+            isVerticalScrollBarEnabled = true
+            addView(bubble)
         }
 
         confirmText = TextView(this).apply { setTextColor(Color.BLACK); textSize = 13f; maxWidth = dp(220) }
@@ -161,9 +185,12 @@ class OverlayService : Service(), IdleBehavior.Host {
         input = EditText(this).apply {
             hint = "Say something…"
             setTextColor(Color.BLACK); setHintTextColor(Color.GRAY)
-            maxLines = 3
+            // Wraps onto several lines (up to 5, then scrolls) instead of running off the side.
+            setRawInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+            setHorizontallyScrolling(false)
+            maxLines = 5
+            isVerticalScrollBarEnabled = true
             imeOptions = EditorInfo.IME_ACTION_SEND
-            setSingleLine()
             setOnEditorActionListener { _, action, _ ->
                 if (action == EditorInfo.IME_ACTION_SEND) { send(text.toString()); true } else false
             }
@@ -173,31 +200,39 @@ class OverlayService : Service(), IdleBehavior.Host {
             setBackgroundColor(Color.TRANSPARENT)
             setOnClickListener { startListening() }
         }
+        val sendBtn = ImageButton(this).apply {
+            setImageResource(android.R.drawable.ic_menu_send)
+            setBackgroundColor(Color.TRANSPARENT)
+            setOnClickListener { send(input.text.toString()) }
+        }
         inputRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             visibility = View.GONE
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(10), dp(2), dp(4), dp(2))
             background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(20).toFloat() }
-            addView(input, LinearLayout.LayoutParams(dp(180), LinearLayout.LayoutParams.WRAP_CONTENT))
+            addView(input, LinearLayout.LayoutParams(dp(200), LinearLayout.LayoutParams.WRAP_CONTENT))
             addView(mic, LinearLayout.LayoutParams(dp(40), dp(40)))
+            addView(sendBtn, LinearLayout.LayoutParams(dp(40), dp(40)))
         }
 
         // Order matters: the character is last so it stays put when the bubble/input grow upward.
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            addView(bubble)
+            addView(bubbleScroll)
             addView(confirmRow)
             addView(inputRow)
-            addView(character, LinearLayout.LayoutParams(dp(140), dp(170)))
+            val big = character is ModelCharacterView
+            addView(character.view, LinearLayout.LayoutParams(dp(if (big) 170 else 140), dp(if (big) 220 else 170)))
         }
 
         params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.BOTTOM or Gravity.START
@@ -206,9 +241,26 @@ class OverlayService : Service(), IdleBehavior.Host {
         }
 
         idle = IdleBehavior(this)
-        character.setOnTouchListener(touchListener())
+        character.view.setOnTouchListener(touchListener())
         wm.addView(root, params)
         idle.start()
+        startupNote?.let { showBubble(it, 8_000) }
+    }
+
+    private fun createCharacter(): CharacterView {
+        val f = settings.modelFile()
+        if (f.exists()) {
+            try {
+                return ModelCharacterView(this, f, AnimMapping.parse(settings.animMapping), settings.yawOffset)
+            } catch (t: Throwable) {
+                CrashLog.record(this, t)
+                startupNote = "I couldn't load the 3D model (${t.javaClass.simpleName}), so I'm using the drawn one."
+            }
+        }
+        return PlaceholderCharacterView(this).apply {
+            setBodyColor(settings.color(settings.bodyColor, 0xFFFFC1D6.toInt()))
+            setLook(settings.look, settings.color(settings.hairColor, 0xFF7A4B8C.toInt()))
+        }
     }
 
     private fun touchListener() = object : View.OnTouchListener {
@@ -281,7 +333,8 @@ class OverlayService : Service(), IdleBehavior.Host {
     private fun showBubble(text: String, hideAfterMs: Long = 0) {
         handler.removeCallbacks(hideBubble)
         bubble.text = text
-        bubble.visibility = View.VISIBLE
+        bubbleScroll.visibility = View.VISIBLE
+        bubbleScroll.scrollTo(0, 0)
         if (hideAfterMs > 0) handler.postDelayed(hideBubble, hideAfterMs)
     }
 
@@ -354,7 +407,10 @@ class OverlayService : Service(), IdleBehavior.Host {
             val canControl = settings.fullControl && PalAccessibilityService.instance != null
             val raw = try {
                 backend.reply(Persona.systemPrompt(settings, canControl), history.toList())
-            } catch (e: Exception) {
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                CrashLog.record(this@OverlayService, e)
                 history.removeAt(history.lastIndex)          // keep roles alternating
                 busy = false
                 idle.paused = chatOpen
@@ -369,13 +425,13 @@ class OverlayService : Service(), IdleBehavior.Host {
             busy = false
 
             character.setState(reply.emotion)
-            if (reply.text.isNotBlank()) showBubble(reply.text) else bubble.visibility = View.GONE
+            if (reply.text.isNotBlank()) showBubble(reply.text) else bubbleScroll.visibility = View.GONE
             reply.actions.forEach { runAction(it, allowFollowUp) }
 
             val done: () -> Unit = {
                 idle.refresh()
                 idle.paused = chatOpen
-                if (reply.text.isNotBlank()) showBubble(reply.text, 6_000)
+                if (reply.text.isNotBlank()) showBubble(reply.text, 6_000L + reply.text.length * 60L)
             }
             if (reply.text.isBlank()) done() else voice.speak(reply.text) { done() }
         }
@@ -459,6 +515,7 @@ class OverlayService : Service(), IdleBehavior.Host {
         handler.removeCallbacksAndMessages(null)
         if (::idle.isInitialized) idle.stop()
         if (::voice.isInitialized) voice.shutdown()
+        if (::character.isInitialized) character.release()
         if (::root.isInitialized) runCatching { wm.removeView(root) }
         running = false
         super.onDestroy()

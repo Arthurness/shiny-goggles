@@ -64,8 +64,8 @@ object Persona {
         }.trim()
     }
 
-    private val actionTag = Regex("\\[(do|remember)\\s*:\\s*([^\\]]*)]", RegexOption.IGNORE_CASE)
-    private val emotionTag = Regex("\\[(happy|sad|surprised|neutral)]", RegexOption.IGNORE_CASE)
+    private val actionTag = Regex("\\[(do|remember)\\s*:\\s*([^\\]]*)\\]", RegexOption.IGNORE_CASE)
+    private val emotionTag = Regex("\\[(happy|sad|surprised|neutral)\\]", RegexOption.IGNORE_CASE)
 
     fun parse(raw: String): Reply {
         val actions = mutableListOf<Action>()

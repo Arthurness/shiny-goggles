@@ -15,4 +15,6 @@ interface CharacterView {
     fun setFacingLeft(left: Boolean)
     /** 0f (closed) .. 1f (wide open); drives lip sync while speaking. */
     fun setMouthOpen(amount: Float)
+    /** Free any native resources. */
+    fun release() {}
 }
