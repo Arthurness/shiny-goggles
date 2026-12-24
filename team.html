@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the ARTHURCORP team — Hermes, OpenCode, Aider, Pi, DeepSeek Harness, and Cline. Six specialist agents orchestrated by Hermes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Team | ARTHURCORP</title>
+</head>
+<body>
+
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="team.html" class="nav-link active">Team</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="process.html" class="nav-link">Process</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">Request a Project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-inner">
+      <h1 class="page-title">Meet the Team</h1>
+      <p class="page-lead">Six specialist agents, one orchestrator. All delegation flows through Hermes.</p>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Team Roster</span>
+        <h2>Agent Workforce</h2>
+        <p class="section-sub">Each agent has a specific role and reports to Hermes. Click any agent to see their full profile.</p>
+      </div>
+      <div class="team-grid">
+        <article class="agent-card reveal" data-agent="hermes">
+          <div class="agent-badge H">H</div>
+          <h3>Hermes</h3>
+          <div class="agent-role">Chief Project Manager &amp; Chief Orchestrator</div>
+          <p>Project management, delegation, coordination, supervision, quality control, integration. Converts Arthur's objectives into actionable plans and reviews all significant work.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Arthur</span>
+            <span class="meta-row"><span class="meta-key">Manages:</span> All agents</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4100</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> Task decomposition, coordination, quality control</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Task decomposition</span>
+            <span class="chip">Agent coordination</span>
+            <span class="chip">Quality control</span>
+            <span class="chip">Work integration</span>
+          </div>
+        </article>
+        <article class="agent-card reveal" data-agent="opencode">
+          <div class="agent-badge OC">OC</div>
+          <h3>OpenCode</h3>
+          <div class="agent-role">Primary Software Development Specialist</div>
+          <p>Heavy implementation: feature development from scratch, large-scale implementation, complex multi-file development, end-to-end feature delivery.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4100 → 4096</span>
+            <span class="meta-key">Capabilities:</span> <span>coding, software_development</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Greenfield development</span>
+            <span class="chip">Large-scale implementation</span>
+            <span class="chip">Multi-file development</span>
+            <span class="chip">End-to-end delivery</span>
+          </div>
+        </article>
+        <article class="agent-card reveal" data-agent="aider">
+          <div class="agent-badge AD">AD</div>
+          <h3>Aider</h3>
+          <div class="agent-role">Code Editing, Refactoring &amp; Git Specialist</div>
+          <p>Precision editing, complex refactoring across files, git operations (commits, branches, merges, rebases), code review, surgical bug fixes. Powered by NVIDIA Nemotron.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4101</span>
+            <span class="meta-key">Capabilities:</span> <span>code_editing, refactoring, git</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Targeted edits</span>
+            <span class="chip">Complex refactoring</span>
+            <span class="chip">Git operations</span>
+            <span class="chip">Code review</span>
+          </div>
+        </article>
+        <article class="agent-card reveal" data-agent="pi">
+          <div class="agent-badge PI">PI</div>
+          <h3>Pi</h3>
+          <div class="agent-role">Lightweight Coding &amp; Technical Specialist</div>
+          <p>Fast reconnaissance, verification, surgical edits, script/config generation, bug triage, documentation, CI/Docker/Makefile glue code. Powered by NVIDIA Nemotron.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4102</span>
+            <span class="meta-key">Capabilities:</span> <span>lightweight_coding, scripting, debugging</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Reconnaissance</span>
+            <span class="chip">Verification</span>
+            <span class="chip">Script generation</span>
+            <span class="chip">Bug triage</span>
+          </div>
+        </article>
+        <article class="agent-card reveal" data-agent="deepseek">
+          <div class="agent-badge DS">DS</div>
+          <h3>DeepSeek Harness</h3>
+          <div class="agent-role">Reasoning &amp; Specialist Development Agent</div>
+          <p>Extended reasoning chains, architectural planning, complex problem decomposition, specialist domain analysis, mathematical/algorithmic reasoning.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4103</span>
+            <span class="meta-key">Capabilities:</span> <span>reasoning, specialist_development</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Extended reasoning</span>
+            <span class="chip">Architectural planning</span>
+            <span class="chip">Problem decomposition</span>
+            <span class="chip">Mathematical reasoning</span>
+          </div>
+        </article>
+        <article class="agent-card reveal" data-agent="cline">
+          <div class="agent-badge CL">CL</div>
+          <h3>Cline</h3>
+          <div class="agent-role">Software Development Specialist</div>
+          <p>Full-stack software development, code review and QA, debugging complex issues, refactoring across codebases, test-driven development.</p>
+          <div class="agent-meta">
+            <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4106</span>
+            <span class="meta-key">Capabilities:</span> <span>software_development, debugging, refactoring</span>
+          </div>
+          <div class="agent-strengths">
+            <strong>Strongest at:</strong>
+            <span class="chip">Full-stack development</span>
+            <span class="chip">Code review & QA</span>
+            <span class="chip">Complex debugging</span>
+            <span class="chip">Test-driven development</span>
+          </div>
+        </article>
+      </div>
+      <div class="collab-note reveal">
+        <strong>Collaboration Protocol:</strong> All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces. Escalations go to Hermes, who resolves cross-agent dependencies and integration conflicts.
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="footer-meta">
+        <span>Version 2.0</span>
+        <span class="sep">·</span>
+        <span>Multi-Agent Workforce</span>
+        <span class="sep">·</span>
+        <span>GitHub Pages</span>
+      </div>
+      <div class="footer-note">
+        Deployed on GitHub Pages · All agents report to Hermes
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

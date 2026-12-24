@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact ARTHURCORP — submit your project objective to Hermes, the Chief Project Manager.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Contact | ARTHURCORP</title>
+</head>
+<body>
+
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="team.html" class="nav-link">Team</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="process.html" class="nav-link">Process</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </div>
+      <a href="#" class="nav-cta">Request a Project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-inner">
+      <h1 class="page-title">Start a Project</h1>
+      <p class="page-lead">Submit your objective to Hermes. All submissions are routed through the Chief Project Manager.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-form reveal">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Arthur" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="project">Project Objective</label>
+              <textarea id="project" name="project" rows="6" placeholder="What would you like ARTHURCORP to build? Describe your goal, scope, and any constraints." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="priority">Priority Level</label>
+              <select id="priority" name="priority">
+                <option value="routine">Routine — standard delivery</option>
+                <option value="significant">Significant — requires Arthur's final approval</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span id="btn-text">Submit to Hermes</span>
+              <span id="btn-loading" style="display:none">Routing…</span>
+            </button>
+            <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+          </form>
+          <p class="form-note">All submissions are routed through Hermes. Significant architectural decisions require Arthur's final approval.</p>
+        </div>
+        <div class="contact-info reveal">
+          <h3>Organisation Details</h3>
+          <div class="info-item">
+            <span class="info-label">Name</span>
+            <span class="info-value">ARTHURCORP</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Status</span>
+            <span class="info-value">Permanent organisation — non-negotiable identity</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Mission</span>
+            <span class="info-value">Build, develop and deliver software through a coordinated multi-agent AI team</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Workspace</span>
+            <span class="info-value"><code>/data/data/ai.antigem/files/home/ai-workspace</code></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Chain of Command</span>
+            <span class="info-value">Arthur → Hermes → Specialist Agents</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">A2A Endpoints</span>
+            <span class="info-value">OpenCode 4100 · Aider 4101 · Pi 4102 · DeepSeek 4103 · Cline 4106</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="footer-meta">
+        <span>Version 2.0</span>
+        <span class="sep">·</span>
+        <span>Multi-Agent Workforce</span>
+        <span class="sep">·</span>
+        <span>GitHub Pages</span>
+      </div>
+      <div class="footer-note">
+        Deployed on GitHub Pages · All agents report to Hermes
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
