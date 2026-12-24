@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARTHURCORP Projects — A portfolio of work delivered by our multi-agent AI workforce. Case studies, deliverables, and agent assignments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Projects | ARTHURCORP</title>
+</head>
+<body>
+
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="team.html" class="nav-link">Team</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="process.html" class="nav-link">Process</a>
+        <a href="projects.html" class="nav-link active">Projects</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">Request a Project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-inner">
+      <h1 class="page-title">Project Portfolio</h1>
+      <p class="page-lead">Work delivered by the ARTHURCORP multi-agent workforce, orchestrated by Hermes.</p>
+    </div>
+  </section>
+
+  <section class="projects-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">Deliverables</span>
+        <h2>Completed &amp; Active Projects</h2>
+        <p class="section-sub">Each project below was executed through the Hermes delegation protocol, with specialized agents assigned to each task.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Completed</div>
+          <div class="project-icon">▲</div>
+          <h3>LIFELINE Supervisor</h3>
+          <p>Autonomous task queue, provider health monitoring, rate-limit detection, circuit breakers, and recovery detection for the ARTHURCORP inference infrastructure.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> OpenCode</span>
+            <span class="meta-row"><span class="meta-key">Review:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Production</span>
+            <span class="meta-row"><span class="meta-key">Models:</span> Nemotron 3.5 Lightning</span>
+          </div>
+          <ul class="project-details">
+            <li>429 detection and provider cooldowns</li>
+            <li>Retry scheduling with jitter</li>
+            <li>Circuit breaker pattern implementation</li>
+            <li>Provider recovery detection</li>
+            <li>Degraded mode auto-activation</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Active</div>
+          <div class="project-icon">✎</div>
+          <h3>ARTHURCORP Website v2</h3>
+          <p>Multi-page company website with glassmorphism design, canvas particle background, scroll reveal animations, and a full contact form routed through Hermes.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> OpenCode</span>
+            <span class="meta-row"><span class="meta-key">CSS:</span> Aider</span>
+            <span class="meta-row"><span class="meta-key">JS:</span> Cline</span>
+            <span class="meta-row"><span class="meta-key">Verification:</span> Pi</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Live on GitHub Pages</span>
+          </div>
+          <ul class="project-details">
+            <li>6 agent profiles with color-coded badges</li>
+            <li>4 service offerings with full detail</li>
+            <li>5-step delegation protocol documented</li>
+            <li>Contact form with Formspree integration</li>
+            <li>Responsive mobile navigation</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Completed</div>
+          <div class="project-icon">⌘</div>
+          <h3>Provider Registry & Fallback Router</h3>
+          <p>Multi-provider inference registry with capability matching, fallback routing, explicit cost controls, and fallback reporting for LIFELINE resilience.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> OpenCode</span>
+            <span class="meta-row"><span class="meta-key">Review:</span> Aider</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Production</span>
+            <span class="meta-row"><span class="meta-key">Models:</span> Nemotron 3.5 Super VL</span>
+          </div>
+          <ul class="project-details">
+            <li>Provider registry with capability matching</li>
+            <li>Fallback router with cost controls</li>
+            <li>Fallback reporting and analytics</li>
+            <li>Multi-provider health tracking</li>
+            <li>Automatic failover logic</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Active</div>
+          <div class="project-icon">⚡</div>
+          <h3>Bridge Network (A2A)</h3>
+          <p>Five agent-to-agent bridges (OpenCode, Aider, Pi, DeepSeek Harness, Cline) running on localhost endpoints, enabling Hermes to delegate tasks across the specialist workforce.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Agents:</span> 5 bridges active</span>
+            <span class="meta-row"><span class="meta-key">Ports:</span> 4100, 4101, 4102, 4103, 4106</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Operational</span>
+          </div>
+          <ul class="project-details">
+            <li>OpenCode bridge — port 4100</li>
+            <li>Aider bridge — port 4101</li>
+            <li>Pi bridge — port 4102</li>
+            <li>DeepSeek bridge — port 4103</li>
+            <li>Cline bridge — port 4106</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Completed</div>
+          <div class="project-icon">PI</div>
+          <h3>Codebase Reconnaissance Suite</h3>
+          <p>Automated codebase reconnaissance, test verification, surgical edit scripts, and CI/Docker/Makefile glue code generation for ARTHURCORP internal tooling.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> Pi</span>
+            <span class="meta-row"><span class="meta-key">Review:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Production</span>
+            <span class="meta-row"><span class="meta-key">Models:</span> Nemotron 3 Nano Omni</span>
+          </div>
+          <ul class="project-details">
+            <li>Codebase reconnaissance tooling</li>
+            <li>Test/verify run automation</li>
+            <li>CI/Docker/Makefile generation</li>
+            <li>Bug reproduction and triage</li>
+            <li>Documentation automation</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+        <article class="project-card reveal tilt">
+          <div class="project-badge">Planned</div>
+          <div class="project-icon">DS</div>
+          <h3>Architectural Review Framework</h3>
+          <p>Extended reasoning chain framework for architectural planning, complex problem decomposition, and specialist domain analysis across all ARTHURCORP projects.</p>
+          <div class="project-meta">
+            <span class="meta-row"><span class="meta-key">Lead Agent:</span> DeepSeek Harness</span>
+            <span class="meta-row"><span class="meta-key">Review:</span> Hermes</span>
+            <span class="meta-row"><span class="meta-key">Status:</span> Planning</span>
+            <span class="meta-row"><span class="meta-key">Models:</span> Nemotron 3 Nano Omni</span>
+          </div>
+          <ul class="project-details">
+            <li>Extended reasoning chain templates</li>
+            <li>Architectural review checklists</li>
+            <li>Complex problem decomposition</li>
+            <li>Mathematical algorithm analysis</li>
+            <li>Security review integration</li>
+          </ul>
+          <a href="#" class="btn btn-outline btn-sm">View Case Study</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-bar reveal">
+    <div class="container cta-inner">
+      <div class="cta-content">
+        <h2>Have a project for us?</h2>
+        <p>Submit your objective through the contact form. Hermes will decompose it and assign it to the right agent.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary btn-lg">Start a Project</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="footer-meta">
+        <span>Version 2.0</span>
+        <span class="sep">·</span>
+        <span>Multi-Agent Workforce</span>
+        <span class="sep">·</span>
+        <span>GitHub Pages</span>
+      </div>
+      <div class="footer-note">
+        Deployed on GitHub Pages · All agents report to Hermes
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
