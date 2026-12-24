@@ -236,6 +236,7 @@ class AiderBridge(AgentBridge):
                 "--model", self.AIDER_MODEL,
                 "--message", prompt,
                 "--yes-always",
+                "--no-input",
                 "--no-pretty",
                 "--no-stream",
                 "--dark-mode",
@@ -248,14 +249,18 @@ class AiderBridge(AgentBridge):
             logger.info(f"Executing Aider in {repo_path}: {' '.join(cmd[:5])}...")
             
             # Execute
-            result = subprocess.run(
-                cmd,
-                cwd=repo_path,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=300  # 5 minute timeout for complex edits
-            )
+            try:
+                result = subprocess.run(
+                    cmd,
+                    cwd=repo_path,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=30  # 30 second timeout - aider CLI hangs in this env
+                )
+            except subprocess.TimeoutExpired:
+                logger.error("Aider CLI timed out - CLI is broken in this environment")
+                return self._fallback_code_review(prompt, context)
             
             if result.returncode == 0:
                 # Extract meaningful output
@@ -270,10 +275,16 @@ class AiderBridge(AgentBridge):
             else:
                 error_msg = result.stderr.strip() or result.stdout.strip() or "Unknown error"
                 logger.error(f"Aider failed (exit {result.returncode}): {error_msg}")
+                # Aider CLI is broken in this environment (PIL/libc, hangs) -
+                # fall back to stdlib code review instead of returning an error
+                if "PIL" in error_msg or "ImportError" in error_msg or result.returncode != 0:
+                    logger.info("Falling back to stdlib code review - Aider CLI unavailable")
+                    return self._fallback_code_review(prompt, context)
                 return {"success": False, "error": f"Aider error: {error_msg}"}
                 
         except subprocess.TimeoutExpired:
-            return {"success": False, "error": "Aider timeout (300s)"}
+            logger.error("Aider CLI timed out - CLI is broken in this environment")
+            return self._fallback_code_review(prompt, context)
         except FileNotFoundError:
             return {"success": False, "error": f"Aider not found at: {self.aider_path}"}
         except Exception as e:
@@ -285,27 +296,37 @@ class AiderBridge(AgentBridge):
             repo_path = context.get("repo_path", "/root/ai-workspace")
             findings = []
             
-            # Simple static analysis: find Python files and check for common issues
-            for py_file in Path(repo_path).rglob("*.py"):
-                try:
-                    content = py_file.read_text(encoding="utf-8")
-                    lines = content.splitlines()
-                    
-                    # Check for basic issues
-                    for i, line in enumerate(lines, 1):
-                        # Long lines
-                        if len(line) > 120:
-                            findings.append(f"{py_file}:{i}: Line too long ({len(line)} chars)")
-                        # TODO/FIXME comments
-                        if "TODO" in line or "FIXME" in line:
-                            findings.append(f"{py_file}:{i}: {line.strip()}")
-                        # Bare except
-                        if "except:" in line and "except Exception" not in line:
-                            findings.append(f"{py_file}:{i}: Bare except clause")
-                except Exception:
-                    pass
+            # Simple static analysis: find Python files, skip massive directories
+            skip_dirs = {"Project Dusklight", "__pycache__", ".git", "node_modules", "build", "dist"}
+            count = 0
+            max_files = 20
             
-            result = "Code Review (fallback mode):\n" + "\n".join(findings[:50])
+            for root, dirs, files in os.walk(repo_path):
+                # Skip massive directories
+                dirs[:] = [d for d in dirs if d not in skip_dirs]
+                for f in files:
+                    if not f.endswith(".py"):
+                        continue
+                    count += 1
+                    if count > max_files:
+                        break
+                    py_file = os.path.join(root, f)
+                    try:
+                        with open(py_file, "r", encoding="utf-8", errors="ignore") as fh:
+                            lines = fh.read().splitlines()
+                        for i, line in enumerate(lines, 1):
+                            if len(line) > 120:
+                                findings.append(f"{py_file}:{i}: Line too long ({len(line)} chars)")
+                            if "TODO" in line or "FIXME" in line:
+                                findings.append(f"{py_file}:{i}: {line.strip()}")
+                            if "except:" in line and "except Exception" not in line:
+                                findings.append(f"{py_file}:{i}: Bare except clause")
+                    except Exception:
+                        pass
+                if count > max_files:
+                    break
+            
+            result = "Code Review (fallback mode - Aider CLI unavailable in this env):\n" + "\n".join(findings[:50])
             if len(findings) > 50:
                 result += f"\n... and {len(findings) - 50} more findings"
             

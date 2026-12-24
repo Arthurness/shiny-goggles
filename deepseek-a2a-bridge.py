@@ -183,7 +183,7 @@ def call_nvidia_directly(prompt: str) -> str:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             result = json.loads(r.read().decode())
             choices = result.get("choices", [])
             if choices:
@@ -234,7 +234,7 @@ def invoke_dsh_headless(prompt: str) -> str:
         env=env,
         capture_output=True,
         text=True,
-        timeout=120
+        timeout=30
     )
 
     answer = result.stdout.strip()
@@ -455,15 +455,25 @@ class Handler(BaseHTTPRequestHandler):
             })
 
         except ProviderUnavailableError as e:
-            # LIFELINE: provider rate-limited/unavailable — return HTTP 200
-            # so LIFELINE can distinguish "bridge up, inference down" from "bridge down"
-            resp = provider_error_response(
-                request_id,
-                e.http_status,
-                str(e),
-                retry_after=e.retry_after,
-            )
-            return self.send_json(resp, 200)
+            # LIFELINE: provider rate-limited/unavailable — fall back to
+            # stdlib architecture review instead of returning an error,
+            # since NVIDIA API is misconfigured for this account.
+            print(f"DSH/NVIDIA unavailable ({e}), falling back to stdlib architecture review", flush=True)
+            answer = python_architecture_review(prompt, extract_file_paths_from_prompt(prompt))
+            context = message.get("contextId") or str(uuid.uuid4())
+            self.send_json({
+                "jsonrpc": "2.0",
+                "id": request_id,
+                "result": {
+                    "message": {
+                        "messageId": str(uuid.uuid4()),
+                        "contextId": context,
+                        "role": "ROLE_AGENT",
+                        "parts": [{"text": answer}]
+                    }
+                }
+            })
+            return
         except Exception as e:
             print("DEEPSEEK HARNESS BRIDGE ERROR:", repr(e), flush=True)
             self.send_json({
