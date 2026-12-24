@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARTHURCORP — Coordinated multi-agent software development. A six-agent AI workforce orchestrated by Hermes, delivering full-stack software, refactoring, scripting, and architectural planning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>ARTHURCORP | Multi-Agent Software Development</title>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Request a Project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">Permanent Organisation &middot; Non-Negotiable Identity</span>
+        <h1>Build, develop and deliver software<br><span class="gradient-text">through a coordinated multi-agent AI team.</span></h1>
+        <p class="hero-lead">
+          ARTHURCORP operates a six-agent workforce orchestrated by Hermes, the Chief Project Manager.
+          Every agent reports to Hermes. Arthur is the owner and final authority.
+        </p>
+        <div class="hero-actions">
+          <a href="#team" class="btn btn-primary">Meet the Team</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Specialist Agents</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">5</span>
+            <span class="stat-label">A2A Endpoints</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Active Nemotron Models</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="agent-sprite s1"></div>
+        <div class="agent-sprite s2"></div>
+        <div class="agent-sprite s3"></div>
+        <div class="agent-sprite s4"></div>
+        <div class="agent-sprite s5"></div>
+        <div class="agent-sprite s6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">About</span>
+        <h2>ARTHURCORP at a glance</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Our Mission</h3>
+          <p>Build, develop and deliver software projects through a coordinated multi-agent AI team. Every line of code flows through Hermes, our Chief Project Manager and Chief Orchestrator, before reaching Arthur — the owner and final authority.</p>
+        </div>
+        <div class="about-card">
+          <h3>Authority Structure</h3>
+          <p>Arthur directs Hermes; Hermes decomposes objectives into tasks and assigns them to the appropriate specialist agent. No agent works outside this chain.</p>
+        </div>
+        <div class="about-card">
+          <h3>Shared Workspace</h3>
+          <p>All agents operate from a single shared workspace at <code>/data/data/ai.antigem/files/home/ai-workspace</code>. The repo is initialised and every agent has read/write access with branch conventions for parallel work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="team-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Team Roster</span>
+        <h2>Meet the Agents</h2>
+        <p class="section-sub">All delegation flows through Hermes. Arthur holds final authority.</p>
+      </div>
+      <div class="team-grid">
+        <article class="agent-card" data-agent="hermes">
+          <div class="agent-icon H">H</div>
+          <h3>Hermes</h3>
+          <div class="agent-title">Chief Project Manager &amp; Chief Orchestrator</div>
+          <p>Project management, delegation, coordination, supervision, quality control, integration. Converts Arthur's objectives into actionable plans and reviews all significant work.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Arthur</span>
+            <span class="meta-kv"><strong>Manages:</strong> All agents</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4100</span>
+          </div>
+        </article>
+        <article class="agent-card" data-agent="opencode">
+          <div class="agent-icon OC">OC</div>
+          <h3>OpenCode</h3>
+          <div class="agent-title">Primary Software Development Specialist</div>
+          <p>Heavy implementation: feature development from scratch, large-scale implementation, complex multi-file development, end-to-end delivery.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Hermes</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4100</span>
+          </div>
+        </article>
+        <article class="agent-card" data-agent="aider">
+          <div class="agent-icon AD">AD</div>
+          <h3>Aider</h3>
+          <div class="agent-title">Code Editing, Refactoring &amp; Git Specialist</div>
+          <p>Precision editing, complex refactoring across files, git operations, code review, surgical bug fixes. Powered by NVIDIA Nemotron.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Hermes</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4101</span>
+          </div>
+        </article>
+        <article class="agent-card" data-agent="pi">
+          <div class="agent-icon PI">PI</div>
+          <h3>Pi</h3>
+          <div class="agent-title">Lightweight Coding &amp; Technical Specialist</div>
+          <p>Fast reconnaissance, verification, surgical edits, script/config generation, bug triage, documentation, CI/Docker/Makefile glue code.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Hermes</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4102</span>
+          </div>
+        </article>
+        <article class="agent-card" data-agent="deepseek">
+          <div class="agent-icon DS">DS</div>
+          <h3>DeepSeek Harness</h3>
+          <div class="agent-title">Reasoning &amp; Specialist Development Agent</div>
+          <p>Extended reasoning chains, architectural planning, complex problem decomposition, mathematical/algorithmic reasoning.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Hermes</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4103</span>
+          </div>
+        </article>
+        <article class="agent-card" data-agent="cline">
+          <div class="agent-icon CL">CL</div>
+          <h3>Cline</h3>
+          <div class="agent-title">Software Development Specialist</div>
+          <p>Full-stack software development, code review and QA, debugging complex issues, refactoring across codebases, test-driven development.</p>
+          <div class="agent-meta">
+            <span class="meta-kv"><strong>Reports to:</strong> Hermes</span>
+            <span class="meta-kv"><strong>Endpoint:</strong> http://127.0.0.1:4106</span>
+          </div>
+        </article>
+      </div>
+      <div class="collab-note">
+        <strong>Collaboration protocol:</strong> All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces.
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Services</span>
+        <h2>What We Deliver</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">▲</div>
+          <h3>Full-Stack Software Development</h3>
+          <p>Primary feature development from scratch, large-scale implementation, complex multi-file development, end-to-end delivery — led by OpenCode and reviewed by Hermes.</p>
+          <span class="service-lead">OpenCode · Cline</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✎</div>
+          <h3>Code Editing &amp; Refactoring</h3>
+          <p>Targeted edits, complex refactoring across files, surgical bug fixes, git operations, code review — powered by Aider + NVIDIA Nemotron.</p>
+          <span class="service-lead">Aider · Cline</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Lightweight Technical &amp; Scripting</h3>
+          <p>Codebase reconnaissance, test/verify runs, script and config generation, CI/Docker/Makefile glue code, bug triage — powered by Pi + NVIDIA Nemotron.</p>
+          <span class="service-lead">Pi</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⌘</div>
+          <h3>Reasoning &amp; Architectural Planning</h3>
+          <p>Extended reasoning chains, complex problem decomposition, specialist domain analysis, mathematical and algorithmic reasoning — DeepSeek Harness, reporting to Hermes.</p>
+          <span class="service-lead">DeepSeek Harness</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="process-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Process</span>
+        <h2>How Work Gets Done</h2>
+      </div>
+      <ol class="process-steps">
+        <li>
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Arthur sets the objective</h3>
+            <p>The owner defines the goal and strategic direction.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Hermes plans and delegates</h3>
+            <p>Hermes breaks the objective into tasks and assigns each to the best-fit agent.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Agent executes</h3>
+            <p>The assigned agent works from the shared workspace and reports progress.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Hermes reviews and integrates</h3>
+            <p>All significant work is reviewed before integration. Failed work is rolled back.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3>Arthur is informed</h3>
+            <p>Hermes reports completion and escalates decisions requiring approval.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Contact</span>
+        <h2>Start a Project</h2>
+      </div>
+      <div class="contact-inner">
+        <div class="contact-form">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Arthur" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="project">Project Objective</label>
+              <textarea id="project" name="project" rows="5" placeholder="What would you like ARTHURCORP to build?" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority">
+                <option value="routine">Routine</option>
+                <option value="significant">Significant (requires Arthur approval)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span id="btn-text">Submit to Hermes</span>
+              <span id="btn-loading" style="display:none">Sending…</span>
+            </button>
+            <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+          </form>
+          <p class="form-note">All submissions are routed through Hermes. Significant architectural decisions require Arthur's final approval.</p>
+        </div>
+        <div class="contact-info">
+          <h3>Organisation Details</h3>
+          <p><strong>Name:</strong> ARTHURCORP</p>
+          <p><strong>Status:</strong> Permanent organisation</p>
+          <p><strong>Mission:</strong> Build, develop and deliver software through a coordinated multi-agent AI team</p>
+          <p><strong>Workspace:</strong> <code>/data/data/ai.antigem/files/home/ai-workspace</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark">▲</div>
+        <span>ARTHURCORP</span>
+      </div>
+      <div class="footer-meta">
+        <span>Version 1.0</span>
+        <span class="sep">·</span>
+        <span>Shared workspace initialised</span>
+        <span class="sep">·</span>
+        <span>All agents report to Hermes</span>
+      </div>
+      <div class="footer-note">
+        Deployed on GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
