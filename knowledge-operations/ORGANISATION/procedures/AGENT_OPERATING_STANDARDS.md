@@ -123,13 +123,33 @@ Agents must not disable or bypass the sentinel.
 
 ---
 
-## 8. Compliance Check
+## 8. Compliance Check & Enforcement
 
-Run the standards checker to verify an agent or project complies:
+Run the standards checker to verify compliance:
 
 ```
 python3 knowledge-operations/SCRIPTS/agent_standards_check.py
 ```
+
+### Enforcement Gate (mandatory before any agent work)
+
+Hermes runs the enforcement gate BEFORE delegating to any specialist agent:
+
+```
+python3 knowledge-operations/SCRIPTS/enforce_standards.py --project <name> --agent <name>
+```
+
+- Exit code `0` = gate passed — agent may proceed
+- Exit code `1` = gate blocked — agent must NOT proceed until violations are fixed
+
+The gate checks:
+- Project uses the scaffold (standard subfolders + PROJECT_PLAN.md + README.md)
+- All required templates exist
+- Infrastructure files (scaffold, dashboard generator, PROJECT_MEMORY.md, standards doc) exist
+- Gate decisions are logged to `knowledge-operations/AUDIT_LOGS/enforcement_gate.log`
+
+If the gate returns 1, Hermes reports the violations to Arthur and does not delegate
+until they are resolved.
 
 ---
 

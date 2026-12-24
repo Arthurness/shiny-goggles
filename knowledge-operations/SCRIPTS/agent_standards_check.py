@@ -38,6 +38,7 @@ REQUIRED_TEMPLATES = [
     "runbook_template.md",
     "code_review_template.md",
     "retrospective_template.md",
+    "handover_record_template.md",
 ]
 
 

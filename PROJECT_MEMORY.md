@@ -238,6 +238,13 @@
 || 36 | **Expand all knowledge templates + add 5 new templates** | ✅ DONE | Hermes | 2026-12-24 ||
 || 37 | **Add project scaffolder script** | ✅ DONE | Hermes | 2026-12-24 ||
 || 38 | **Regenerate PROJECT_DASHBOARD.md** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 39 | **Create Resilience Sentinel / backup agent** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 40 | **Create Agent Operating Standards** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 41 | **Create Agent Standards Compliance Checker** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 42 | **Create Enforcement Gate (blocks non-compliant agents)** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 43 | **Create Handover Record Template (agent-to-agent collaboration)** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 44 | **Create Agent Collaboration Matrix** | ✅ DONE | Hermes | 2026-12-24 ||
+|| 45 | **Expand all knowledge templates (12 total incl. handover)** | ✅ DONE | Hermes | 2026-12-24 ||
 ||| **PROJECT ZERO STAGE 1b: Agent Memory Loader** | ✅ COMPLETE | Hermes | agent_memory_loader.py, test suite (97 tests passed) |
 |||| **PROJECT ZERO STAGE 1c: Audit Command** | ✅ COMPLETE | Hermes | arthurcorp-memory-audit (30/32 checks pass, 2 warnings) |
 |||| **PROJECT DUSKLIGHT — Adreno GPU geometry fix** | ✅ COMPLETE | Hermes | WGSL storage texture formats fixed; gfx.cpp surface format selection improved; WebGPU uncaptured error callback added |

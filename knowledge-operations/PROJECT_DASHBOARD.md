@@ -1,6 +1,6 @@
 # ARTHURCORP Knowledge Operations Dashboard
-**Generated**: 2026-12-24 18:47:53
-**Total Tracked Files**: 316
+**Generated**: 2026-12-24 18:54:34
+**Total Tracked Files**: 318
 
 ## PROJECTS (295 files)
 | File | Modified | Size (bytes) |
@@ -40,9 +40,10 @@
 ## ARCHIVE (0 files)
 *No entries found.*
 
-## TEMPLATES (11 files)
+## TEMPLATES (12 files)
 | File | Modified | Size (bytes) |
 |---|---|---|
+| `TEMPLATES/handover_record_template.md` | 2026-12-24 18:53:32 | 1681 |
 | `TEMPLATES/meeting_record_template.md` | 2026-12-24 18:30:20 | 1034 |
 | `TEMPLATES/code_review_template.md` | 2026-12-24 18:30:19 | 1454 |
 | `TEMPLATES/runbook_template.md` | 2026-12-24 18:30:19 | 1469 |
@@ -52,16 +53,16 @@
 | `TEMPLATES/technical_architecture_template.md` | 2026-12-24 18:29:26 | 1373 |
 | `TEMPLATES/document_template.md` | 2026-12-24 18:29:25 | 1300 |
 | `TEMPLATES/audit_log_template.md` | 2026-12-24 18:29:25 | 1085 |
-| `TEMPLATES/decision_record_template.md` | 2026-12-24 18:29:25 | 1179 |
 
-*...and 1 more files.*
+*...and 2 more files.*
 
 
-## SCRIPTS (6 files)
+## SCRIPTS (7 files)
 | File | Modified | Size (bytes) |
 |---|---|---|
+| `SCRIPTS/agent_standards_check.py` | 2026-12-24 18:53:50 | 4197 |
+| `SCRIPTS/enforce_standards.py` | 2026-12-24 18:53:49 | 6419 |
 | `SCRIPTS/resilience_sentinel.py` | 2026-12-24 18:46:24 | 9874 |
-| `SCRIPTS/agent_standards_check.py` | 2026-12-24 18:45:49 | 4162 |
 | `SCRIPTS/scaffold_project.py` | 2026-12-24 18:30:46 | 3800 |
 | `SCRIPTS/generate_dashboard.py` | 2026-12-24 13:46:50 | 2522 |
 | `SCRIPTS/discovery_results.json` | 2026-12-15 10:29:33 | 0 |
