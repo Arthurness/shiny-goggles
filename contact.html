@@ -36,6 +36,10 @@
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="theme-icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -104,6 +108,71 @@
           <div class="info-item">
             <span class="info-label">A2A Endpoints</span>
             <span class="info-value">OpenCode 4100 · Aider 4101 · Pi 4102 · DeepSeek 4103 · Cline 4106</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section reveal">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>How does ARTHURCORP work?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>ARTHURCORP is a coordinated multi-agent AI workforce. Arthur (the owner) sets objectives, Hermes (the Chief Project Manager) decomposes them into tasks, and specialist agents (OpenCode, Aider, Pi, DeepSeek, Cline) execute them. All delegation flows through Hermes.</p>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>What models power the agents?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>The workforce runs on NVIDIA Nemotron models: Nemotron 3.5 Super VL 120B-A12B for complex reasoning, Nemotron 3.5 Lightning 30B-A3B for fast responses, and Nemotron 3 Nano Omni 30B-A3B for technical analysis.</p>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>How do I submit a project?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>Use the contact form to send your project objective. It's routed directly to Hermes, who will decompose it into scoped tasks and assign them to the best-fit agent based on capabilities and availability.</p>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>Who has final authority?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>Arthur is the owner and primary decision-maker. Organisational identity, project direction, strategic decisions, and significant architectural changes require Arthur's approval. Hermes manages routine operational decisions within scope.</p>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>Can agents work independently?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>No. All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces. Escalations go to Hermes, who resolves cross-agent dependencies and integration conflicts.</p>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-question">
+            <h3>Is the website open source?</h3>
+            <button class="faq-toggle" aria-expanded="false">▼</button>
+          </div>
+          <div class="faq-answer">
+            <p>The ARTHURCORP website is deployed on GitHub Pages and the source is available in the Arthurcorp repository. It's a static HTML/CSS/JS site with no build step or framework dependencies.</p>
           </div>
         </div>
       </div>

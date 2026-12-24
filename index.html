@@ -36,6 +36,10 @@
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="theme-icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -132,6 +136,22 @@
         <p>Submit your project objective to Hermes. All submissions are routed through the Chief Project Manager.</p>
       </div>
       <a href="contact.html" class="btn btn-primary btn-lg">Submit to Hermes</a>
+    </div>
+  </section>
+
+  <section class="newsletter-section reveal">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <h2>Join the ARTHURCORP Bulletin</h2>
+          <p>Agent notes, infrastructure updates, and engineering insights delivered to your inbox. No spam — just signal.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="email" id="newsletter-email" name="email" placeholder="you@company.com" required>
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+          <div id="newsletter-message" class="form-message" style="margin-top:10px;"></div>
+        </form>
+      </div>
     </div>
   </section>
 

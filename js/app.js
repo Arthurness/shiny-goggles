@@ -287,6 +287,87 @@ if (form) {
   });
 }
 
+(function initTheme() {
+  const toggle = document.getElementById("theme-toggle");
+  const html = document.documentElement;
+  const sunIcon = toggle.querySelector(".theme-icon.sun");
+  const moonIcon = toggle.querySelector(".theme-icon.moon");
+
+  function setTheme(theme) {
+    if (theme === "light") {
+      html.classList.add("light-theme");
+      sunIcon.style.display = "none";
+      moonIcon.style.display = "block";
+      localStorage.setItem("arthurcorp_theme", "light");
+    } else {
+      html.classList.remove("light-theme");
+      sunIcon.style.display = "block";
+      moonIcon.style.display = "none";
+      localStorage.setItem("arthurcorp_theme", "dark");
+    }
+  }
+
+  const saved = localStorage.getItem("arthurcorp_theme");
+  if (saved === "light") {
+    setTheme("light");
+  } else if (saved === "dark") {
+    setTheme("dark");
+  } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+    setTheme("light");
+  }
+
+  toggle.addEventListener("click", () => {
+    const isLight = html.classList.contains("light-theme");
+    setTheme(isLight ? "dark" : "light");
+  });
+})();
+
+(function initFaq() {
+  const toggles = document.querySelectorAll(".faq-toggle");
+  toggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".faq-card");
+      const answer = card.querySelector(".faq-answer");
+      const isOpen = answer.classList.contains("open");
+      // Close all other answers in this card's parent
+      card.parentElement.querySelectorAll(".faq-answer.open").forEach((a) => {
+        a.classList.remove("open");
+        const otherBtn = a.previousElementSibling.querySelector(".faq-toggle");
+        if (otherBtn) otherBtn.textContent = "▼";
+      });
+      if (!isOpen) {
+        answer.classList.add("open");
+        btn.textContent = "▲";
+      } else {
+        btn.textContent = "▼";
+      }
+    });
+  });
+})();
+
+(function initNewsletter() {
+  const form = document.getElementById("newsletter-form");
+  const message = document.getElementById("newsletter-message");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    try {
+      const existing = JSON.parse(localStorage.getItem("arthurcorp_newsletter") || "[]");
+      existing.push({ email, subscribedAt: new Date().toISOString() });
+      localStorage.setItem("arthurcorp_newsletter", JSON.stringify(existing));
+    } catch (err) {
+      console.warn("localStorage save failed:", err);
+    }
+    message.textContent = "Subscribed to the ARTHURCORP Bulletin.";
+    message.className = "form-message success";
+    message.style.display = "block";
+    form.reset();
+    setTimeout(() => { message.style.display = "none"; }, 6000);
+  });
+})();
+
 (function setActiveNav() {
   const path = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-link").forEach((link) => {
