@@ -1,3 +1,9 @@
 <resources>
     <string name="a11y_description">Lets your DeskPal companion press Home/Back, scroll, tap things you approve, and read the screen when you ask. Nothing happens unless you request it.</string>
+
+    <!-- AI backend provider labels -->
+    <string name="backend_local">Local (MediaPipe)</string>
+    <string name="backend_cloud">Cloud (Claude)</string>
+    <string name="backend_openai">OpenAI Compatible</string>
+    <string name="backend_hermes">Hermes — ARTHURCORP</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Color
 import com.example.deskpal.ai.ChatMessage
 import com.example.deskpal.ai.CloudLlmBackend
+import com.example.deskpal.ai.HermesBackend
 import com.example.deskpal.ai.LlmBackend
 import com.example.deskpal.ai.LocalLlmBackend
 import com.example.deskpal.ai.OpenAiCompatBackend
@@ -40,6 +41,17 @@ class AppSettings(private val ctx: Context) {
     var localModelPath: String
         get() = str("localModelPath", defaultLocalModelPath())
         set(v) = put("localModelPath", v)
+
+    // ---- Hermes (Arthurcorp) backend ----
+    var hermesBase: String
+        get() = str("hermesBase", HERMES_BASE)
+        set(v) = put("hermesBase", v)
+    var hermesKey: String
+        get() = str("hermesKey", "")
+        set(v) = put("hermesKey", v)
+    var hermesModel: String
+        get() = str("hermesModel", HERMES_MODEL)
+        set(v) = put("hermesModel", v)
 
     // ---- character ----
     private val t0 = TEMPLATES[0]
@@ -128,6 +140,7 @@ class AppSettings(private val ctx: Context) {
     fun createBackend(): LlmBackend = when (backend) {
         "local" -> LocalLlmBackend(ctx, localModelPath)
         "cloud" -> CloudLlmBackend(apiKey, model)
+        "hermes" -> HermesBackend(ctx, hermesBase, hermesKey, hermesModel)
         else -> OpenAiCompatBackend(compatBase, compatKey, compatModel)
     }
 
@@ -135,6 +148,8 @@ class AppSettings(private val ctx: Context) {
         const val GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
         // "-latest" alias so the preset doesn't go stale; edit if Google renames it.
         const val GEMINI_MODEL = "gemini-flash-latest"
+        const val HERMES_BASE = "http://127.0.0.1:4105/api/v1"
+        const val HERMES_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
         data class Template(
             val label: String, val name: String, val gender: String,
