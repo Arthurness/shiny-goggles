@@ -1,6 +1,6 @@
 # ARTHURCORP Knowledge Operations Dashboard
-**Generated**: 2026-12-24 18:54:34
-**Total Tracked Files**: 318
+**Generated**: 2026-12-24 19:00:49
+**Total Tracked Files**: 319
 
 ## PROJECTS (295 files)
 | File | Modified | Size (bytes) |
@@ -57,9 +57,10 @@
 *...and 2 more files.*
 
 
-## SCRIPTS (7 files)
+## SCRIPTS (8 files)
 | File | Modified | Size (bytes) |
 |---|---|---|
+| `SCRIPTS/pre_delegate_check.py` | 2026-12-24 18:58:40 | 1624 |
 | `SCRIPTS/agent_standards_check.py` | 2026-12-24 18:53:50 | 4197 |
 | `SCRIPTS/enforce_standards.py` | 2026-12-24 18:53:49 | 6419 |
 | `SCRIPTS/resilience_sentinel.py` | 2026-12-24 18:46:24 | 9874 |

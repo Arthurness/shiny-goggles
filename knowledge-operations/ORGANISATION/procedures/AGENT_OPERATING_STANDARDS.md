@@ -133,19 +133,28 @@ python3 knowledge-operations/SCRIPTS/agent_standards_check.py
 
 ### Enforcement Gate (mandatory before any agent work)
 
-Hermes runs the enforcement gate BEFORE delegating to any specialist agent:
+Hermes runs the pre-delegate check BEFORE delegating to any specialist agent:
 
 ```
-python3 knowledge-operations/SCRIPTS/enforce_standards.py --project <name> --agent <name>
+python3 knowledge-operations/SCRIPTS/pre_delegate_check.py <project_name> <agent_name>
 ```
+
+This single command runs the full pre-delegation sequence (scaffold validation +
+standards enforcement + audit logging). It is the mandatory entry point Hermes uses
+before assigning any task.
 
 - Exit code `0` = gate passed — agent may proceed
-- Exit code `1` = gate blocked — agent must NOT proceed until violations are fixed
+- Exit code `1` = gate **blocked** — agent must NOT proceed until violations are fixed
+
+Hermes follows the mandatory `HERMES_DELEGATION_PROCEDURE.md` (8 steps: scaffold,
+gate, memory, template, one-agent-at-a-time, handover, PROJECT_MEMORY.md,
+dashboard) before every delegation.
 
 The gate checks:
 - Project uses the scaffold (standard subfolders + PROJECT_PLAN.md + README.md)
 - All required templates exist
-- Infrastructure files (scaffold, dashboard generator, PROJECT_MEMORY.md, standards doc) exist
+- Infrastructure files (scaffold, dashboard generator, PROJECT_MEMORY.md, standards
+  doc) exist
 - Gate decisions are logged to `knowledge-operations/AUDIT_LOGS/enforcement_gate.log`
 
 If the gate returns 1, Hermes reports the violations to Arthur and does not delegate
