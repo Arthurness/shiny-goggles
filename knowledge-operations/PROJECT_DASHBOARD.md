@@ -1,6 +1,6 @@
 # ARTHURCORP Knowledge Operations Dashboard
-**Generated**: 2026-12-24 18:31:39
-**Total Tracked Files**: 312
+**Generated**: 2026-12-24 18:47:53
+**Total Tracked Files**: 316
 
 ## PROJECTS (295 files)
 | File | Modified | Size (bytes) |
@@ -30,9 +30,11 @@
 ## DECISIONS (0 files)
 *No entries found.*
 
-## AUDIT_LOGS (1 files)
+## AUDIT_LOGS (3 files)
 | File | Modified | Size (bytes) |
 |---|---|---|
+| `AUDIT_LOGS/AUDIT-1798138015_agent_failure_deepseek_harness.md` | 2026-12-24 18:46:55 | 1633 |
+| `AUDIT_LOGS/AUDIT-1798138015_agent_failure_control_centre.md` | 2026-12-24 18:46:55 | 1610 |
 | `AUDIT_LOGS/system_maintenance_2026-12-24.md` | 2026-12-24 13:02:38 | 1072 |
 
 ## ARCHIVE (0 files)
@@ -55,9 +57,11 @@
 *...and 1 more files.*
 
 
-## SCRIPTS (4 files)
+## SCRIPTS (6 files)
 | File | Modified | Size (bytes) |
 |---|---|---|
+| `SCRIPTS/resilience_sentinel.py` | 2026-12-24 18:46:24 | 9874 |
+| `SCRIPTS/agent_standards_check.py` | 2026-12-24 18:45:49 | 4162 |
 | `SCRIPTS/scaffold_project.py` | 2026-12-24 18:30:46 | 3800 |
 | `SCRIPTS/generate_dashboard.py` | 2026-12-24 13:46:50 | 2522 |
 | `SCRIPTS/discovery_results.json` | 2026-12-15 10:29:33 | 0 |
