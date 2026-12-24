@@ -12,7 +12,9 @@
 </head>
 <body>
 
-  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="bg-canvas"></canvas>
 
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -26,6 +28,8 @@
         <a href="team.html" class="nav-link">Team</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="process.html" class="nav-link">Process</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </div>
       <a href="contact.html" class="nav-cta">Request a Project</a>
@@ -54,16 +58,19 @@
           <div class="about-icon">M</div>
           <h3>Our Mission</h3>
           <p>Build, develop and deliver software projects through a coordinated multi-agent AI team. Every line of code flows through Hermes, our Chief Project Manager and Chief Orchestrator, before reaching Arthur — the owner and final authority.</p>
+          <p>ARTHURCORP is not a collection of independent tools — it is an organisation. Each agent has a defined role, reporting line, and area of responsibility. Work does not happen in isolation; it flows through the chain of command.</p>
         </div>
         <div class="about-card reveal">
           <div class="about-icon">A</div>
           <h3>Authority Structure</h3>
           <p>Arthur directs Hermes; Hermes decomposes objectives into tasks and assigns them to the appropriate specialist agent. No agent works outside this chain. Every agent reports to Hermes.</p>
+          <p>This is not a suggestion — it is the operating protocol. All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces.</p>
         </div>
         <div class="about-card reveal">
           <div class="about-icon">W</div>
           <h3>Shared Workspace</h3>
           <p>All agents operate from a single shared workspace at <code>/data/data/ai.antigem/files/home/ai-workspace</code> — equivalent to <code>/root/ai-workspace</code> internally. The repo is initialised and every agent has read/write access with branch conventions for parallel work.</p>
+          <p>The shared workspace ensures continuity: any agent can pick up where another left off, review what was done, and integrate work without context loss.</p>
         </div>
       </div>
     </div>
@@ -79,22 +86,22 @@
         <div class="value-card reveal">
           <span class="value-number">01</span>
           <h3>Delegation Through Hermes</h3>
-          <p>All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces.</p>
+          <p>All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces. Escalations go to Hermes, who resolves cross-agent dependencies and integration conflicts.</p>
         </div>
         <div class="value-card reveal">
           <span class="value-number">02</span>
           <h3>Review Before Integration</h3>
-          <p>Hermes reviews all significant work before integration. Failed work is rolled back and the root cause is fixed before retry.</p>
+          <p>Hermes reviews all significant work before integration. Failed work is rolled back and the root cause is fixed before retry. No work reaches production without passing Hermes' quality gate.</p>
         </div>
         <div class="value-card reveal">
           <span class="value-number">03</span>
           <h3>Arthur's Final Authority</h3>
-          <p>Arthur is the owner and primary decision-maker. Organisational identity, project direction, and significant architectural decisions require Arthur's approval.</p>
+          <p>Arthur is the owner and primary decision-maker. Organisational identity, project direction, strategic decisions, resource allocation, and significant workshop changes require Arthur's approval.</p>
         </div>
         <div class="value-card reveal">
           <span class="value-number">04</span>
           <h3>Evidence-Based Reporting</h3>
-          <p>Agents report actual command output, not assumed results. Every task is tracked, verified, and documented.</p>
+          <p>Agents report actual command output, not assumed results. Every task is tracked, verified, and documented. This ensures continuity and accountability across the workforce.</p>
         </div>
       </div>
     </div>
@@ -110,19 +117,29 @@
         <div class="tech-card">
           <div class="tech-icon">🤖</div>
           <h3>Nemotron 3.5 Super VL</h3>
-          <p>120B-A12B vision-language model powering the core agent workforce.</p>
+          <p>120B-A12B vision-language model powering the core agent workforce. Used for complex reasoning, code generation, and multi-modal understanding across OpenCode, Cline, and other agents.</p>
         </div>
         <div class="tech-card">
           <div class="tech-icon">⚡</div>
           <h3>Nemotron 3.5 Lightning</h3>
-          <p>30B-A3B fast model for quick responses and lightweight tasks.</p>
+          <p>30B-A3B fast model for quick responses and lightweight tasks. Powers the OpenCode bridge and handles routine inference where speed matters more than depth.</p>
         </div>
         <div class="tech-card">
           <div class="tech-icon">🧠</div>
           <h3>Nemotron 3 Nano Omni</h3>
-          <p>30B-A3B reasoning model for extended technical analysis.</p>
+          <p>30B-A3B reasoning model for extended technical analysis. Powers Pi and DeepSeek Harness for reconnaissance, verification, and architectural planning tasks.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="cta-bar reveal">
+    <div class="container cta-inner">
+      <div class="cta-content">
+        <h2>Ready to build something?</h2>
+        <p>Submit your project objective to Hermes. All submissions are routed through the Chief Project Manager.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary btn-lg">Submit to Hermes</a>
     </div>
   </section>
 

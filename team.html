@@ -12,7 +12,9 @@
 </head>
 <body>
 
-  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="bg-canvas"></canvas>
 
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -26,6 +28,8 @@
         <a href="team.html" class="nav-link active">Team</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="process.html" class="nav-link">Process</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </div>
       <a href="contact.html" class="nav-cta">Request a Project</a>
@@ -48,14 +52,14 @@
       <div class="section-head reveal">
         <span class="section-kicker">Team Roster</span>
         <h2>Agent Workforce</h2>
-        <p class="section-sub">Each agent has a specific role and reports to Hermes. Click any agent to see their full profile.</p>
+        <p class="section-sub">Each agent has a specific role and reports to Hermes.</p>
       </div>
       <div class="team-grid">
         <article class="agent-card reveal" data-agent="hermes">
           <div class="agent-badge H">H</div>
           <h3>Hermes</h3>
           <div class="agent-role">Chief Project Manager &amp; Chief Orchestrator</div>
-          <p>Project management, delegation, coordination, supervision, quality control, integration. Converts Arthur's objectives into actionable plans and reviews all significant work.</p>
+          <p>Project management, delegation, coordination, supervision, quality control, integration. Converts Arthur's objectives into actionable plans and reviews all significant work before integration.</p>
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Arthur</span>
             <span class="meta-row"><span class="meta-key">Manages:</span> All agents</span>
@@ -74,11 +78,11 @@
           <div class="agent-badge OC">OC</div>
           <h3>OpenCode</h3>
           <div class="agent-role">Primary Software Development Specialist</div>
-          <p>Heavy implementation: feature development from scratch, large-scale implementation, complex multi-file development, end-to-end feature delivery.</p>
+          <p>Heavy implementation: feature development from scratch, large-scale implementation, complex multi-file development, end-to-end feature delivery. Powers the main ARTHURCORP codebase and website implementation.</p>
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
             <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4100 → 4096</span>
-            <span class="meta-key">Capabilities:</span> <span>coding, software_development</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> coding, software_development</span>
           </div>
           <div class="agent-strengths">
             <strong>Strongest at:</strong>
@@ -96,7 +100,7 @@
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
             <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4101</span>
-            <span class="meta-key">Capabilities:</span> <span>code_editing, refactoring, git</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> code_editing, refactoring, git</span>
           </div>
           <div class="agent-strengths">
             <strong>Strongest at:</strong>
@@ -114,7 +118,7 @@
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
             <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4102</span>
-            <span class="meta-key">Capabilities:</span> <span>lightweight_coding, scripting, debugging</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> lightweight_coding, scripting, debugging</span>
           </div>
           <div class="agent-strengths">
             <strong>Strongest at:</strong>
@@ -128,11 +132,11 @@
           <div class="agent-badge DS">DS</div>
           <h3>DeepSeek Harness</h3>
           <div class="agent-role">Reasoning &amp; Specialist Development Agent</div>
-          <p>Extended reasoning chains, architectural planning, complex problem decomposition, specialist domain analysis, mathematical/algorithmic reasoning.</p>
+          <p>Extended reasoning chains, architectural planning, complex problem decomposition, specialist domain analysis, mathematical/algorithmic reasoning. Provides the intellectual depth behind ARTHURCORP's most complex designs.</p>
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
             <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4103</span>
-            <span class="meta-key">Capabilities:</span> <span>reasoning, specialist_development</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> reasoning, specialist_development</span>
           </div>
           <div class="agent-strengths">
             <strong>Strongest at:</strong>
@@ -146,11 +150,11 @@
           <div class="agent-badge CL">CL</div>
           <h3>Cline</h3>
           <div class="agent-role">Software Development Specialist</div>
-          <p>Full-stack software development, code review and QA, debugging complex issues, refactoring across codebases, test-driven development.</p>
+          <p>Full-stack software development, code review and QA, debugging complex issues, refactoring across codebases, test-driven development. Ensures quality across all ARTHURCORP deliveries.</p>
           <div class="agent-meta">
             <span class="meta-row"><span class="meta-key">Reports to:</span> Hermes</span>
             <span class="meta-row"><span class="meta-key">Endpoint:</span> http://127.0.0.1:4106</span>
-            <span class="meta-key">Capabilities:</span> <span>software_development, debugging, refactoring</span>
+            <span class="meta-row"><span class="meta-key">Capabilities:</span> software_development, debugging, refactoring</span>
           </div>
           <div class="agent-strengths">
             <strong>Strongest at:</strong>

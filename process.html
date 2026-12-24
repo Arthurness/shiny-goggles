@@ -12,7 +12,9 @@
 </head>
 <body>
 
-  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="bg-canvas"></canvas>
 
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -26,6 +28,8 @@
         <a href="team.html" class="nav-link">Team</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="process.html" class="nav-link active">Process</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </div>
       <a href="contact.html" class="nav-cta">Request a Project</a>
@@ -54,7 +58,7 @@
           <div class="step-number">01</div>
           <div class="step-content">
             <h3>Arthur Sets the Objective</h3>
-            <p>The owner defines the goal and strategic direction. Only Arthur directs organisational identity and makes significant architectural decisions.</p>
+            <p>The owner defines the goal and strategic direction. Only Arthur directs organisational identity and makes significant architectural decisions. This is where every project begins.</p>
             <div class="step-meta"><span class="step-role">Owner: Arthur</span> · <span class="step-action">Define objective</span></div>
           </div>
         </li>
@@ -62,7 +66,7 @@
           <div class="step-number">02</div>
           <div class="step-content">
             <h3>Hermes Plans and Delegates</h3>
-            <p>Hermes breaks the objective into tasks with clear scope, context, and expected output, then assigns each task to the best-fit specialist agent.</p>
+            <p>Hermes breaks the objective into tasks with clear scope, context, and expected output, then assigns each task to the best-fit specialist agent based on capabilities, current load, and past performance.</p>
             <div class="step-meta"><span class="step-role">Orchestrator: Hermes</span> · <span class="step-action">Task decomposition</span></div>
           </div>
         </li>
@@ -70,7 +74,7 @@
           <div class="step-number">03</div>
           <div class="step-content">
             <h3>Agent Executes</h3>
-            <p>The assigned agent works from the shared workspace, reports progress and blockers, and delivers output. All work is tracked and verified.</p>
+            <p>The assigned agent works from the shared workspace, reports progress and blockers, and delivers output. All work is tracked, verified, and documented for continuity.</p>
             <div class="step-meta"><span class="step-role">Executor: Specialist Agent</span> · <span class="step-action">Implementation</span></div>
           </div>
         </li>
@@ -78,7 +82,7 @@
           <div class="step-number">04</div>
           <div class="step-content">
             <h3>Hermes Reviews and Integrates</h3>
-            <p>All significant work is reviewed by Hermes before integration. Failed work is rolled back and the root cause is fixed before retry.</p>
+            <p>All significant work is reviewed by Hermes before integration. Failed work is rolled back and the root cause is fixed before retry. No work reaches production without passing Hermes' quality gate.</p>
             <div class="step-meta"><span class="step-role">Reviewer: Hermes</span> · <span class="step-action">Quality control</span></div>
           </div>
         </li>
@@ -86,7 +90,7 @@
           <div class="step-number">05</div>
           <div class="step-content">
             <h3>Arthur is Informed</h3>
-            <p>Hermes reports completion and escalates decisions requiring the owner's approval. Final authority always rests with Arthur.</p>
+            <p>Hermes reports completion and escalates decisions requiring the owner's approval. Final authority always rests with Arthur. The loop is closed when Arthur confirms satisfaction.</p>
             <div class="step-meta"><span class="step-role">Authority: Arthur</span> · <span class="step-action">Final approval</span></div>
           </div>
         </li>
@@ -142,7 +146,7 @@
         </div>
       </div>
       <div class="flow-note">
-        <strong>Protocol:</strong> All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces.
+        <strong>Protocol:</strong> All task delegation flows through Hermes. Agents do not directly invoke each other unless authorised through their actual agent-to-agent interfaces. Escalations go to Hermes, who resolves cross-agent dependencies and integration conflicts.
       </div>
     </div>
   </section>

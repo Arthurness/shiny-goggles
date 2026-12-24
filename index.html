@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ARTHURCORP — Coordinated multi-agent software development. A six-agent AI workforce orchestrated by Hermes, delivering full-stack software, refactoring, scripting, and architectural planning.">
+  <meta name="description" content="ARTHURCORP — Coordinated multi-agent software development. Six AI agents orchestrated by Hermes delivering full-stack development, refactoring, scripting, and architectural planning.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
@@ -12,10 +12,10 @@
 </head>
 <body>
 
-  <!-- Canvas background -->
-  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+  <canvas id="bg-canvas"></canvas>
 
-  <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
       <div class="brand">
@@ -23,11 +23,13 @@
         <span>ARTHURCORP</span>
       </div>
       <div class="nav-links" id="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link active">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="team.html" class="nav-link">Team</a>
         <a href="services.html" class="nav-link">Services</a>
         <a href="process.html" class="nav-link">Process</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </div>
       <a href="contact.html" class="nav-cta">Request a Project</a>
@@ -37,12 +39,11 @@
     </div>
   </nav>
 
-  <!-- Hero -->
   <section id="home" class="hero">
-    <div class="hero-overlay"></div>
+    <div class="hero-bg"></div>
     <div class="container hero-inner">
       <div class="hero-content">
-        <span class="hero-badge pulse">Permanent Organisation &middot; Non-Negotiable Identity</span>
+        <span class="hero-badge">Permanent Organisation &middot; Non-Negotiable Identity</span>
         <h1 class="hero-title">
           Build, develop and deliver<br><span class="gradient-text">software through a coordinated multi-agent AI team.</span>
         </h1>
@@ -53,6 +54,7 @@
         <div class="hero-actions">
           <a href="team.html" class="btn btn-primary btn-lg">Meet the Team</a>
           <a href="services.html" class="btn btn-outline btn-lg">Our Services</a>
+          <a href="contact.html" class="btn btn-glow btn-lg">Start a Project</a>
         </div>
         <div class="hero-stats">
           <div class="stat reveal">
@@ -69,7 +71,7 @@
           </div>
           <div class="stat reveal">
             <span class="stat-value counter" data-target="100">0</span>
-            <span class="stat-label">% System Health</span>
+            <span class="stat-label">System Health</span>
           </div>
         </div>
       </div>
@@ -82,11 +84,11 @@
         <div class="agent-sprite s6"></div>
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
       </div>
     </div>
   </section>
 
-  <!-- Features -->
   <section class="features-section">
     <div class="container">
       <div class="section-head reveal">
@@ -123,7 +125,6 @@
     </div>
   </section>
 
-  <!-- CTA Bar -->
   <section class="cta-bar reveal">
     <div class="container cta-inner">
       <div class="cta-content">
@@ -134,7 +135,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">

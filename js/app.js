@@ -2,7 +2,136 @@
    ARTHURCORP — Site Behaviour
    ====================================================================== */
 
-// ── Reveal-on-scroll ──────────────────────────────────────────────
+(function initCanvas() {
+  const canvas = document.getElementById("bg-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.size = Math.random() * 2 + 1;
+      this.alpha = Math.random() * 0.6 + 0.1;
+      this.color = Math.random() > 0.5 ? "#22d3ee" : "#c084fc";
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = this.alpha;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach((p, i) => {
+      p.update();
+      p.draw();
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = "rgba(34, 211, 238, 0.08)";
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+(function initCursor() {
+  const cursor = document.getElementById("cursor");
+  const follower = document.getElementById("cursor-follower");
+  if (!cursor || !follower) return;
+
+  let mouseX = 0, mouseY = 0;
+  let followerX = 0, followerY = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + "px";
+    cursor.style.top = mouseY + "px";
+  });
+
+  document.addEventListener("mousedown", () => {
+    cursor.style.width = "20px";
+    cursor.style.height = "20px";
+    cursor.style.transform = "translate(-50%, -50%) scale(0.8)";
+  });
+  document.addEventListener("mouseup", () => {
+    cursor.style.width = "14px";
+    cursor.style.height = "14px";
+    cursor.style.transform = "translate(-50%, -50%) scale(1)";
+  });
+
+  const interactables = document.querySelectorAll("a, button, .btn, .tilt, input, textarea, select");
+  interactables.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      cursor.style.width = "40px";
+      cursor.style.height = "40px";
+      cursor.style.background = "transparent";
+      cursor.style.border = "2px solid var(--accent)";
+      cursor.style.transform = "translate(-50%, -50%)";
+    });
+    el.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+    el.addEventListener("mouseleave", () => {
+      cursor.style.width = "14px";
+      cursor.style.height = "14px";
+      cursor.style.background = "var(--accent)";
+      cursor.style.border = "none";
+    });
+  });
+
+  function animateFollower() {
+    const dx = mouseX - followerX;
+    const dy = mouseY - followerY;
+    followerX += dx * 0.15;
+    followerY += dy * 0.15;
+    follower.style.left = followerX + "px";
+    follower.style.top = followerY + "px";
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    cursor.style.display = "none";
+    follower.style.display = "none";
+  }
+})();
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -16,21 +145,42 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-// Mark reveal targets
-document.querySelectorAll(".about-card, .agent-card, .service-card, .process-steps li, .contact-form, .contact-info").forEach((el) => {
-  el.classList.add("reveal");
-});
+function initCounters() {
+  const counters = document.querySelectorAll(".counter");
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.getAttribute("data-target");
+          let current = 0;
+          const increment = target / 70;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = Math.floor(current);
+          }, 16);
+          counterObserver.unobserve(el);
+        }
+      });
+    });
+  };
+  counters.forEach((c) => counterObserver.observe(c));
+}
+initCounters();
 
-// ── Navbar scroll effect & mobile toggle ──────────────────────────
 const navbar = document.getElementById("navbar");
 const navLinks = document.getElementById("nav-links");
 const navToggle = document.getElementById("nav-toggle");
 
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 20) {
-    navbar.style.boxShadow = "0 4px 24px rgba(0,0,0,0.35)";
+  if (window.scrollY > 40) {
+    navbar.classList.add("scrolled");
   } else {
-    navbar.style.boxShadow = "none";
+    navbar.classList.remove("scrolled");
   }
 });
 
@@ -39,7 +189,6 @@ navToggle.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", open);
 });
 
-// Close mobile menu on link click
 document.querySelectorAll(".nav-links a").forEach((a) => {
   a.addEventListener("click", () => {
     navLinks.classList.remove("open");
@@ -47,16 +196,33 @@ document.querySelectorAll(".nav-links a").forEach((a) => {
   });
 });
 
-// ── Contact form ──────────────────────────────────────────────────
+function initTilt() {
+  const cards = document.querySelectorAll(".tilt");
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -4;
+      const rotateY = ((x - centerX) / centerX) * 4;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateX(0) rotateY(0) translateY(0)";
+    });
+  });
+}
+initTilt();
+
 const form = document.getElementById("contact-form");
 const submitBtn = document.getElementById("submit-btn");
 const btnText = document.getElementById("btn-text");
 const btnLoading = document.getElementById("btn-loading");
 const formMessage = document.getElementById("form-message");
 
-// Formspree endpoint — replace with your own Formspree form action URL.
-// Get one free at https://formspree.io (no backend required, works on GitHub Pages).
-const FORMSPREE_ACTION = ""; // e.g. "https://formspree.io/f/your-form-id"
+const FORMSPREE_ACTION = "";
 
 function saveLocally(data) {
   try {
@@ -72,52 +238,60 @@ function showMessage(text, kind) {
   formMessage.textContent = text;
   formMessage.className = `form-message ${kind}`;
   formMessage.style.display = "block";
-  setTimeout(() => { formMessage.style.display = "none"; }, 7000);
+  setTimeout(() => { formMessage.style.display = "none"; }, 8000);
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const data = {
-    name: form.name.value.trim(),
-    email: form.email.value.trim(),
-    project: form.project.value.trim(),
-    priority: form.priority.value,
-  };
+    const data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      project: form.project.value.trim(),
+      priority: form.priority.value,
+    };
 
-  // UI loading state
-  submitBtn.disabled = true;
-  btnText.style.display = "none";
-  btnLoading.style.display = "inline";
-  showMessage("", "");
+    submitBtn.disabled = true;
+    btnText.style.display = "none";
+    btnLoading.style.display = "inline";
+    showMessage("", "");
 
-  let sent = false;
+    let sent = false;
 
-  // 1. Try Formspree (real submission — persists on Formspree)
-  if (FORMSPREE_ACTION) {
-    try {
-      const res = await fetch(FORMSPREE_ACTION, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) {
-        sent = true;
-        showMessage("Message sent to Hermes. Arthur will review it shortly.", "success");
-        form.reset();
+    if (FORMSPREE_ACTION) {
+      try {
+        const res = await fetch(FORMSPREE_ACTION, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          sent = true;
+          showMessage("Message routed to Hermes. Arthur will review it shortly.", "success");
+          form.reset();
+        }
+      } catch (err) {
+        console.warn("Formspree send failed:", err);
       }
-    } catch (err) {
-      console.warn("Formspree send failed:", err);
     }
-  }
 
-  // 2. localStorage fallback (works immediately without any backend)
-  saveLocally(data);
-  if (!sent) {
-    showMessage("Saved locally (configure Formspree in js/app.js to forward to Hermes).", "error");
-  }
+    saveLocally(data);
+    if (!sent) {
+      showMessage("Saved locally — configure FORMSPREE_ACTION in js/app.js to forward to Hermes.", "error");
+    }
 
-  submitBtn.disabled = false;
-  btnText.style.display = "inline";
-  btnLoading.style.display = "none";
-});
+    submitBtn.disabled = false;
+    btnText.style.display = "inline";
+    btnLoading.style.display = "none";
+  });
+}
+
+(function setActiveNav() {
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    if (link.getAttribute("href") === path) {
+      link.classList.add("active");
+    }
+  });
+})();
