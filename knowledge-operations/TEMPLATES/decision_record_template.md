@@ -21,18 +21,29 @@
 | A |  |  |  |
 | B |  |  |  |
 
-## 3. Decision
+## 3. Stakeholders & Approval
+- **Consulted**: Arthur / Hermes / [Agent(s)]
+- **Approved by**: [Name or "Pending"]
+- **Approval Date**: YYYY-MM-DD
+
+## 4. Decision
 - **Chosen Option**:
 - **Rationale**:
 
-## 4. Consequences
+## 5. Implementation Plan
+- **Steps**:
+- **Owner**:
+- **Target Date**:
+
+## 6. Consequences
 - **Positive**:
 - **Negative / Risks**:
 - **Mitigations**:
 
-## 5. Knowledge Base Mapping
+## 7. Knowledge Base Mapping
 - **Recorded in**: `knowledge-operations/DECISIONS/`
 - **Related documents**: [Doc IDs / file paths]
 
-## 6. Change Log
+## 8. Change Log
 - **YYYY-MM-DD**: Decision recorded (status: Proposed).
+- **YYYY-MM-DD**: Status changed to [Accepted/Rejected/Superseded].

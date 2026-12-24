@@ -19,6 +19,9 @@
   - `module_a/`: Description and responsibilities.
   - `module_b/`: Description and responsibilities.
 - **External Dependencies**:
+- **Directory Layout**:
+  - `<root>/module_a/` — ...
+  - `<root>/module_b/` — ...
 
 ## 3. Data Flow & Interfaces
 - **Inputs**:
@@ -41,6 +44,7 @@
 - **Deployment Target**:
 - **Environment Variables**:
 - **Monitoring / Logging**:
+- **Disaster Recovery / Rollback**:
 
 ## 7. Decision & Change Log
 - **YYYY-MM-DD**: Architecture drafted.

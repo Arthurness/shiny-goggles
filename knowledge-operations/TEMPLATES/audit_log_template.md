@@ -20,18 +20,30 @@
 - **Files affected**: [file paths]
 - **Commands executed**:
 
-## 3. Impact Assessment
+## 3. Timeline
+| Time | Event | Actor |
+|------|-------|-------|
+| YYYY-MM-DD HH:MM:SS |  |  |
+
+## 4. Impact Assessment
 - **Systems affected**:
 - **User impact**:
 - **Rollback possible**: Yes / No
 
-## 4. Resolution & Follow-up
+## 5. Evidence
+- [file references, command output, logs, screenshots]
+
+## 6. Resolution & Follow-up
 - **Resolution**:
 - **Follow-up actions**:
 - **Related decision**: [Decision ID or "None"]
 
-## 5. Knowledge Base Mapping
+## 7. Lessons Learned
+- **What worked**:
+- **What to improve**:
+
+## 8. Knowledge Base Mapping
 - **Stored in**: `knowledge-operations/AUDIT_LOGS/`
 
-## 6. Change Log
+## 9. Change Log
 - **YYYY-MM-DD**: Audit log entry created.
