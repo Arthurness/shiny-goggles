@@ -27,6 +27,7 @@ class ModelCharacterView(
     glb: File,
     private val mapping: Map<CharState, String>,
     private val yawOffset: Float,
+    private val pitchOffset: Float = 0f,
 ) : FrameLayout(context), CharacterView {
 
     companion object { init { Utils.init() } }
@@ -97,12 +98,22 @@ class ModelCharacterView(
         val r = Math.toRadians(yaw.toDouble())
         val c = cos(r).toFloat()
         val s = sin(r).toFloat()
+        val p = Math.toRadians(pitchOffset.toDouble())
+        val cp = cos(p).toFloat()
+        val sp = sin(p).toFloat()
         val k = scale
+        // Rotation R = RotY(yaw) * RotX(pitch); pitch fixes models saved with the wrong "up" axis.
+        val r00 = c;  val r01 = s * sp;  val r02 = s * cp
+        val r10 = 0f; val r11 = cp;      val r12 = -sp
+        val r20 = -s; val r21 = c * sp;  val r22 = c * cp
         val m = floatArrayOf(
-            k * c, 0f, -k * s, 0f,
-            0f, k, 0f, 0f,
-            k * s, 0f, k * c, 0f,
-            -k * (c * cx + s * cz), -k * cy, -k * (-s * cx + c * cz) - 4f, 1f,
+            k * r00, k * r10, k * r20, 0f,
+            k * r01, k * r11, k * r21, 0f,
+            k * r02, k * r12, k * r22, 0f,
+            -k * (r00 * cx + r01 * cy + r02 * cz),
+            -k * (r10 * cx + r11 * cy + r12 * cz),
+            -k * (r20 * cx + r21 * cy + r22 * cz) - 4f,
+            1f,
         )
         tm.setTransform(tm.getInstance(asset.root), m)
     }

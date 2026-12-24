@@ -251,7 +251,7 @@ class OverlayService : Service(), IdleBehavior.Host {
         val f = settings.modelFile()
         if (f.exists()) {
             try {
-                return ModelCharacterView(this, f, AnimMapping.parse(settings.animMapping), settings.yawOffset)
+                return ModelCharacterView(this, f, AnimMapping.parse(settings.animMapping), settings.yawOffset, settings.pitchOffset)
             } catch (t: Throwable) {
                 CrashLog.record(this, t)
                 startupNote = "I couldn't load the 3D model (${t.javaClass.simpleName}), so I'm using the drawn one."

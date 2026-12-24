@@ -79,6 +79,10 @@ class AppSettings(private val ctx: Context) {
         get() = p.getFloat("yawOffset", 0f)
         set(v) = p.edit().putFloat("yawOffset", v).apply()
 
+    var pitchOffset: Float
+        get() = p.getFloat("pitchOffset", 0f)
+        set(v) = p.edit().putFloat("pitchOffset", v).apply()
+
     fun modelFile(): File = File(ctx.filesDir, "character.glb")
 
     // ---- abilities ----

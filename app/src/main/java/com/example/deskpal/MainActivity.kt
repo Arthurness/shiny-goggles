@@ -37,6 +37,7 @@ class MainActivity : Activity() {
     private lateinit var modelStatus3d: TextView
     private lateinit var animMapField: EditText
     private lateinit var yawField: EditText
+    private lateinit var pitchField: EditText
     private lateinit var crashBox: LinearLayout
     private lateinit var crashText: TextView
     private val pickModel = 42
@@ -198,6 +199,11 @@ class MainActivity : Activity() {
         }
         animMapField = field("Which animation for each pose, e.g. WALK=Walking", s.animMapping, multi = true)
         yawField = field("Turn model (degrees) if it faces the wrong way", s.yawOffset.toString())
+        pitchField = field("Tilt model (degrees): -90 stands up a model that lies flat", s.pitchOffset.toString())
+        val uprightBtn = Button(this).apply {
+            text = "Model is lying down? Stand it upright"
+            setOnClickListener { pitchField.setText("-90") }
+        }
         val removeModelBtn = Button(this).apply {
             text = "Go back to the drawn placeholder"
             setOnClickListener {
@@ -232,6 +238,7 @@ class MainActivity : Activity() {
         fun save() {
             s.animMapping = animMapField.text.toString().trim()
             s.yawOffset = yawField.text.toString().trim().toFloatOrNull() ?: 0f
+            s.pitchOffset = pitchField.text.toString().trim().toFloatOrNull() ?: 0f
             s.name = name.text.toString().ifBlank { "Mimi" }
             s.gender = gender.text.toString().trim()
             s.personality = personality.text.toString().trim()
@@ -301,7 +308,7 @@ class MainActivity : Activity() {
                 text = "Use a .glb file (animations travel inside it). FBX, USD and others can't be loaded on the phone: convert them to .glb first with Blender or a free online converter. .obj works but is grey and has no animations."
             })
             addView(importCharBtn); addView(modelStatus3d); addView(addAnimBtn)
-            addView(animMapField); addView(yawField); addView(removeModelBtn)
+            addView(animMapField); addView(uprightBtn); addView(pitchField); addView(yawField); addView(removeModelBtn)
 
             addView(label("AI backend", big = true)); addView(group)
             addView(label("Gemini / OpenAI-compatible"))
