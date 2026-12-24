@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .calculator { background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 100%; max-width: 340px; overflow: hidden; }
+        .display { background: #1a1a2e; color: #fff; padding: 30px 20px; text-align: right; font-size: 3rem; font-weight: 300; letter-spacing: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .display .previous { color: #888; font-size: 1.2rem; height: 20px; margin-bottom: 8px; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #e0e0e0; }
+        .btn { background: #fff; border: none; padding: 20px; font-size: 1.4rem; cursor: pointer; transition: background 0.1s; font-weight: 500; }
+        .btn:hover { background: #f0f0f0; }
+        .btn:active { background: #e8e8e8; }
+        .btn.operator { background: #ff9f1c; color: #fff; }
+        .btn.operator:hover { background: #e88d18; }
+        .btn.function { background: #d4d4d4; color: #333; }
+        .btn.function:hover { background: #c8c8c8; }
+        .btn.equals { background: #2ec4b6; color: #fff; grid-column: span 2; }
+        .btn.equals:hover { background: #28b0a3; }
+        .btn.zero { grid-column: span 2; }
+        @media (max-width: 400px) { .display { font-size: 2.2rem; padding: 20px 15px; } .btn { padding: 18px; font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="previous" id="prev"></div>
+            <div class="current" id="curr">0</div>
+        </div>
+        <div class="buttons" id="btns">
+            <button class="btn function" data-act="clear">AC</button>
+            <button class="btn function" data-act="del">DEL</button>
+            <button class="btn function" data-act="pct">%</button>
+            <button class="btn operator" data-act="div">÷</button>
+            <button class="btn" data-num="7">7</button>
+            <button class="btn" data-num="8">8</button>
+            <button class="btn" data-num="9">9</button>
+            <button class="btn operator" data-act="mul">×</button>
+            <button class="btn" data-num="4">4</button>
+            <button class="btn" data-num="5">5</button>
+            <button class="btn" data-num="6">6</button>
+            <button class="btn operator" data-act="sub">−</button>
+            <button class="btn" data-num="1">1</button>
+            <button class="btn" data-num="2">2</button>
+            <button class="btn" data-num="3">3</button>
+            <button class="btn operator" data-act="add">+</button>
+            <button class="btn zero" data-num="0">0</button>
+            <button class="btn" data-act="dot">.</button>
+            <button class="btn equals" data-act="eq">=</button>
+        </div>
+    </div>
+
+    <script>
+        const currEl = document.getElementById('curr');
+        const prevEl = document.getElementById('prev');
+        let curr = '0', prev = '', op = null, reset = false;
+
+        function fmt(n) {
+            const s = String(n);
+            const [i, d] = s.split('.');
+            const intPart = i === '' || i === '-' ? i : Number(i).toLocaleString();
+            return d ? intPart + '.' + d : intPart;
+        }
+        function sym(o) { return {add:'+', sub:'−', mul:'×', div:'÷'}[o] || ''; }
+        function upd() {
+            currEl.textContent = fmt(curr);
+            prevEl.textContent = op ? fmt(prev) + ' ' + sym(op) : '';
+        }
+        function input(n) {
+            if (reset) { curr = n; reset = false; }
+            else if (n === '.' && curr.includes('.')) return;
+            else if (curr === '0' && n !== '.') curr = n;
+            else curr += n;
+            upd();
+        }
+        function setOp(o) {
+            if (curr === '') return;
+            if (prev !== '') calc();
+            op = o; prev = curr; curr = ''; upd();
+        }
+        function calc() {
+            const a = Number(prev), b = Number(curr);
+            if (isNaN(a) || isNaN(b)) return;
+            let r;
+            switch (op) {
+                case 'add': r = a + b; break;
+                case 'sub': r = a - b; break;
+                case 'mul': r = a * b; break;
+                case 'div': if (b === 0) { curr = 'Error'; op = null; prev = ''; upd(); setTimeout(() => { curr = '0'; upd(); }, 1500); return; } r = a / b; break;
+            }
+            curr = String(r); op = null; prev = ''; upd();
+        }
+        function clr() { curr = '0'; prev = ''; op = null; upd(); }
+        function del() { curr = curr.length <= 1 ? '0' : curr.slice(0, -1); upd(); }
+        function pct() { const n = Number(curr); if (!isNaN(n)) { curr = String(n / 100); upd(); } }
+
+        // Event delegation - single listener on container
+        document.getElementById('btns').addEventListener('click', e => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const num = btn.dataset.num, act = btn.dataset.act;
+            if (num) input(num);
+            else if (act) {
+                if (act === 'add' || act === 'sub' || act === 'mul' || act === 'div') setOp(act);
+                else if (act === 'eq') calc();
+                else if (act === 'clear') clr();
+                else if (act === 'del') del();
+                else if (act === 'dot') input('.');
+                else if (act === 'pct') pct();
+            }
+        });
+
+        // Keyboard
+        window.addEventListener('keydown', e => {
+            if (e.key >= '0' && e.key <= '9') input(e.key);
+            else if (e.key === '.') input('.');
+            else if (e.key === '+') setOp('add');
+            else if (e.key === '-') setOp('sub');
+            else if (e.key === '*') setOp('mul');
+            else if (e.key === '/') { e.preventDefault(); setOp('div'); }
+            else if (e.key === 'Enter' || e.key === '=') calc();
+            else if (e.key === 'Escape') clr();
+            else if (e.key === 'Backspace') del();
+            else if (e.key === '%') pct();
+        });
+
+        upd();
+    </script>
+</body>
+</html>

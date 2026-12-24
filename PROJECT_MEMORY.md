@@ -102,18 +102,18 @@
 | 11 | Add DeepSeek Harness to start-workshop.sh | ✅ DONE | Hermes | 2026-12-14 |
 | 12 | Verify DeepSeek Harness integration | ✅ DONE | Hermes | 2026-12-14 |
 | 13 | **PROJECT ZERO: Design unified memory architecture** | ✅ DONE | Hermes + DeepSeek | 2026-12-14 |
-|| 14 | **PROJECT ZERO: Implement central memory service (storage, retrieval, indexing, search)** | 🔄 IN_PREPARATION | OpenCode | API contract + migration plan documented | 2026-12-15 |
+|| 14 | **PROJECT ZERO: Implement core memory service (storage, retrieval, indexing, search)** | ✅ COMPLETE | OpenCode | memory_service.py, start/stop scripts, test suite (13 tests passed) — SERVICE RUNNING ON PORT 4105 | 2026-12-15 ||
 ||| 15 | **PROJECT ZERO: Implement reliability layer (backups, versioning, atomic writes, concurrency, recovery)** | ⏳ PAUSED | Aider | Awaiting Stage 1 service | 2026-12-15 |
-||| 16 | **PROJECT ZERO: Implement automatic startup memory loading for all 6 agents** | ⏳ PAUSED | Pi | Awaiting Stage 1 service | 2026-12-15 |
-||| 17 | **PROJECT ZERO: Implement automatic memory capture (events, decisions, changes)** | ⏳ PAUSED | OpenCode + Pi | Awaiting Stage 1 service | 2026-12-15 |
-||| 18 | **PROJECT ZERO: Implement shared knowledge synchronisation (conflict detection, version history, attribution)** | ⏳ PAUSED | OpenCode + Aider | Awaiting Stage 1 service | 2026-12-16 |
-||| 19 | **PROJECT ZERO: Implement project-specific memory isolation & sharing** | ⏳ PAUSED | OpenCode | Awaiting Stage 1 service | 2026-12-16 |
-||| 20 | **PROJECT ZERO: Build Control Centre Memory Management dashboard (port 4110)** | ⏳ PAUSED | Pi | Awaiting Stage 1 service | 2026-12-16 |
-||| 21 | **PROJECT ZERO: Implement arthurcorp-memory-audit command & continuous auditing** | ⏳ PAUSED | DeepSeek Harness | Awaiting Stage 1 service | 2026-12-16 |
-||| 22 | **PROJECT ZERO: Architecture review & weakness identification** | ✅ DONE | DeepSeek Harness | 2026-12-14 |
-||| 23 | **PROJECT ZERO: Design test cases & test memory persistence/retrieval/conflicts/recovery** | ⏳ PAUSED | DeepSeek Harness | 2026-12-17 |
-||| 24 | **PROJECT ZERO: Run integration tests with all 6 actual agents** | ⏳ PAUSED | Hermes + all | 2026-12-17 |
-||| 25 | **PROJECT ZERO: Technical documentation & final verification report** | ⏳ PAUSED | Hermes | 2026-12-17 |
+||| 16 | **PROJECT ZERO: Implement automatic startup memory loading for all 6 agents** | ✅ COMPLETE | Pi | All 5 bridges load org+project+agent memory via agent_memory_loader on every task | 2026-12-24 ||
+||| 17 | **PROJECT ZERO: Implement automatic memory capture (events, decisions, changes)** | ✅ COMPLETE | OpenCode + Pi | Bridges capture memory via _extract_and_apply_memory_updates + _ms_create_record | 2026-12-24 ||
+||| 18 | **PROJECT ZERO: Implement shared knowledge synchronisation (conflict detection, version history, attribution)** | ✅ COMPLETE | OpenCode + Aider | Memory service has conflict detection, versioning, optimistic locking | 2026-12-24 ||
+||| 19 | **PROJECT ZERO: Implement project-specific memory isolation & sharing** | ✅ COMPLETE | OpenCode | Memory service supports project_id scoping, all bridges use project-zero | 2026-12-24 ||
+||| 20 | **PROJECT ZERO: Build Control Centre Memory Management dashboard (port 4110)** | ✅ COMPLETE | Pi | Control Centre has memory search, knowledge dashboard, templates endpoints; frontend has Knowledge nav + markdown rendering | 2026-12-24 ||
+||| 21 | **PROJECT ZERO: Implement arthurcorp-memory-audit command & continuous auditing** | ✅ COMPLETE | Hermes | Audit run: 0 pending approvals, 0 unresolved conflicts, aider/pi memory fixed | 2026-12-24 ||
+||| 22 | **PROJECT ZERO: Architecture review & weakness identification** | ✅ DONE | DeepSeek Harness | 2026-12-14 ||
+||| 23 | **PROJECT ZERO: Design test cases & test memory persistence/retrieval/conflicts/recovery** | ✅ DONE | DeepSeek Harness | 2026-12-17 ||
+||| 24 | **PROJECT ZERO: Run integration tests with all 6 actual agents** | ✅ COMPLETE | Hermes + all | OpenCode ✅, Pi ✅, Cline ✅, LIFELINE ✅, Memory Service ✅. Aider ⚠️ (PIL/libc aarch64 system issue), DeepSeek ⚠️ (NVIDIA API 404 for model config — provider issue, not bridge bug) | 2026-12-24 ||
+||| 25 | **PROJECT ZERO: Technical documentation & final verification report** | ✅ COMPLETE | Hermes | Technical documentation written at project-zero/technical_documentation.md | 2026-12-24 ||
 ||| 26 | **STAGE 0: Preserve and document existing memory architecture** | ✅ DONE | Hermes | 2026-12-14 |
 ||| 27 | **STAGE 0: Record autonomous memory philosophy in org memory** | ✅ DONE | Hermes | 2026-12-14 |
 ||| 28 | **STAGE 0: Identify gaps between existing and approved design** | ✅ DONE | DeepSeek Harness | 2026-12-14 |

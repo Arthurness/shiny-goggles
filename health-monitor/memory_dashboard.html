@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTHURCORP — Memory Management Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { background: #1e293b; border-bottom: 2px solid #334155; padding: 16px 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5rem; color: #38bdf8; }
+        header .nav { display: flex; gap: 12px; }
+        header a { color: #94a3b8; text-decoration: none; padding: 6px 12px; border: 1px solid #475569; border-radius: 4px; font-size: 0.875rem; }
+        header a:hover { background: #334155; color: #f8fafc; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; }
+        .card h2 { font-size: 1rem; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat { font-size: 2rem; font-weight: bold; color: #38bdf8; }
+        .stat-label { font-size: 0.875rem; color: #64748b; margin-top: 4px; }
+        .status-healthy { color: #4ade80; }
+        .status-unhealthy { color: #f87171; }
+        .status-unknown { color: #fbbf24; }
+        .refresh-btn { background: #334155; color: #e2e8f0; border: 1px solid #475569; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.875rem; }
+        .refresh-btn:hover { background: #475569; }
+        .refresh-btn:loading { opacity: 0.6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0f172a; color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #334155; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge-active { background: #166534; color: #bbf7d0; }
+        .badge-pending { background: #92400e; color: #fef3c7; }
+        .badge-archived { background: #475569; color: #cbd5e1; }
+        .error { background: #7f1d1d; color: #fecaca; padding: 12px; border-radius: 4px; margin-bottom: 16px; border: 1px solid #991b1b; }
+        .hidden { display: none; }
+        .timestamp { font-size: 0.75rem; color: #64748b; font-family: monospace; }
+        .auto-refresh { font-size: 0.875rem; color: #94a3b8; margin-left: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ARTHURCORP Memory Management</h1>
+            <div class="nav">
+                <a href="/">Control Centre</a>
+                <a href="/lifeline">LIFELINE Supervisor</a>
+                <button class="refresh-btn" onclick="loadAll()">Refresh</button>
+                <span id="autoRefresh" class="auto-refresh">Auto-refresh: 30s</span>
+            </div>
+        </header>
+
+        <div id="error" class="error hidden"></div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Service Health</h2>
+                <div id="healthStatus" class="stat status-unknown">—</div>
+                <div class="stat-label" id="healthLabel">Checking...</div>
+            </div>
+            <div class="card">
+                <h2>Total Records</h2>
+                <div id="totalRecords" class="stat">—</div>
+                <div class="stat-label" id="totalRecordsLabel">Loading...</div>
+            </div>
+            <div class="card">
+                <h2>Conflicts</h2>
+                <div id="conflictCount" class="stat">—</div>
+                <div class="stat-label">Unresolved memory conflicts</div>
+            </div>
+            <div class="card">
+                <h2>Versions</h2>
+                <div id="versionCount" class="stat">—</div>
+                <div class="stat-label">Record version history</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Recent Memory Records</h2>
+            <div id="recordsLoading" class="stat-label">Loading records...</div>
+            <table id="recordsTable" class="hidden">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Agent</th>
+                        <th>Project</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Unresolved Conflicts</h2>
+            <div id="conflictsLoading" class="stat-label">Loading conflicts...</div>
+            <table id="conflictsTable" class="hidden">
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Type</th>
+                        <th>Agent</th>
+                        <th>Conflict Type</th>
+                        <th>Detected</th>
+                    </tr>
+                </thead>
+                <tbody id="conflictsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/memory';
+        let refreshInterval;
+
+        async function fetchJson(path) {
+            try {
+                const response = await fetch(`${API_BASE}${path}`, { cache: 'no-cache' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (err) {
+                throw err;
+            }
+        }
+
+        function showError(message) {
+            const el = document.getElementById('error');
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('error').classList.add('hidden');
+        }
+
+        async function loadHealth() {
+            try {
+                const data = await fetchJson('/health');
+                const statusEl = document.getElementById('healthStatus');
+                const labelEl = document.getElementById('healthLabel');
+                if (data.status === 'healthy') {
+                    statusEl.textContent = 'HEALTHY';
+                    statusEl.className = 'stat status-healthy';
+                    labelEl.textContent = data.service || 'Memory service';
+                } else {
+                    statusEl.textContent = 'UNHEALTHY';
+                    statusEl.className = 'stat status-unhealthy';
+                    labelEl.textContent = data.status || 'Unknown';
+                }
+            } catch (err) {
+                const statusEl = document.getElementById('healthStatus');
+                const labelEl = document.getElementById('healthLabel');
+                statusEl.textContent = 'UNREACHABLE';
+                statusEl.className = 'stat status-unknown';
+                labelEl.textContent = 'Cannot connect to memory service';
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const data = await fetchJson('/stats');
+                const totalEl = document.getElementById('totalRecords');
+                const conflictEl = document.getElementById('conflictCount');
+                const versionEl = document.getElementById('versionCount');
+
+                const records = data.records || {};
+                totalEl.textContent = records.total || 0;
+
+                const conflicts = data.conflicts || {};
+                conflictEl.textContent = conflicts.total || 0;
+
+                const versions = data.versions || {};
+                versionEl.textContent = versions.total || 0;
+            } catch (err) {
+                console.error('Stats error:', err);
+            }
+        }
+
+        async function loadRecords() {
+            try {
+                const data = await fetchJson('/records?page_size=20');
+                const records = data.records || [];
+                const body = document.getElementById('recordsBody');
+                const loading = document.getElementById('recordsLoading');
+                const table = document.getElementById('recordsTable');
+
+                loading.classList.add('hidden');
+                table.classList.remove('hidden');
+
+                body.innerHTML = '';
+                if (records.length === 0) {
+                    body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">No records found</td></tr>';
+                    return;
+                }
+
+                for (const rec of records) {
+                    const row = document.createElement('tr');
+                    const statusClass = rec.status === 'active' ? 'badge-active' : (rec.status === 'pending' ? 'badge-pending' : 'badge-archived');
+                    row.innerHTML = `
+                        <td>${escapeHtml(rec.title || 'Untitled')}</td>
+                        <td>${escapeHtml(rec.record_type || 'unknown')}</td>
+                        <td>${escapeHtml(rec.agent_id || '—')}</td>
+                        <td>${escapeHtml(rec.project_id || '—')}</td>
+                        <td><span class="badge ${statusClass}">${escapeHtml(rec.status || 'unknown')}</span></td>
+                        <td><span class="timestamp">${formatDate(rec.created_at || rec.timestamp || '')}</span></td>
+                    `;
+                    body.appendChild(row);
+                }
+            } catch (err) {
+                console.error('Records error:', err);
+                document.getElementById('recordsLoading').textContent = 'Error loading records';
+                document.getElementById('recordsLoading').classList.remove('hidden');
+            }
+        }
+
+        async function loadConflicts() {
+            try {
+                const data = await fetchJson('/conflicts');
+                const conflicts = data.conflicts || [];
+                const body = document.getElementById('conflictsBody');
+                const loading = document.getElementById('conflictsLoading');
+                const table = document.getElementById('conflictsTable');
+
+                loading.classList.add('hidden');
+                table.classList.remove('hidden');
+
+                body.innerHTML = '';
+                if (conflicts.length === 0) {
+                    body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">No unresolved conflicts</td></tr>';
+                    return;
+                }
+
+                for (const conf of conflicts) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${escapeHtml(conf.record_id || '—')}</td>
+                        <td>${escapeHtml(conf.record_type || 'unknown')}</td>
+                        <td>${escapeHtml(conf.agent_id || '—')}</td>
+                        <td>${escapeHtml(conf.conflict_type || 'version_conflict')}</td>
+                        <td><span class="timestamp">${formatDate(conf.detected_at || conf.timestamp || '')}</span></td>
+                    `;
+                    body.appendChild(row);
+                }
+            } catch (err) {
+                console.error('Conflicts error:', err);
+                document.getElementById('conflictsLoading').textContent = 'Error loading conflicts';
+                document.getElementById('conflictsLoading').classList.remove('hidden');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '—';
+            try {
+                return new Date(iso).toLocaleString();
+            } catch (e) {
+                return iso;
+            }
+        }
+
+        async function loadAll() {
+            hideError();
+            try {
+                await Promise.all([
+                    loadHealth(),
+                    loadStats(),
+                    loadRecords(),
+                    loadConflicts()
+                ]);
+            } catch (err) {
+                showError(err.message);
+            }
+        }
+
+        // Initial load
+        loadAll();
+
+        // Auto-refresh every 30 seconds
+        refreshInterval = setInterval(loadAll, 30000);
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) clearInterval(refreshInterval);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+    "name": "smart_freelook_follow",
+    "author": "ARTHURCORP",
+    "version": "1.0.0",
+    "description": "Smart Auto-Follow Free Look Camera - gently aligns Free Look camera behind Link during lateral movement with manual input override cooldown"
+}

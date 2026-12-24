@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --ink: #1a1a1a;
       --ink-soft: #4a4a4a;
@@ -23,17 +22,11 @@
       --success-soft: #dcfce7;
       --warning: #b45309;
       --warning-soft: #fef3c7;
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-ui, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
       --radius: 8px;
-      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-lg: 0 4px 6px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.03);
     }
-
-    html, body, #root {
-      height: 100%;
-    }
-
+    html, body, #root { height: 100%; }
     body {
       font-family: var(--font-sans);
       background: var(--bg);
@@ -42,15 +35,7 @@
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
     }
-
-    /* Layout */
-    .app {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-
+    .app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     .header {
       height: 56px;
       border-bottom: 1px solid var(--line);
@@ -61,634 +46,100 @@
       background: var(--bg);
       z-index: 10;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: -0.5px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.15);
-    }
-
-    .nav {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .nav a {
-      color: var(--ink-soft);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: var(--radius);
-      transition: all 0.15s;
-    }
-
-    .nav a:hover {
-      color: var(--ink);
-      background: var(--bg-panel);
-    }
-
-    .nav a.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .main {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px;
-      background: var(--line-soft);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Typography */
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.5px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(21,128,61,0.15); }
+    .nav { display: flex; gap: 24px; align-items: center; }
+    .nav a { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: var(--radius); transition: all 0.15s; }
+    .nav a:hover { color: var(--ink); background: var(--bg-panel); }
+    .nav a.active { color: var(--accent); background: var(--accent-soft); }
+    .main { flex: 1; overflow-y: auto; padding: 24px; background: var(--line-soft); }
+    .container { max-width: 1200px; margin: 0 auto; }
     h1 { font-size: 20px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.25px; }
     h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
     p.subtitle { color: var(--ink-soft); font-size: 14px; margin-bottom: 24px; }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--ink-soft);
-      margin-bottom: 8px;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 600;
-      font-family: var(--font-mono);
-      color: var(--ink);
-    }
-
-    /* Section */
-    .section {
-      margin-bottom: 24px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Agents grid */
-    .agents-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
-
-    .agent-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .agent-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .agent-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 20px;
-    }
-
-    .status-healthy {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .status-unhealthy {
-      background: #fdecec;
-      color: #dc2626;
-    }
-
-    .status-stopped {
-      background: #f3f4f6;
-      color: #6b7280;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .stat-value { font-size: 24px; font-weight: 600; font-family: var(--font-mono); color: var(--ink); }
+    .section { margin-bottom: 24px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .section-title { font-size: 15px; font-weight: 600; }
+    .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .agent-card { background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .agent-header { display: flex; align-items: center; justify-content: space-between; }
+    .agent-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; }
+    .status-healthy { background: var(--success-soft); color: var(--success); }
+    .status-unhealthy { background: #fdecec; color: #dc2626; }
+    .status-stopped { background: #f3f4f6; color: #6b7280; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; }
     .dot-healthy { background: var(--success); }
-    .dot-unhealthy { background: var(--warning); }
+    .dot-unhealthy { background: #dc2626; }
     .dot-stopped { background: #9ca3af; }
-
-    .agent-meta {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--ink-soft);
-    }
-
-    .agent-capabilities {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--line);
-      color: var(--ink-soft);
-    }
-
-    .agent-goal {
-      font-size: 12px;
-      color: var(--ink);
-      padding: 8px;
-      background: var(--accent-soft);
-      border-radius: 6px;
-      border-left: 3px solid var(--accent);
-      margin-top: 4px;
-    }
-
-    .agent-goal .goal-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .no-goal {
-      color: var(--ink-soft);
-      font-style: italic;
-      padding: 8px;
-      font-size: 12px;
-    }
-
-    /* Tools */
-    .tools-panel {
-      margin-top: 8px;
-    }
-
-    .tools-panel .section-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--ink-soft);
-      margin-bottom: 8px;
-    }
-
-    .tool-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      padding: 6px 8px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .tool-name {
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .tool-status {
-      font-size: 10px;
-      font-family: var(--font-mono);
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-left: auto;
-    }
-
-    .tool-running {
-      background: var(--accent-soft);
-      color: var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    .tool-completed {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .tool-input {
-      font-size: 11px;
-      color: var(--ink-soft);
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    /* Thoughts */
-    .thoughts-panel {
-      margin-top: 8px;
-    }
-
-    .thought-item {
-      display: flex;
-      gap: 8px;
-      padding: 8px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-
-    .thought-type {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 4px;
-      color: #ffffff;
-    }
-
+    .agent-meta { font-size: 11px; font-family: var(--font-mono); color: var(--ink-soft); }
+    .agent-capabilities { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 10px; padding: 2px 8px; border-radius: 4px; background: var(--line); color: var(--ink-soft); }
+    .agent-goal { font-size: 12px; color: var(--ink); padding: 8px; background: var(--accent-soft); border-radius: 6px; border-left: 3px solid var(--accent); margin-top: 4px; }
+    .agent-goal .goal-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 4px; font-weight: 600; }
+    .no-goal { color: var(--ink-soft); font-style: italic; padding: 8px; font-size: 12px; }
+    .tools-panel { margin-top: 8px; }
+    .tools-panel .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .tool-item { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; }
+    .tool-name { font-weight: 500; color: var(--ink); }
+    .tool-status { font-size: 10px; font-family: var(--font-mono); padding: 1px 6px; border-radius: 4px; margin-left: auto; }
+    .tool-running { background: var(--accent-soft); color: var(--accent); animation: pulse 2s infinite; }
+    .tool-completed { background: var(--success-soft); color: var(--success); }
+    .tool-input { font-size: 11px; color: var(--ink-soft); margin-top: 2px; word-break: break-all; }
+    .thoughts-panel { margin-top: 8px; }
+    .thought-item { display: flex; gap: 8px; padding: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; font-size: 12px; }
+    .thought-type { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; color: #ffffff; }
     .thought-reasoning { background: #6366f1; }
     .thought-observation { background: var(--accent); }
     .thought-decision { background: var(--success); }
     .thought-plan { background: var(--warning); }
-
-    .thought-text {
-      flex: 1;
-      color: var(--ink-soft);
-      font-size: 12px;
-    }
-
-    .thought-time {
-      font-size: 10px;
-      font-family: var(--font-mono);
-      color: var(--ink-soft);
-    }
-
-    /* Messaging */
-    .messaging-view {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .agent-selector {
-      margin-bottom: 20px;
-    }
-
-    .agent-selector h3 {
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .agent-list {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-
+    .thought-text { flex: 1; color: var(--ink-soft); font-size: 12px; }
+    .thought-time { font-size: 10px; font-family: var(--font-mono); color: var(--ink-soft); }
+    .messaging-view { max-width: 700px; margin: 0 auto; }
+    .agent-selector { margin-bottom: 20px; }
+    .agent-selector h3 { font-size: 15px; margin-bottom: 10px; }
+    .agent-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .agent-list::-webkit-scrollbar { display: none; }
-
-    .agent-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-
-    .agent-pill:hover {
-      border-color: var(--accent);
-    }
-
-    .agent-pill.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .agent-pill-name {
-      font-weight: 500;
-      font-size: 13px;
-    }
-
-    .chat-area {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      height: 500px;
-    }
-
-    .chat-header {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .chat-title {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .message {
-      max-width: 80%;
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .message.user {
-      align-self: flex-end;
-      background: var(--accent-soft);
-      color: var(--ink);
-      border-bottom-right-radius: 4px;
-    }
-
-    .message.agent {
-      align-self: flex-start;
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      border-bottom-left-radius: 4px;
-    }
-
-    .message-meta {
-      font-size: 10px;
-      font-family: var(--font-mono);
-      color: var(--ink-soft);
-      margin-top: 4px;
-      display: block;
-    }
-
-    .chat-input-area {
-      padding: 12px 16px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      gap: 8px;
-    }
-
-    .chat-input {
-      flex: 1;
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      outline: none;
-      background: var(--bg);
-    }
-
-    .chat-input:focus {
-      border-color: var(--accent);
-    }
-
-    .btn-send {
-      padding: 10px 20px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .btn-send:hover {
-      background: #0284c7;
-    }
-
-    .btn-send:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .empty-state {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 300px;
-      color: var(--ink-soft);
-    }
-
-    .empty-state svg {
-      width: 48px;
-      height: 48px;
-      margin-bottom: 12px;
-      color: var(--line);
-    }
-
-    /* Task detail */
-    .task-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .task-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .task-id {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .task-status {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .task-prompt {
-      font-size: 13px;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .task-result {
-      font-size: 12px;
-      color: var(--ink-soft);
-      padding: 8px;
-      background: var(--success-soft);
-      border-radius: 6px;
-      border-left: 3px solid var(--success);
-    }
-
-    /* Buttons */
-    .btn {
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: #0284c7;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--ink);
-      color: white;
-      padding: 12px 16px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      box-shadow: var(--shadow-lg);
-      z-index: 50;
-      display: none;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-
-    .loading-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-    }
-
-    .spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid var(--line);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
+    .agent-pill { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+    .agent-pill:hover { border-color: var(--accent); }
+    .agent-pill.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .agent-pill-name { font-weight: 500; font-size: 13px; }
+    .chat-area { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; height: 500px; }
+    .chat-header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+    .chat-title { font-size: 14px; font-weight: 600; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .message { max-width: 80%; padding: 10px 14px; border-radius: var(--radius); font-size: 13px; line-height: 1.4; }
+    .message.user { align-self: flex-end; background: var(--accent-soft); color: var(--ink); border-bottom-right-radius: 4px; }
+    .message.agent { align-self: flex-start; background: var(--bg-panel); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 4px; }
+    .message-meta { font-size: 10px; font-family: var(--font-mono); color: var(--ink-soft); margin-top: 4px; display: block; }
+    .chat-input-area { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+    .chat-input { flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-sans); font-size: 13px; outline: none; background: var(--bg); }
+    .chat-input:focus { border-color: var(--accent); }
+    .btn-send { padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+    .btn-send:hover { background: #0284c7; }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px; color: var(--ink-soft); }
+    .empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; color: var(--line); }
+    .task-card { background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+    .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .task-id { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+    .task-status { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+    .task-prompt { font-size: 13px; color: var(--ink); margin-bottom: 8px; }
+    .task-result { font-size: 12px; color: var(--ink-soft); padding: 8px; background: var(--success-soft); border-radius: 6px; border-left: 3px solid var(--success); }
+    .btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .btn-primary:hover { background: #0284c7; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: white; padding: 12px 16px; border-radius: var(--radius); font-size: 13px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 50; display: none; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .spinner { width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Markdown rendering for knowledge dashboard */
-    .kb-markdown h1 { font-size: 18px; font-weight: 600; margin: 16px 0 8px; color: var(--ink); border-bottom: 2px solid var(--line); padding-bottom: 4px; }
-    .kb-markdown h2 { font-size: 15px; font-weight: 600; margin: 14px 0 6px; color: var(--ink); }
-    .kb-markdown h3 { font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: var(--ink-soft); }
-    .kb-markdown p { margin: 6px 0; color: var(--ink); }
-    .kb-markdown ul, .kb-markdown ol { margin: 6px 0 6px 20px; color: var(--ink); }
-    .kb-markdown li { margin: 3px 0; }
-    .kb-markdown strong { color: var(--ink); }
-    .kb-markdown table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 12px; }
-    .kb-markdown th, .kb-markdown td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
-    .kb-markdown th { background: var(--bg-panel); font-weight: 600; color: var(--ink); }
-    .kb-markdown code { background: var(--line-soft); padding: 1px 4px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; }
-    .kb-markdown pre { background: var(--line-soft); padding: 10px; border-radius: 6px; overflow: auto; font-family: var(--font-mono); font-size: 11px; }
-    .kb-markdown pre code { background: transparent; padding: 0; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -700,42 +151,35 @@
           ARTHURCORP Control Centre
         </div>
         <div class="nav">
-          <a href="#" onclick="router.navigate('dashboard')" id="nav-dashboard">Dashboard</a>
-          <a href="#" onclick="router.navigate('agents')" id="nav-agents">Agents</a>
-          <a href="#" onclick="router.navigate('messaging')" id="nav-messaging">Messaging</a>
-          <a href="#" onclick="router.navigate('system')" id="nav-system">System</a>
-          <a href="#" onclick="router.navigate('knowledge')" id="nav-knowledge">Knowledge</a>
+          <a href="#" onclick="router.navigate('dashboard')">Dashboard</a>
+          <a href="#" onclick="router.navigate('agents')">Agents</a>
+          <a href="#" onclick="router.navigate('messaging')">Messaging</a>
+          <a href="#" onclick="router.navigate('system')">System</a>
         </div>
       </div>
-
       <div class="main">
         <div class="container" id="container"></div>
       </div>
     </div>
-
     <div class="toast" id="toast"></div>
     <div class="loading-overlay" id="loader">
       <div class="spinner"></div>
     </div>
   </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
-    // ---------- Global error safety ----------
+    // Global error handler - never leave loader stuck
     window.addEventListener('error', function(e) {
       console.error('JS Error:', e.message);
       try { document.getElementById('loader').style.display = 'none'; } catch(_) {}
+      try { document.getElementById('container').innerHTML = '<div style="padding:24px;color:#dc2626">JS Error: ' + escapeHtml(e.message) + '</div>'; } catch(_) {}
     });
     window.addEventListener('unhandledrejection', function(e) {
-      console.error('Unhandled rejection:', e.reason);
+      console.error('Unhandled:', e.reason);
       try { document.getElementById('loader').style.display = 'none'; } catch(_) {}
     });
 
     const API = '/api';
-    let ws = null;
-    let currentView = 'dashboard';
-    let selectedAgent = null;
-    let state = { agents: {}, tasks: [], bridges: [] };
+    let state = { agents: {}, tasks: [], selectedAgent: null };
 
     function $sel(sel, root) { return (root || document).querySelector(sel); }
     function escapeHtml(str) {
@@ -760,18 +204,16 @@
       const l = $sel('#loader');
       if (l) l.style.display = loading ? 'flex' : 'none';
     }
-
-    // Safety timeout: never let the loader stay forever
+    // Safety timeout - never leave loader stuck forever
     setTimeout(() => { try { document.getElementById('loader').style.display = 'none'; } catch(_) {} }, 10000);
 
-    // ---------- API with timeout ----------
+    // ---------- API ----------
     function fetchWithTimeout(url, opts, ms) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), ms);
       return fetch(url, { ...opts, signal: controller.signal })
         .finally(() => clearTimeout(timer));
     }
-
     async function apiGet(path) {
       const res = await fetchWithTimeout(`${API}${path}`, {}, 8000);
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -787,85 +229,37 @@
       return res.json();
     }
 
-    // ---------- WebSocket ----------
-    function connectWS() {
-      try {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        ws = new WebSocket(protocol + '//' + window.location.host + '/ws');
-        ws.onopen = function() { console.log('WS connected'); };
-        ws.onmessage = function(ev) {
-          try {
-            const msg = JSON.parse(ev.data);
-            if (msg.type === 'agents_update') {
-              state.agents = msg.payload || {};
-              if (currentView === 'dashboard') renderDashboard();
-              if (currentView === 'agents') renderAgents();
-              if (currentView === 'messaging') renderMessaging();
-            } else if (msg.type === 'task_created') {
-              state.tasks.unshift(msg.payload);
-              if (currentView === 'dashboard') renderDashboard();
-              if (currentView === 'messaging') renderMessaging();
-            } else if (msg.type === 'task_completed') {
-              const t = state.tasks.find(x => x && x.id === msg.payload.id);
-              if (t) { t.status = 'completed'; t.result = msg.payload.result; }
-              if (currentView === 'messaging') renderMessaging();
-            } else if (msg.type === 'goal_updated') {
-              const ag = state.agents[msg.payload.agent_id];
-              if (ag) { ag.current_goal = msg.payload.goal; ag.goal_status = msg.payload.status; }
-              if (currentView === 'agents') renderAgents();
-              if (currentView === 'messaging') renderMessaging();
-            } else if (msg.type === 'tool_started' || msg.type === 'tool_completed') {
-              if (currentView === 'agents') renderAgents();
-              if (currentView === 'messaging') renderMessaging();
-            } else if (msg.type === 'thought_added') {
-              if (currentView === 'agents') renderAgents();
-              if (currentView === 'messaging') renderMessaging();
-            }
-          } catch(e) { console.error('WS message error', e); }
-        };
-        ws.onclose = function() { setTimeout(connectWS, 2000); };
-        ws.onerror = function(e) { console.error('WS error', e); };
-      } catch(e) { console.error('WS setup error', e); }
-    }
-
-    // ---------- Views ----------
-    const router = {
-      navigate: function(view) {
-        currentView = view;
-        try {
-          document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
-          const nav = $sel('#nav-' + view);
-          if (nav) nav.classList.add('active');
-        } catch(_) {}
-        const container = $sel('#container');
-        if (!container) return;
-        container.innerHTML = '';
-        try {
-          if (view === 'dashboard') renderDashboard();
-          if (view === 'agents') renderAgents();
-          if (view === 'messaging') renderMessaging();
-          if (view === 'system') renderSystem();
-          if (view === 'knowledge') renderKnowledge();
-        } catch(e) {
-          container.innerHTML = '<div style="padding:24px;color:#dc2626">Error rendering ' + escapeHtml(view) + ': ' + escapeHtml(e.message) + '</div>';
-        }
-      }
-    };
-
+    // ---------- Load data ----------
     async function loadData() {
       setLoading(true);
       try {
         const agents = await apiGet('/agents');
         state.agents = agents.agents || {};
-        state.bridges = agents.bridges_running || [];
         const tasks = await apiGet('/tasks');
         state.tasks = tasks.tasks || [];
       } catch (e) {
-        showToast('Failed to load data: ' + e.message, 'error');
+        showToast('Failed to load: ' + e.message, 'error');
       } finally {
         setLoading(false);
       }
     }
+
+    // ---------- Views ----------
+    const router = {
+      navigate: function(view) {
+        const container = $sel('#container');
+        if (!container) return;
+        container.innerHTML = '';
+        try {
+          if (view === 'dashboard') renderDashboard();
+          else if (view === 'agents') renderAgents();
+          else if (view === 'messaging') renderMessaging();
+          else if (view === 'system') renderSystem();
+        } catch(e) {
+          container.innerHTML = '<div style="padding:24px;color:#dc2626">Error: ' + escapeHtml(e.message) + '</div>';
+        }
+      }
+    };
 
     // ---------- Dashboard ----------
     function renderDashboard() {
@@ -874,11 +268,9 @@
       const healthy = Object.values(state.agents).filter(a => a && a.status === 'healthy').length;
       const running = state.tasks.filter(t => t && t.status === 'running').length;
       const completed = state.tasks.filter(t => t && t.status === 'completed').length;
-
       c.innerHTML = `
         <h1>Overview</h1>
-        <p class="subtitle">Monitor agent health, tasks, and system status at a glance.</p>
-
+        <p class="subtitle">Monitor agent health, tasks, and system status.</p>
         <div class="grid">
           <div class="stat-card">
             <div class="stat-label">Agents</div>
@@ -897,23 +289,19 @@
             <div class="stat-value" style="color:var(--ink-soft)">${completed}</div>
           </div>
         </div>
-
         <div class="section">
           <div class="section-header"><div class="section-title">Agent Status</div></div>
           <div class="agents-grid" id="dashboard-agents"></div>
         </div>
-
         <div class="section">
           <div class="section-header"><div class="section-title">Recent Tasks</div></div>
           <div id="dashboard-tasks"></div>
         </div>
       `;
-
       const agContainer = $sel('#dashboard-agents');
       for (const [id, ag] of Object.entries(state.agents || {})) {
-        try { agContainer.appendChild(createAgentMiniCard(id, ag)); } catch(e) { console.error('agent card error', id, e); }
+        try { agContainer.appendChild(createAgentMiniCard(id, ag)); } catch(e) { console.error('card error', id, e); }
       }
-
       const taskContainer = $sel('#dashboard-tasks');
       const recent = (state.tasks || []).slice(0, 6);
       if (recent.length === 0) {
@@ -921,18 +309,13 @@
       } else {
         taskContainer.innerHTML = recent.map(function(t) {
           if (!t) return '';
-          const statusColor = t.status === 'completed' ? 'var(--success)' : t.status === 'running' ? 'var(--accent)' : '#6b7280';
-          const statusBg = t.status === 'completed' ? 'var(--success-soft)' : t.status === 'running' ? 'var(--accent-soft)' : '#f3f4f6';
           return '<div class="task-card">' +
-            '<div class="task-header">' +
-            '<span class="task-id">#' + escapeHtml(t.id) + '</span>' +
-            '<span class="task-status" style="background:' + statusBg + ';color:' + statusColor + '">' + escapeHtml(t.status) + '</span>' +
-            '</div>' +
+            '<div class="task-header"><span class="task-id">#' + escapeHtml(t.id) + '</span>' +
+            '<span class="task-status">' + escapeHtml(t.status) + '</span></div>' +
             '<div class="task-prompt">' + escapeHtml(t.prompt) + '</div>' +
             '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);font-family:var(--font-mono)">' +
             '<span>' + escapeHtml(t.agent) + '</span>' +
-            '<span>' + formatTime(t.created_at) + '</span>' +
-            '</div>' +
+            '<span>' + formatTime(t.created_at) + '</span></div>' +
             (t.result ? '<div class="task-result">' + escapeHtml(t.result) + '</div>' : '') +
             '</div>';
         }).join('');
@@ -973,7 +356,7 @@
       `;
       const container = $sel('#agents-list');
       for (const [id, ag] of Object.entries(state.agents || {})) {
-        try { container.appendChild(createAgentCard(id, ag)); } catch(e) { console.error('agent card error', id, e); }
+        try { container.appendChild(createAgentCard(id, ag)); } catch(e) { console.error('card error', id, e); }
       }
     }
 
@@ -984,7 +367,6 @@
       const healthy = ag.status === 'healthy';
       const statusClass = healthy ? 'status-healthy' : ag.status === 'unhealthy' ? 'status-unhealthy' : 'status-stopped';
       const dotClass = healthy ? 'dot-healthy' : ag.status === 'unhealthy' ? 'dot-unhealthy' : 'dot-stopped';
-
       let toolsHtml = '';
       if (ag.active_tools && ag.active_tools.length > 0) {
         toolsHtml = '<div class="tools-panel"><div class="section-title">Active Tools</div>' +
@@ -997,7 +379,6 @@
               (t.tool_input ? '<div class="tool-input">' + escapeHtml(t.tool_input) + '</div>' : '');
           }).join('') + '</div>';
       }
-
       let thoughtsHtml = '';
       if (ag.recent_thoughts && ag.recent_thoughts.length > 0) {
         thoughtsHtml = '<div class="thoughts-panel"><div class="section-title">Recent Thoughts</div>' +
@@ -1010,7 +391,6 @@
               '</div>';
           }).join('') + '</div>';
       }
-
       div.innerHTML = `
         <div class="agent-header">
           <div class="agent-name">${escapeHtml(ag.name || id)}</div>
@@ -1040,12 +420,10 @@
       c.innerHTML = `
         <h1>Agent Messaging</h1>
         <p class="subtitle">Send messages to agents and monitor their goals, tools, and thoughts.</p>
-
         <div class="agent-selector">
           <h3>Select Agent</h3>
           <div class="agent-list" id="agent-pills"></div>
         </div>
-
         <div class="chat-area" id="chat-area" style="display:none">
           <div class="chat-header">
             <div class="chat-title" id="chat-title">Agent</div>
@@ -1057,31 +435,28 @@
             <button class="btn btn-primary btn-send" id="btn-send">Send</button>
           </div>
         </div>
-
         <div class="empty-state" id="empty-state">
           <div style="width:48px;height:48px;border-radius:50%;background:var(--line);margin:0 auto 12px;"></div>
           <p>Select an agent to start messaging</p>
         </div>
       `;
-
       const pills = $sel('#agent-pills');
       for (const [id, ag] of Object.entries(state.agents || {})) {
         try {
           const pill = document.createElement('div');
-          pill.className = 'agent-pill' + (selectedAgent === id ? ' selected' : '');
+          pill.className = 'agent-pill' + (state.selectedAgent === id ? ' selected' : '');
           pill.innerHTML = '<div class="dot ' + (ag.status === 'healthy' ? 'dot-healthy' : ag.status === 'unhealthy' ? 'dot-unhealthy' : 'dot-stopped') + '"></div>' +
             '<span class="agent-pill-name">' + escapeHtml(ag.name || id) + '</span>';
-          pill.onclick = (function(id) { return function() { selectedAgent = id; renderMessaging(); }; })(id);
+          pill.onclick = (function(id) { return function() { state.selectedAgent = id; renderMessaging(); }; })(id);
           pills.appendChild(pill);
         } catch(e) { console.error('pill error', id, e); }
       }
-
-      if (selectedAgent) {
+      if (state.selectedAgent) {
         $sel('#chat-area').style.display = 'flex';
         $sel('#empty-state').style.display = 'none';
-        const ag = state.agents[selectedAgent];
+        const ag = state.agents[state.selectedAgent];
         if (ag) {
-          $sel('#chat-title').textContent = ag.name || selectedAgent;
+          $sel('#chat-title').textContent = ag.name || state.selectedAgent;
           $sel('#chat-meta').textContent = 'Port ' + ag.port;
         }
         const input = $sel('#chat-input');
@@ -1093,12 +468,12 @@
     }
 
     async function loadMessages() {
-      if (!selectedAgent) return;
+      if (!state.selectedAgent) return;
       try {
-        const res = await apiGet('/agents/' + selectedAgent);
-        renderAgentDetails(selectedAgent, res);
+        const res = await apiGet('/agents/' + state.selectedAgent);
+        renderAgentDetails(state.selectedAgent, res);
         const tasks = await apiGet('/tasks');
-        const msgs = (tasks.tasks || []).filter(function(t) { return t && t.agent === selectedAgent && t.is_message; });
+        const msgs = (tasks.tasks || []).filter(function(t) { return t && t.agent === state.selectedAgent && t.is_message; });
         renderMessages(msgs);
       } catch (e) {
         showToast('Failed to load messages', 'error');
@@ -1166,14 +541,14 @@
       const input = $sel('#chat-input');
       const btn = $sel('#btn-send');
       const text = (input.value || '').trim();
-      if (!text || !selectedAgent) return;
+      if (!text || !state.selectedAgent) return;
       btn.disabled = true;
       input.disabled = true;
       try {
-        await apiPost('/messages', { agent: selectedAgent, message: text });
+        await apiPost('/messages', { agent: state.selectedAgent, message: text });
         input.value = '';
-        const tasks = await apiGet(`/tasks`);
-        const msgs = (tasks.tasks || []).filter(function(t) { return t && t.agent === selectedAgent && t.is_message; });
+        const tasks = await apiGet('/tasks');
+        const msgs = (tasks.tasks || []).filter(function(t) { return t && t.agent === state.selectedAgent && t.is_message; });
         renderMessages(msgs);
       } catch (e) {
         showToast('Failed to send: ' + e.message, 'error');
@@ -1184,118 +559,34 @@
       }
     }
 
-    // ---------- Knowledge ----------
+    // ---------- Actions ----------
+    const app = {
+      setGoal: function(agentId) {
+        const goal = prompt('Enter the active goal for this agent:');
+        if (!goal) return;
+        apiPost(`/agents/${agentId}/goal`, { agent_id: agentId, goal: goal, status: 'active' })
+          .then(function() { showToast('Goal set'); loadData(); })
+          .catch(function(e) { showToast('Failed: ' + e.message, 'error'); });
+      },
+      addTool: function(agentId) {
+        const name = prompt('Enter tool name (e.g., read_file):');
+        if (!name) return;
+        const input = prompt('Enter tool input (optional):') || undefined;
+        apiPost(`/agents/${agentId}/tools`, { agent_id: agentId, tool_name: name, tool_input: input, status: 'running' })
+          .then(function() { showToast('Tool added'); loadData(); })
+          .catch(function(e) { showToast('Failed: ' + e.message, 'error'); });
+      },
+      addThought: function(agentId) {
+        const thought = prompt('Enter the thought:');
+        if (!thought) return;
+        const type = prompt('Thought type (reasoning/observation/decision/plan):', 'reasoning') || 'reasoning';
+        apiPost(`/agents/${agentId}/thoughts`, { agent_id: agentId, thought: thought, thought_type: type })
+          .then(function() { showToast('Thought recorded'); loadData(); })
+          .catch(function(e) { showToast('Failed: ' + e.message, 'error'); });
+      }
+    };
 
-async function renderKnowledge() {
-  const c = $sel('#container');
-  if (!c) return;
-  c.innerHTML = `
-    <h1>Knowledge Operations</h1>
-    <p class="subtitle">ARTHURCORP knowledge base dashboard and project templates.</p>
-
-    <div class="grid">
-      <div class="stat-card">
-        <div class="stat-label">Dashboard</div>
-        <div class="stat-value" id="kb-dashboard-files">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Templates</div>
-        <div class="stat-value" id="kb-templates-count">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Last Generated</div>
-        <div class="stat-value" id="kb-dashboard-date">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Status</div>
-        <div class="stat-value" style="color:var(--success)">Live</div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">Dashboard (PROJECT_DASHBOARD.md)</div>
-        <button class="btn btn-primary" onclick="loadKnowledgeDashboard()">Refresh</button>
-      </div>
-      <div id="kb-dashboard-content" style="border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:16px;overflow:auto;max-height:600px;">
-        <div class="empty-state"><p>Loading dashboard...</p></div>
-      </div>
-    </div>
-
-    <div class="section" style="margin-top:24px">
-      <div class="section-header"><div class="section-title">Project Templates</div></div>
-      <div id="kb-templates-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
-        <div class="empty-state"><p>Loading templates...</p></div>
-      </div>
-    </div>
-  `;
-  await loadKnowledgeDashboard();
-  await loadKnowledgeTemplates();
-}
-
-async function loadKnowledgeDashboard() {
-  try {
-    const data = await apiGet('/knowledge/dashboard');
-    const content = data.content || '';
-    const container = $sel('#kb-dashboard-content');
-    if (container) {
-      // Extract generated date
-      const dateMatch = content.match(/\*\*Generated\*\*:\s*([^\n]+)/);
-      const totalMatch = content.match(/\*\*Total Tracked Files\*\*:\s*([^\n]+)/);
-      if (dateMatch) $sel('#kb-dashboard-date').textContent = dateMatch[1].trim();
-      if (totalMatch) $sel('#kb-dashboard-files').textContent = totalMatch[1].trim();
-      container.innerHTML = '<div class="kb-markdown">' + marked.parse(content) + '</div>';
-    }
-  } catch (e) {
-    const container = $sel('#kb-dashboard-content');
-    if (container) container.innerHTML = '<div style="color:#dc2626;padding:16px">Failed to load dashboard: ' + escapeHtml(e.message) + '</div>';
-  }
-}
-
-async function loadKnowledgeTemplates() {
-  try {
-    const data = await apiGet('/knowledge/templates');
-    const templates = data.templates || [];
-    $sel('#kb-templates-count').textContent = templates.length;
-    const container = $sel('#kb-templates-list');
-    if (!container) return;
-    if (templates.length === 0) {
-      container.innerHTML = '<div class="empty-state"><p>No templates found.</p></div>';
-      return;
-    }
-    container.innerHTML = templates.map(function(t) {
-      return '<div class="agent-card" style="cursor:pointer" onclick="app.openTemplate(\'' + escapeHtml(t.name) + '\')">' +
-        '<div class="agent-name">' + escapeHtml(t.name) + '</div>' +
-        '<div class="agent-meta">' + (t.size ? (t.size / 1024).toFixed(1) + ' KB' : '—') + ' • ' + formatTime(t.modified) + '</div>' +
-        '<div style="margin-top:10px;padding:8px;background:var(--bg-panel);border-radius:6px;font-size:11px;color:var(--ink-soft);font-family:var(--font-mono);white-space:pre-wrap;word-break:break-all">' +
-        escapeHtml(t.path) + '</div>' +
-        '</div>';
-    }).join('');
-  } catch (e) {
-    showToast('Failed to load templates: ' + e.message, 'error');
-  }
-}
-
-app.openTemplate = function(name) {
-  apiGet('/knowledge/templates/' + encodeURIComponent(name))
-    .then(function(data) {
-      const c = $sel('#container');
-      c.innerHTML = `
-        <h1>Template: ${escapeHtml(data.name)}</h1>
-        <p class="subtitle">ARTHURCORP knowledge-operations template.</p>
-        <div style="border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:16px;overflow:auto;max-height:700px;">
-          <div class="kb-markdown">${marked.parse(data.content)}</div>
-        </div>
-        <div style="margin-top:16px;display:flex;gap:8px">
-          <button class="btn" onclick="router.navigate('knowledge')">Back</button>
-        </div>
-      `;
-    })
-    .catch(function(e) { showToast('Failed to load template: ' + e.message, 'error'); });
-};
-
-// ---------- System ----------
-
+    // ---------- System ----------
     async function renderSystem() {
       const c = $sel('#container');
       if (!c) return;
@@ -1359,7 +650,6 @@ app.openTemplate = function(name) {
         console.error('init loadData error', e);
         setLoading(false);
       }
-      connectWS();
       try { router.navigate('dashboard'); } catch(e) { console.error('router error', e); }
       setInterval(function() { try { loadData(); } catch(e) { console.error('refresh error', e); } }, 15000);
     }

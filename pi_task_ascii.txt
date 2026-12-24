@@ -1,0 +1,19 @@
+TASK: PROJECT ZERO STAGE 0 - Verify Current Memory Loading Works for All 4 Bridges
+
+CONTEXT: PROJECT ZERO requires verification that all A2A bridges correctly load central + individual memory at request time. This is a baseline before Stage 1-3 changes.
+
+FOR EACH BRIDGE (opencode, aider, pi, deepseek):
+1. Send a test task asking the agent to confirm which memory files it loaded
+2. Verify the response contains evidence of ARTHURCORP_TEAM_MEMORY.md content
+3. Verify the response contains evidence of agent-<name>.md content
+4. Note any failures or missing memory
+
+TEST PROMPT FOR EACH: "Confirm you are [AGENT NAME] and list the organisational facts and your individual identity that were loaded in your prompt."
+
+DELIVERABLE: A markdown report at /root/ai-workspace/docs/current-memory-loading-verification.md with:
+- Test results per bridge (PASS/FAIL/UNAVAILABLE)
+- Evidence of memory loading (quotes from responses)
+- Any issues found
+- Recommendations for fixes before migration
+
+This verifies our baseline before Stage 1-3 changes.

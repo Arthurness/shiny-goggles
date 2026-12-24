@@ -19,7 +19,11 @@ from typing import Dict, Any, Optional, List
 # Add bridges directory to path for base import
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'bridges'))
 
+# Add memory service to path for agent_memory_loader
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'project-zero', 'memory_service'))
+
 from bridges.base import AgentBridge
+import agent_memory_loader
 
 logger = logging.getLogger(__name__)
 
@@ -28,18 +32,18 @@ class OpencodeBridge(AgentBridge):
     """A2A Bridge for OpenCode agent with NVIDIA direct fallback."""
     
     AGENT_ID = "opencode"
-    MODEL_NAME = "nvidia/nemotron-3-ultra-550b-a55b"
+    MODEL_NAME = "nvidia/nemotron-3.5-lightning-30b-a3b"
     PROVIDER_NAME = "nvidia"
     DEFAULT_PORT = 4100
     
     # OpenCode server configuration
-    OPENCODE_SERVER_URL = "http://127.0.0.1:4096"
+    OPENCODE_SERVER_URL = "http://127.0.0.1:4097"
     OPENCODE_API_KEY = os.environ.get("OPENCODE_API_KEY", "")
     
     # NVIDIA direct API configuration
     NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "")
     NVIDIA_API_BASE = "https://integrate.api.nvidia.com/v1"
-    NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+    NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
     
     def __init__(self, port: Optional[int] = None, host: str = "127.0.0.1"):
         super().__init__(port, host)
@@ -72,6 +76,43 @@ class OpencodeBridge(AgentBridge):
     
     def get_provider_name(self) -> str:
         return self.PROVIDER_NAME
+    
+    def get_memory_context(self) -> str:
+        """Load memory from central service via agent_memory_loader (org + project + agent)."""
+        memory = agent_memory_loader.load_agent_memory(
+            agent_id=self.get_agent_id(),
+            project_id="project-zero"
+        )
+        return agent_memory_loader.format_memory_for_prompt(memory)
+    
+    def create_handler(self):
+        """Create the HTTP request handler class for this bridge."""
+        bridge = self
+        
+        class OpencodeBridgeHandler(AgentBridge.create_handler(self)):
+            def do_GET(self):
+                if self.path == "/.well-known/agent-card.json":
+                    return bridge.send_json_response(self, 200, {
+                        "name": "OpenCode Development Specialist",
+                        "description": "ARTHURCORP primary software development specialist powered by OpenCode.",
+                        "url": f"http://127.0.0.1:{bridge.port}/",
+                        "version": "1.0.0",
+                        "capabilities": {
+                            "streaming": False,
+                            "pushNotifications": False
+                        },
+                        "defaultInputModes": ["text"],
+                        "defaultOutputModes": ["text"],
+                        "skills": [{
+                            "id": "software-development",
+                            "name": "Software development",
+                            "description": "Primary feature development, large-scale implementation, complex multi-file development, end-to-end feature delivery.",
+                            "tags": ["coding", "software_development"]
+                        }]
+                    })
+                return super().do_GET()
+        
+        return OpencodeBridgeHandler
     
     def execute_task(self, task: str, context: Dict[str, Any]) -> Dict[str, Any]:
         """

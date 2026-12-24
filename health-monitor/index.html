@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTHURCORP Control Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a30;border-bottom:1px solid #26334d}
+h1{margin:0;font-size:25px;letter-spacing:2px}
+.sub,.muted{color:#94a6c5;font-size:12px;margin-top:7px}
+main{max-width:1100px;margin:auto;padding:20px}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat,.agent,.chat-panel{background:#141e33;border:1px solid #293751;border-radius:12px;padding:16px}
+.stat small{color:#94a6c5}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+h2{font-size:17px;margin:24px 0 12px}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.agent-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.agent h3{margin:0;font-size:16px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;background:#78859b}
+.online{background:#36d995}.offline{background:#ff647c}
+.status{font-size:12px;color:#b7c6df}
+.detail{font-size:12px;color:#94a6c5;line-height:1.7;margin-top:13px;overflow-wrap:anywhere}
+.latency{font-size:20px;margin-top:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#updated{font-size:12px;color:#94a6c5;margin:8px 0}
+button{background:#243653;color:white;border:1px solid #435b7c;border-radius:8px;padding:10px 14px;cursor:pointer}
+button:hover{background:#314a70}
+button:disabled{opacity:.5;cursor:wait}
+.chat-panel{padding:0;overflow:hidden}
+.chat-tabs{display:flex;gap:7px;padding:12px;flex-wrap:wrap;background:#101a2d;border-bottom:1px solid #293751}
+.chat-tabs button{font-size:12px;padding:9px 11px}
+.chat-tabs button.active{background:#365b91;border-color:#6c91c6}
+.chat-heading{padding:15px 17px;border-bottom:1px solid #293751}
+.chat-heading h3{margin:0 0 5px;font-size:16px}
+#messages{height:360px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
+.message{max-width:90%;padding:12px 14px;border-radius:12px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#29466d}
+.message.agent{align-self:flex-start;background:#1b2941;border:1px solid #344663}
+.message.error{align-self:flex-start;background:#402331;border:1px solid #754052}
+.message .speaker{font-size:11px;color:#9eb3d3;margin-bottom:6px;font-weight:bold}
+.chat-input{padding:13px;border-top:1px solid #293751;display:flex;gap:9px}
+textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:150px;background:#0d1729;color:#edf2ff;border:1px solid #435b7c;border-radius:9px;padding:12px;font:14px Arial}
+textarea:focus{outline:1px solid #6c91c6}
+#send{min-width:82px}
+.chat-note{padding:0 14px 13px;color:#94a6c5;font-size:11px}
+footer{padding:25px;text-align:center;color:#7183a2;font-size:12px}
+@media(max-width:500px){
+ .overview{grid-template-columns:1fr 1fr}
+ .overview .stat:last-child{grid-column:span 2}
+ #messages{height:330px}
+ .message{max-width:96%}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>ARTHURCORP</h1>
+<div class="sub">AGENT CONTROL CENTRE · SYSTEM MONITOR & TEAM CHAT</div>
+</header>
+<main>
+<div class="overview">
+ <div class="stat"><small>TEAM MEMBERS</small><strong>5</strong></div>
+ <div class="stat"><small>BRIDGES REACHABLE</small><strong id="online">—</strong></div>
+ <div class="stat"><small>BRIDGES OFFLINE</small><strong id="offline">—</strong></div>
+</div>
+
+<div class="toolbar">
+ <h2>AGENT STATUS</h2>
+ <button onclick="refresh()">↻ Refresh now</button>
+</div>
+<div id="updated">Connecting to monitor...</div>
+<div class="agents" id="agents"></div>
+
+<h2>TEAM CHAT</h2>
+<div class="chat-panel">
+ <div class="chat-tabs" id="chatTabs">
+  <button class="active" data-agent="all">All Agents</button>
+  <button data-agent="hermes">Hermes</button>
+  <button data-agent="opencode">OpenCode</button>
+  <button data-agent="aider">Aider</button>
+  <button data-agent="pi">Pi</button>
+  <button data-agent="deepseek">DeepSeek</button>
+ </div>
+ <div class="chat-heading">
+  <h3 id="chatTitle">All Agents · Managed by Hermes</h3>
+  <div class="muted" id="chatDescription">Hermes coordinates the team, delegates to specialists and integrates their results.</div>
+ </div>
+ <div id="messages">
+  <div class="message agent">
+   <div class="speaker">ARTHURCORP CONTROL CENTRE</div>
+   Select a team member or All Agents to start a conversation.
+  </div>
+ </div>
+ <form class="chat-input" id="chatForm">
+  <textarea id="prompt" placeholder="Message the team..." required></textarea>
+  <button id="send" type="submit">Send</button>
+ </form>
+ <div class="chat-note">Chats keep separate conversation contexts in this browser session. Agent responses depend on the relevant bridge or Hermes being available.</div>
+</div>
+
+<h2>SYSTEM INFORMATION</h2>
+<div class="stat">
+ <div class="muted">Monitor address</div>
+ <strong style="font-size:15px">127.0.0.1:4110</strong>
+ <div class="detail">OpenCode, Aider, Pi and DeepSeek are checked through their agent-card endpoints. Hermes is checked through its gateway process in Ubuntu Proot. A reachable bridge does not guarantee successful task execution.</div>
+</div>
+
+<h2>LIFELINE RECOVERY SYSTEM</h2>
+<div class="overview">
+ <div class="stat"><small>SUPERVISOR STATUS</small><strong id="lifeline-status">—</strong></div>
+ <div class="stat"><small>DEGRADED MODE</small><strong id="lifeline-degraded">—</strong></div>
+ <div class="stat"><small>INFERENCE AVAILABLE</small><strong id="lifeline-inference">—</strong></div>
+</div>
+
+<div class="toolbar">
+ <h2>RATE-LIMIT MONITOR</h2>
+ <button onclick="refreshLifeline()">↻ Refresh now</button>
+</div>
+<div id="lifeline-rate-limit">
+ <div class="muted">Loading rate-limit data...</div>
+</div>
+
+<div class="toolbar">
+ <h2>TASK PROTECTION</h2>
+</div>
+<div id="lifeline-tasks">
+ <div class="muted">Loading task data...</div>
+</div>
+
+<div class="toolbar">
+ <h2>FALLBACK SYSTEM</h2>
+</div>
+<div id="lifeline-fallback">
+ <div class="muted">Loading fallback data...</div>
+</div>
+
+<div class="toolbar">
+ <h2>RECOVERY HISTORY</h2>
+</div>
+<div id="lifeline-history">
+ <div class="muted">Loading recovery history...</div>
+</div>
+</main>
+<footer>ARTHURCORP · INTERNAL DEVELOPMENT SYSTEM</footer>
+
+<script>
+const agentNames={
+ all:"All Agents · Managed by Hermes",
+ hermes:"Hermes · Chief Orchestrator",
+ opencode:"OpenCode · Software Development",
+ aider:"Aider · Code Editing & Git",
+ pi:"Pi · Technical Specialist",
+ deepseek:"DeepSeek Harness · Reasoning Specialist"
+};
+const descriptions={
+ all:"Hermes coordinates the team, delegates to specialists and integrates their results.",
+ hermes:"Direct conversation with the Hermes project manager.",
+ opencode:"Direct conversation with the OpenCode development specialist.",
+ aider:"Direct conversation with the Aider code editing specialist.",
+ pi:"Direct conversation with the Pi technical specialist.",
+ deepseek:"Direct conversation with the DeepSeek Harness specialist."
+};
+let selectedAgent="all";
+const conversations={};
+const histories={};
+
+function conversationId(agent){
+ if(!conversations[agent]){
+  conversations[agent]="ac-"+agent+"-"+crypto.randomUUID();
+ }
+ return conversations[agent];
+}
+function addMessage(type,speaker,text){
+ const box=document.createElement("div");
+ box.className="message "+type;
+ const label=document.createElement("div");
+ label.className="speaker";
+ label.textContent=speaker;
+ const body=document.createElement("div");
+ body.textContent=text;
+ box.append(label,body);
+ document.getElementById("messages").appendChild(box);
+ document.getElementById("messages").scrollTop=
+  document.getElementById("messages").scrollHeight;
+}
+function renderHistory(){
+ const messages=document.getElementById("messages");
+ messages.innerHTML="";
+ const history=histories[selectedAgent]||[];
+ if(!history.length){
+  addMessage("agent","ARTHURCORP CONTROL CENTRE",
+   "Start a new conversation with "+agentNames[selectedAgent]+".");
+  return;
+ }
+ history.forEach(m=>addMessage(m.type,m.speaker,m.text));
+}
+document.querySelectorAll("#chatTabs button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedAgent=button.dataset.agent;
+  document.querySelectorAll("#chatTabs button").forEach(b=>b.classList.toggle("active",b===button));
+  document.getElementById("chatTitle").textContent=agentNames[selectedAgent];
+  document.getElementById("chatDescription").textContent=descriptions[selectedAgent];
+  document.getElementById("prompt").placeholder="Message "+selectedAgent+"...";
+  renderHistory();
+ });
+});
+
+async function refresh(){
+ const label=document.getElementById("updated");
+ label.textContent="Checking agent bridges and Hermes...";
+ try{
+  const response=await fetch("/api/status");
+  if(!response.ok)throw Error("Monitor returned "+response.status);
+  const data=await response.json();
+  const agents=data.agents;
+  const online=agents.filter(a=>a.status==="reachable").length;
+  document.getElementById("online").textContent=online;
+  document.getElementById("offline").textContent=agents.length-online;
+  document.getElementById("agents").innerHTML=agents.map(a=>`
+   <div class="agent">
+    <div class="agent-top">
+     <h3>${escapeHtml(a.agent_name)}</h3>
+     <span class="status"><i class="dot ${a.status==="reachable"?"online":"offline"}"></i>${escapeHtml(a.status)}</span>
+    </div>
+    <div class="detail">${escapeHtml(a.description||"No description available")}<br>
+     Bridge: ${escapeHtml(String(a.port))}<br>
+     Skills: ${escapeHtml((a.skills||[]).join(", ")||"Not advertised")}<br>
+     Verification: Not yet task-tested
+    </div>
+    <div class="latency">${a.latency_ms===null?"—":escapeHtml(String(a.latency_ms))+" ms"}</div>
+    <div class="muted">Response time</div>
+   </div>`).join("");
+  label.textContent="Last updated: "+data.timestamp;
+ }catch(e){
+  label.textContent="Monitor connection failed: "+e.message;
+ }
+}
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("chatForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const input=document.getElementById("prompt");
+ const send=document.getElementById("send");
+ const message=input.value.trim();
+ if(!message||send.disabled)return;
+
+ const agent=selectedAgent;
+ if(!histories[agent])histories[agent]=[];
+ histories[agent].push({type:"user",speaker:"YOU",text:message});
+ addMessage("user","YOU",message);
+ input.value="";
+ send.disabled=true;
+ send.textContent="Working...";
+
+ const pending=document.createElement("div");
+ pending.className="message agent";
+ pending.textContent=agent==="all"
+  ?"Hermes is coordinating the team..."
+  :"Waiting for "+agentNames[agent]+"...";
+ document.getElementById("messages").appendChild(pending);
+ document.getElementById("messages").scrollTop=
+  document.getElementById("messages").scrollHeight;
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    agent,
+    message,
+    conversation_id:conversationId(agent)
+   })
+  });
+  const data=await response.json();
+  pending.remove();
+  if(!response.ok||!data.ok)throw Error(data.error||"Chat request failed");
+  histories[agent].push({
+   type:"agent",
+   speaker:data.responder||agentNames[agent],
+   text:data.reply
+  });
+  addMessage("agent",data.responder||agentNames[agent],data.reply);
+ }catch(error){
+  pending.remove();
+  histories[agent].push({
+   type:"error",speaker:"ERROR",text:error.message
+  });
+  addMessage("error","ERROR",error.message);
+ }finally{
+  send.disabled=false;
+  send.textContent="Send";
+  input.focus();
+ }
+});
+document.getElementById("prompt").addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  document.getElementById("chatForm").requestSubmit();
+ }
+});
+refresh();
+setInterval(refresh,10000);
+
+async function refreshLifeline(){
+ try{
+  const response=await fetch("/api/lifeline/dashboard");
+  if(!response.ok)throw Error("LIFELINE returned "+response.status);
+  const data=await response.json();
+  
+  // Supervisor status
+  const sup=data.supervisor||{};
+  document.getElementById("lifeline-status").textContent=sup.status||"unknown";
+  document.getElementById("lifeline-status").style.color=sup.status==="running"?"#36d995":"#ff647c";
+  
+  // Degraded mode
+  const degraded=sup.degraded_mode===true;
+  document.getElementById("lifeline-degraded").textContent=degraded?"ACTIVE":"INACTIVE";
+  document.getElementById("lifeline-degraded").style.color=degraded?"#ff647c":"#36d995";
+  document.getElementById("lifeline-inference").textContent=sup.inference_available===false?"NO":"YES";
+  document.getElementById("lifeline-inference").style.color=sup.inference_available===false?"#ff647c":"#36d995";
+  
+  // Rate-limit monitor
+  const rlm=data.rate_limit_monitor||{};
+  let rlHtml="";
+  if(rlm.recent_429_incidents&&rlm.recent_429_incidents.length){
+   rlHtml=rlm.recent_429_incidents.map(i=>`
+    <div class="stat" style="grid-column:span 3">
+     <strong>${escapeHtml(i.provider_id||"unknown")}</strong> HTTP ${escapeHtml(String(i.http_status||"?"))} — ${escapeHtml(i.description||"")}
+     <div class="muted">${escapeHtml(i.created_at||"")} · ${i.severity||""} · ${i.recovery_action||""}</div>
+    </div>`).join("");
+  }else{
+   rlHtml="<div class=\"muted\">No recent 429 incidents</div>";
+  }
+  document.getElementById("lifeline-rate-limit").innerHTML=rlHtml;
+  
+  // Task protection
+  const tp=data.task_protection||{};
+  document.getElementById("lifeline-tasks").innerHTML=`
+   <div class="stat"><small>QUEUED</small><strong>${tp.queued||0}</strong></div>
+   <div class="stat"><small>RUNNING</small><strong>${tp.running||0}</strong></div>
+   <div class="stat"><small>COMPLETED</small><strong>${tp.completed||0}</strong></div>
+   <div class="stat"><small>FAILED</small><strong>${tp.failed||0}</strong></div>
+   <div class="stat"><small>AWAITING RECOVERY</small><strong>${tp.awaiting_recovery||0}</strong></div>
+  `;
+  
+  // Fallback system
+  const fs=data.fallback_system||{};
+  document.getElementById("lifeline-fallback").innerHTML=`
+   <div class="stat"><small>PRIMARY MODEL</small><strong>${fs.primary_model||"—"}</strong></div>
+   <div class="stat"><small>PRIMARY AVAILABLE</small><strong style="color:${fs.primary_available?"#36d995":"#ff647c"}">${fs.primary_available?"YES":"NO"}</strong></div>
+   <div class="stat"><small>ALTERNATIVES</small><strong>${fs.alternatives_available||0}</strong></div>
+   <div class="stat"><small>DEGRADED MODE</small><strong style="color:${fs.degraded_mode?"#ff647c":"#36d995"}">${fs.degraded_mode?"YES":"NO"}</strong></div>
+  `;
+  
+  // Recovery history
+  const rh=data.recovery_history||[];
+  if(rh.length){
+   document.getElementById("lifeline-history").innerHTML=rh.slice(0,5).map(i=>`
+    <div class="stat" style="grid-column:span 3">
+     <strong>${escapeHtml(i.type||"unknown")}</strong> — ${escapeHtml(i.description||"")}
+     <div class="muted">${escapeHtml(i.created_at||"")} · ${i.severity||""} · ${i.recovery_action||""} · ${i.resolved?"RESOLVED":"PENDING"}</div>
+    </div>`).join("");
+  }else{
+   document.getElementById("lifeline-history").innerHTML="<div class=\"muted\">No recovery history</div>";
+  }
+ }catch(e){
+  document.getElementById("lifeline-status").textContent="error";
+  document.getElementById("lifeline-status").style.color="#ff647c";
+ }
+}
+
+refreshLifeline();
+setInterval(refreshLifeline,10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/root/ai-workspace/soh-android-mod/build/android_arm64/CMakeFiles/hello_harkinian.dir
+/root/ai-workspace/soh-android-mod/build/android_arm64/CMakeFiles/smart_freelook_follow.dir
+/root/ai-workspace/soh-android-mod/build/android_arm64/CMakeFiles/build_all_mods.dir
+/root/ai-workspace/soh-android-mod/build/android_arm64/CMakeFiles/edit_cache.dir
+/root/ai-workspace/soh-android-mod/build/android_arm64/CMakeFiles/rebuild_cache.dir

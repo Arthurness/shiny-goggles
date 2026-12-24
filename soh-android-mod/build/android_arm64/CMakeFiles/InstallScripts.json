@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/root/ai-workspace/soh-android-mod/build/android_arm64/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

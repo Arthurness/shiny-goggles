@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTHURCORP Control Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:24px;background:#111a30;border-bottom:1px solid #26334d}
+h1{margin:0;font-size:25px;letter-spacing:2px}
+.sub{color:#91a2bf;font-size:13px;margin-top:7px}
+main{max-width:1100px;margin:auto;padding:22px}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat,.agent{background:#141e33;border:1px solid #293751;border-radius:12px;padding:17px}
+.stat small,.muted{color:#94a6c5}
+.stat strong{display:block;font-size:26px;margin-top:8px}
+h2{font-size:17px;margin:24px 0 12px}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.agent-top{display:flex;justify-content:space-between;align-items:center}
+.agent h3{margin:0;font-size:17px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;background:#78859b}
+.online{background:#36d995}
+.offline{background:#ff647c}
+.status{font-size:12px;color:#b7c6df}
+.detail{font-size:12px;color:#94a6c5;line-height:1.7;margin-top:15px}
+.latency{font-size:21px;margin-top:14px}
+button{background:#243653;color:white;border:1px solid #435b7c;border-radius:8px;padding:10px 15px;cursor:pointer}
+button:hover{background:#314a70}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#updated{font-size:12px;color:#94a6c5}
+footer{padding:25px;text-align:center;color:#7183a2;font-size:12px}
+@media(max-width:500px){.overview{grid-template-columns:1fr 1fr}.overview .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+<h1>ARTHURCORP</h1>
+<div class="sub">AGENT CONTROL CENTRE · SYSTEM MONITOR</div>
+</header>
+<main>
+<div class="overview">
+<div class="stat"><small>TEAM MEMBERS</small><strong>5</strong></div>
+<div class="stat"><small>BRIDGES REACHABLE</small><strong id="online">—</strong></div>
+<div class="stat"><small>BRIDGES OFFLINE</small><strong id="offline">—</strong></div>
+</div>
+<div class="toolbar">
+<h2>AGENT STATUS</h2>
+<button onclick="refresh()">↻ Refresh now</button>
+</div>
+<div id="updated">Connecting to monitor...</div>
+<div class="agents" id="agents"></div>
+<h2>SYSTEM INFORMATION</h2>
+<div class="stat">
+<div class="muted">Monitor address</div>
+<strong style="font-size:15px">127.0.0.1:4110</strong>
+<div class="detail">Bridge reachability is checked using agent-card endpoints.<br>
+A reachable bridge does not prove successful AI task execution.</div>
+</div>
+</main>
+<footer>ARTHURCORP · INTERNAL DEVELOPMENT SYSTEM</footer>
+<script>
+async function refresh(){
+const label=document.getElementById('updated');
+label.textContent='Checking agent bridges...';
+try{
+const response=await fetch('/api/status');
+if(!response.ok)throw Error('Monitor returned '+response.status);
+const data=await response.json();
+const agents=data.agents;
+const online=agents.filter(a=>a.status==='reachable').length;
+document.getElementById('online').textContent=online;
+document.getElementById('offline').textContent=agents.length-online;
+document.getElementById('agents').innerHTML=agents.map(a=>`
+<div class="agent">
+<div class="agent-top">
+<h3>${a.agent_name}</h3>
+<span class="status"><i class="dot ${a.status==='reachable'?'online':'offline'}"></i>${a.status}</span>
+</div>
+<div class="detail">${a.description||'No description available'}<br>
+Bridge port: ${a.port}<br>
+Skills: ${(a.skills||[]).join(', ')||'Not advertised'}<br>
+Verification: Not yet task-tested</div>
+<div class="latency">${a.latency_ms===null?'—':a.latency_ms+' ms'}</div>
+<div class="muted">Response time</div>
+</div>`).join('');
+label.textContent='Last updated: '+data.timestamp;
+}catch(e){label.textContent='Monitor connection failed: '+e.message}
+}
+refresh();
+setInterval(refresh,5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "agents": {
+    "Hermes": {
+      "healthy": true,
+      "detail": "native \u2014 always available",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Chief PM & Orchestrator",
+      "backup": "Native \u2014 always available"
+    },
+    "OpenCode": {
+      "healthy": true,
+      "detail": "HTTP 200 \u2014 {\"status\": \"healthy\", \"agent\": \"opencode\", \"model\": \"nvidia/nemotron-3.5-lightni",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Primary Software Developer",
+      "backup": "Aider (editing), Pi (lightweight)"
+    },
+    "Aider": {
+      "healthy": true,
+      "detail": "HTTP 200 \u2014 {\"status\": \"healthy\", \"agent\": \"aider\", \"model\": \"nvidia/nemotron-3.5-super-vl-1",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Code Editing & Git",
+      "backup": "OpenCode (dev), Pi (scripts)"
+    },
+    "Pi": {
+      "healthy": true,
+      "detail": "HTTP 200 \u2014 {\"status\": \"healthy\", \"agent\": \"pi\", \"model\": \"nvidia/nemotron-3.5-super-vl-120b",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Lightweight Coding & Technical",
+      "backup": "Aider (editing), OpenCode (dev)"
+    },
+    "DeepSeek Harness": {
+      "healthy": false,
+      "detail": "HTTP 404 \u2014 Not Found",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Reasoning & Specialist Dev",
+      "backup": "OpenCode (dev), Pi (verification)"
+    },
+    "Cline": {
+      "healthy": true,
+      "detail": "HTTP 200 \u2014 {\"status\": \"healthy\", \"agent\": \"cline\", \"model\": \"nvidia/nemotron-3.5-super-vl-1",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Software Development",
+      "backup": "OpenCode (dev), Aider (editing)"
+    },
+    "LIFELINE Supervisor": {
+      "healthy": true,
+      "detail": "HTTP 200 \u2014 {\"status\": \"healthy\", \"uptime_seconds\": 25845, \"version\": \"1.0.0\"}",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Recovery & Resilience",
+      "backup": "None \u2014 critical infrastructure"
+    },
+    "Control Centre": {
+      "healthy": false,
+      "detail": "HTTP 404 \u2014 Not Found",
+      "last_checked": "2026-12-24 18:46:55",
+      "role": "Dashboard & Monitoring",
+      "backup": "None \u2014 web interface"
+    }
+  },
+  "incidents": [
+    {
+      "id": "INC-1798138015",
+      "agent": "DeepSeek Harness",
+      "detail": "HTTP 404 \u2014 Not Found",
+      "detected_at": "2026-12-24 18:46:55",
+      "log_path": "/root/ai-workspace/knowledge-operations/AUDIT_LOGS/AUDIT-1798138015_agent_failure_deepseek_harness.md",
+      "resolved": false
+    },
+    {
+      "id": "INC-1798138015",
+      "agent": "Control Centre",
+      "detail": "HTTP 404 \u2014 Not Found",
+      "detected_at": "2026-12-24 18:46:55",
+      "log_path": "/root/ai-workspace/knowledge-operations/AUDIT_LOGS/AUDIT-1798138015_agent_failure_control_centre.md",
+      "resolved": false
+    }
+  ],
+  "last_check": "2026-12-24 18:46:55"
+}

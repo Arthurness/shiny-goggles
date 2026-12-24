@@ -18,7 +18,11 @@ from typing import Dict, Any, Optional, List
 # Add bridges directory to path for base import
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'bridges'))
 
+# Add memory service to path for agent_memory_loader
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'project-zero', 'memory_service'))
+
 from bridges.base import AgentBridge
+import agent_memory_loader
 
 logger = logging.getLogger(__name__)
 
@@ -27,12 +31,15 @@ class AiderBridge(AgentBridge):
     """A2A Bridge for Aider agent with NVIDIA Nemotron."""
     
     AGENT_ID = "aider"
-    MODEL_NAME = "nvidia/nemotron-3-ultra-550b-a55b"
+    # nemotron-3-ultra-550b-a55b is BROKEN on NVIDIA's side since 2026-12-24
+    # (404 "Function ... Not found for account" on every request). Using a
+    # working Nemotron instead; revert when NVIDIA fixes Ultra.
+    MODEL_NAME = "nvidia/nemotron-3.5-super-vl-120b-a12b"
     PROVIDER_NAME = "nvidia"
     DEFAULT_PORT = 4101
     
-    # Aider configuration
-    AIDER_MODEL = "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"
+    # Aider configuration (litellm nvidia_nim provider prefix + NVIDIA model id)
+    AIDER_MODEL = "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b"
     
     def __init__(self, port: Optional[int] = None, host: str = "127.0.0.1"):
         super().__init__(port, host)
@@ -95,14 +102,20 @@ class AiderBridge(AgentBridge):
                         # Direct key
                         if "NVIDIA_API_KEY" in data:
                             return data["NVIDIA_API_KEY"]
-                        # Nested under providers
-                        if "providers" in data and "nvidia" in data["providers"]:
-                            return data["providers"]["nvidia"].get("api_key", "")
+                        # Nested under providers (Pi's models.json uses camelCase "apiKey")
+                        if isinstance(data.get("providers"), dict):
+                            nvidia = data["providers"].get("nvidia")
+                            if isinstance(nvidia, dict):
+                                key = nvidia.get("apiKey") or nvidia.get("api_key") or ""
+                                if key:
+                                    return key
                         # Nested under models
-                        if "models" in data:
+                        if isinstance(data.get("models"), dict):
                             for model_info in data["models"].values():
-                                if isinstance(model_info, dict) and "api_key" in model_info:
-                                    return model_info["api_key"]
+                                if isinstance(model_info, dict):
+                                    key = model_info.get("apiKey") or model_info.get("api_key") or ""
+                                    if key:
+                                        return key
             except Exception:
                 continue
         
@@ -144,6 +157,43 @@ class AiderBridge(AgentBridge):
     
     def get_provider_name(self) -> str:
         return self.PROVIDER_NAME
+    
+    def get_memory_context(self) -> str:
+        """Load memory from central service via agent_memory_loader (org + project + agent)."""
+        memory = agent_memory_loader.load_agent_memory(
+            agent_id=self.get_agent_id(),
+            project_id="project-zero"
+        )
+        return agent_memory_loader.format_memory_for_prompt(memory)
+    
+    def create_handler(self):
+        """Create the HTTP request handler class for this bridge."""
+        bridge = self
+        
+        class AiderBridgeHandler(AgentBridge.create_handler(self)):
+            def do_GET(self):
+                if self.path == "/.well-known/agent-card.json":
+                    return bridge.send_json_response(self, 200, {
+                        "name": "Aider Code Specialist",
+                        "description": "ARTHURCORP precision code editing, refactoring & git specialist powered by Aider + NVIDIA Nemotron.",
+                        "url": f"http://127.0.0.1:{bridge.port}/",
+                        "version": "1.0.0",
+                        "capabilities": {
+                            "streaming": False,
+                            "pushNotifications": False
+                        },
+                        "defaultInputModes": ["text"],
+                        "defaultOutputModes": ["text"],
+                        "skills": [{
+                            "id": "code-editing",
+                            "name": "Code editing, refactoring & git",
+                            "description": "Targeted code edits, complex refactoring across files, git operations, code review.",
+                            "tags": ["code_editing", "refactoring", "git"]
+                        }]
+                    })
+                return super().do_GET()
+        
+        return AiderBridgeHandler
     
     def execute_task(self, task: str, context: Dict[str, Any]) -> Dict[str, Any]:
         """

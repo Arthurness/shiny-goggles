@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTHURCORP Control Centre — LIFELINE Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a30;border-bottom:1px solid #26334d}
+h1{margin:0;font-size:25px;letter-spacing:2px}
+.sub,.muted{color:#94a6c5;font-size:12px;margin-top:7px}
+main{max-width:1200px;margin:auto;padding:20px}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat,.agent,.chat-panel,.lifeline-panel{background:#141e33;border:1px solid #293751;border-radius:12px;padding:16px}
+.stat small{color:#94a6c5}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+h2{font-size:17px;margin:24px 0 12px}
+h3{font-size:15px;margin:16px 0 8px;color:#b7c6df}
+h4{font-size:13px;margin:12px 0 6px;color:#94a6c5}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.agent-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.agent h3{margin:0;font-size:16px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;background:#78859b}
+.online{background:#36d995}.offline{background:#ff647c}.degraded{background:#ffb340}.warning{background:#ff647c}
+.status{font-size:12px;color:#b7c6df}
+.detail{font-size:12px;color:#94a6c5;line-height:1.7;margin-top:13px;overflow-wrap:anywhere}
+.latency{font-size:20px;margin-top:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#updated{font-size:12px;color:#94a6c5;margin:8px 0}
+button{background:#243653;color:white;border:1px solid #435b7c;border-radius:8px;padding:10px 14px;cursor:pointer}
+button:hover{background:#314a70}
+button:disabled{opacity:.5;cursor:wait}
+.chat-panel{padding:0;overflow:hidden}
+.chat-tabs{display:flex;gap:7px;padding:12px;flex-wrap:wrap;background:#101a2d;border-bottom:1px solid #293751}
+.chat-tabs button{font-size:12px;padding:9px 11px}
+.chat-tabs button.active{background:#365b91;border-color:#6c91c6}
+.chat-heading{padding:15px 17px;border-bottom:1px solid #293751}
+.chat-heading h3{margin:0 0 5px;font-size:16px}
+#messages{height:360px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
+.message{max-width:90%;padding:12px 14px;border-radius:12px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#29466d}
+.message.agent{align-self:flex-start;background:#1b2941;border:1px solid #344663}
+.message.error{align-self:flex-start;background:#402331;border:1px solid #754052}
+.message .speaker{font-size:11px;color:#9eb3d3;margin-bottom:6px;font-weight:bold}
+.chat-input{padding:13px;border-top:1px solid #293751;display:flex;gap:9px}
+textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:150px;background:#0d1729;color:#edf2ff;border:1px solid #435b7c;border-radius:9px;padding:12px;font:14px Arial}
+textarea:focus{outline:1px solid #6c91c6}
+#send{min-width:82px}
+.chat-note{padding:0 14px 13px;color:#94a6c5;font-size:11px}
+footer{padding:25px;text-align:center;color:#7183a2;font-size:12px}
+
+/* LIFELINE specific styles */
+.lifeline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.lifeline-section{background:#101a2d;border:1px solid #293751;border-radius:10px;padding:16px}
+.lifeline-section h4{margin-top:0;border-bottom:1px solid #293751;padding-bottom:8px}
+.lifeline-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e2d44}
+.lifeline-row:last-child{border-bottom:none}
+.lifeline-label{font-size:13px;color:#b7c6df}
+.lifeline-value{font-size:13px;font-weight:600}
+.lifeline-value.ok{color:#36d995}
+.lifeline-value.warn{color:#ffb340}
+.lifeline-value.error{color:#ff647c}
+.lifeline-value.unknown{color:#78859b}
+
+.rate-limit-table{width:100%;font-size:12px;border-collapse:collapse}
+.rate-limit-table th,.rate-limit-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #1e2d44}
+.rate-limit-table th{color:#94a6c5;font-weight:600;background:#101a2d}
+.rate-limit-table tr:hover{background:#16223a}
+
+.task-table{width:100%;font-size:12px;border-collapse:collapse}
+.task-table th,.task-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #1e2d44}
+.task-table th{color:#94a6c5;font-weight:600;background:#101a2d}
+.task-table tr:hover{background:#16223a}
+.status-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.status-queued{background:#243653;color:#94a6c5}
+.status-running{background:#1a3a5c;color:#6c91c6}
+.status-checkpointed{background:#1a4a3a;color:#36d995}
+.status-completed{background:#0d3d1a;color:#36d995}
+.status-failed{background:#3d1a1a;color:#ff647c}
+.status-awaiting_recovery{background:#3d2a1a;color:#ffb340}
+
+.fallback-table{width:100%;font-size:12px;border-collapse:collapse}
+.fallback-table th,.fallback-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #1e2d44}
+.fallback-table th{color:#94a6c5;font-weight:600;background:#101a2d}
+.fallback-table tr:hover{background:#16223a}
+.compat-bar{height:6px;background:#1e2d44;border-radius:3px;overflow:hidden;width:100px}
+.compat-fill{height:100%;border-radius:3px;transition:width 0.3s}
+.compat-high{background:#36d995}
+.compat-medium{background:#ffb340}
+.compat-low{background:#ff647c}
+
+.incident-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.incident{padding:10px;background:#101a2d;border:1px solid #293751;border-radius:8px}
+.incident-header{display:flex;justify-content:space-between;font-size:11px;color:#94a6c5;margin-bottom:4px}
+.incident-type{font-weight:600;text-transform:uppercase}
+.incident-critical{color:#ff647c}
+.incident-warning{color:#ffb340}
+.incident-info{color:#6c91c6}
+.incident-desc{font-size:12px;color:#edf2ff}
+.incident-details{font-size:11px;color:#78859b;margin-top:4px;font-family:monospace}
+.incident-resolved{opacity:0.6}
+
+.degraded-banner{
+  background:linear-gradient(90deg,#3d2a1a,#3d1a1a);
+  border:1px solid #ff647c;
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.degraded-banner.hidden{display:none}
+.degraded-icon{font-size:24px}
+.degraded-text{flex:1}
+.degraded-text strong{color:#ffb340;font-size:15px}
+.degraded-text span{color:#b7c6df;font-size:13px}
+.degraded-actions{display:flex;gap:8px}
+
+@media(max-width:500px){
+ .overview{grid-template-columns:1fr 1fr}
+ .overview .stat:last-child{grid-column:span 2}
+ #messages{height:330px}
+ .message{max-width:96%}
+ .lifeline-grid{grid-template-columns:1fr}
+ .rate-limit-table,.task-table,.fallback-table{font-size:11px}
+ .rate-limit-table th,.rate-limit-table td,
+ .task-table th,.task-table td,
+ .fallback-table th,.fallback-table td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>ARTHURCORP</h1>
+<div class="sub">AGENT CONTROL CENTRE · LIFELINE DASHBOARD</div>
+</header>
+<main>
+
+<!-- Degraded Mode Banner -->
+<div id="degradedBanner" class="degraded-banner hidden">
+ <div class="degraded-icon">⚠</div>
+ <div class="degraded-text">
+  <strong>LIFELINE DEGRADED MODE ACTIVE</strong>
+  <span id="degradedReason">Reason: —</span>
+ </div>
+ <div class="degraded-actions">
+  <button onclick="openControlCentre()">Open Full Dashboard</button>
+  <button onclick="refreshLifeline()">Refresh Status</button>
+ </div>
+</div>
+
+<!-- Overview Stats -->
+<div class="overview">
+ <div class="stat"><small>OVERALL HEALTH</small><strong id="overallHealth">—</strong></div>
+ <div class="stat"><small>PROVIDERS HEALTHY</small><strong id="providersHealthy">—</strong></div>
+ <div class="stat"><small>TASKS PROTECTED</small><strong id="tasksProtected">—</strong></div>
+ <div class="stat"><small>INCIDENTS (24h)</small><strong id="incidents24h">—</strong></div>
+</div>
+
+<!-- Organisation Health -->
+<div class="toolbar">
+ <h2>ORGANISATION HEALTH</h2>
+ <button onclick="refreshLifeline()">↻ Refresh</button>
+</div>
+<div id="lifelineUpdated" class="muted">Loading LIFELINE data...</div>
+<div class="lifeline-grid" id="orgHealthGrid">
+ <div class="lifeline-section">
+  <h4>Provider Availability</h4>
+  <div id="providerAvail">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Agent Process Status</h4>
+  <div id="agentProcessStatus">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Bridge Status</h4>
+  <div id="bridgeStatus">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Inference Availability</h4>
+  <div id="inferenceAvail">Loading...</div>
+ </div>
+</div>
+
+<!-- Rate-Limit Monitor -->
+<h2>RATE-LIMIT MONITOR</h2>
+<div class="lifeline-grid">
+ <div class="lifeline-section">
+  <h4>Active Rate-Limit Events</h4>
+  <div id="rateLimitTable">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Provider Cooldown Status</h4>
+  <div id="cooldownStatus">Loading...</div>
+ </div>
+</div>
+
+<!-- Task Protection -->
+<h2>TASK PROTECTION</h2>
+<div class="lifeline-grid">
+ <div class="lifeline-section">
+  <h4>Task Queue Status</h4>
+  <div id="taskQueueSummary">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Tasks Requiring Attention</h4>
+  <div id="tasksAttention">Loading...</div>
+ </div>
+</div>
+
+<!-- Fallback System -->
+<h2>FALLBACK SYSTEM</h2>
+<div class="lifeline-grid">
+ <div class="lifeline-section">
+  <h4>Fallback Registry</h4>
+  <div id="fallbackRegistry">Loading...</div>
+ </div>
+ <div class="lifeline-section">
+  <h4>Recent Fallback Decisions</h4>
+  <div id="fallbackDecisions">Loading...</div>
+ </div>
+</div>
+
+<!-- Recovery History -->
+<h2>RECOVERY HISTORY</h2>
+<div class="lifeline-section">
+ <h4>Recent Incidents & Recovery Actions</h4>
+ <div id="recoveryHistory">Loading...</div>
+</div>
+
+<!-- System Information -->
+<h2>SYSTEM INFORMATION</h2>
+<div class="stat">
+ <div class="muted">LIFELINE Supervisor</div>
+ <strong style="font-size:15px">http://127.0.0.1:4104/v1</strong>
+ <div class="detail">Independent local recovery system. Runs without Hermes or external AI inference.</div>
+</div>
+<div class="stat">
+ <div class="muted">Control Centre</div>
+ <strong style="font-size:15px">http://127.0.0.1:4110</strong>
+ <div class="detail">Agent monitoring and team chat. LIFELINE data proxied from supervisor.</div>
+</div>
+</main>
+<footer>ARTHURCORP · LIFELINE DASHBOARD · INTERNAL DEVELOPMENT SYSTEM</footer>
+
+<script>
+const LIFELINE_API = "http://127.0.0.1:4104/v1";
+const CONTROL_API = "http://127.0.0.1:4110/api/status";
+
+let refreshInterval = null;
+
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function formatTime(iso) {
+ if (!iso) return "—";
+ try {
+  const d = new Date(iso.replace("Z", "+00:00"));
+  return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}) + " " + d.toLocaleDateString();
+ } catch { return iso; }
+}
+
+function formatDuration(seconds) {
+ if (!seconds || seconds < 0) return "—";
+ if (seconds < 60) return seconds + "s";
+ if (seconds < 3600) return Math.floor(seconds/60) + "m " + (seconds%60) + "s";
+ return Math.floor(seconds/3600) + "h " + Math.floor((seconds%3600)/60) + "m";
+}
+
+function statusClass(status) {
+ const s = String(status).toLowerCase();
+ if (s === "healthy" || s === "reachable" || s === "ok" || s === "success") return "ok";
+ if (s === "degraded" || s === "rate_limited" || s === "cooldown" || s === "warning") return "warn";
+ if (s === "unavailable" || s === "offline" || s === "error" || s === "quota_exhausted" || s === "failed" || s === "critical") return "error";
+ return "unknown";
+}
+
+function statusBadge(status) {
+ const cls = "status-" + String(status).toLowerCase().replace("_", "-");
+ return '<span class="status-badge ' + cls + '">' + escapeHtml(status) + '</span>';
+}
+
+async function fetchJson(url) {
+ try {
+  const res = await fetch(url, {cache: "no-store"});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.json();
+ } catch (e) {
+  console.error("Fetch failed:", url, e);
+  return null;
+}
+async function postJson(url, body) {
+ try {
+  const res = await fetch(url, {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify(body),
+   cache: "no-store"
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.json();
+ } catch (e) {
+  console.error("Post failed:", url, e);
+  return null;
+}
+
+function renderProviderAvailability(providers) {
+ if (!providers || !providers.length) return '<div class="muted">No providers registered</div>';
+ return providers.map(p => {
+  const health = p.health || "unknown";
+  const cls = statusClass(health);
+  const rl = p.rate_limit_status;
+  let rlText = "No limit data";
+  if (rl && rl.limit !== null) {
+   rlText = rl.remaining + "/" + rl.limit + " remaining";
+   if (rl.reset_at) rlText += ", resets " + formatTime(rl.reset_at);
+  }
+  return '<div class="lifeline-row">' +
+   '<span class="lifeline-label"><span class="dot ' + cls + '"></span>' + escapeHtml(p.name) + ' (' + escapeHtml(p.provider_id) + ')</span>' +
+   '<span class="lifeline-value ' + cls + '">' + escapeHtml(health) + '</span>' +
+   '</div><div class="detail" style="margin:-8px 0 8px;font-size:11px">Models: ' + escapeHtml((p.models||[]).join(", ")) + ' | ' + escapeHtml(rlText) + '</div>';
+ }).join("");
+}
+
+function renderAgentProcessStatus(bridges, hermes) {
+ const all = [...(bridges||[]), hermes].filter(Boolean);
+ if (!all.length) return '<div class="muted">No agent data</div>';
+ return all.map(a => {
+  const st = a.status || "offline";
+  const cls = statusClass(st);
+  return '<div class="lifeline-row">' +
+   '<span class="lifeline-label"><span class="dot ' + cls + '"></span>' + escapeHtml(a.agent_name || a.name) + '</span>' +
+   '<span class="lifeline-value ' + cls + '">' + escapeHtml(st) + (a.latency_ms ? " (" + a.latency_ms + "ms)" : "") + '</span>' +
+   '</div>';
+ }).join("");
+}
+
+function renderBridgeStatus(bridges) {
+ if (!bridges || !bridges.length) return '<div class="muted">No bridge data</div>';
+ return bridges.map(b => {
+  const st = b.status || "offline";
+  const cls = statusClass(st);
+  return '<div class="lifeline-row">' +
+   '<span class="lifeline-label"><span class="dot ' + cls + '"></span>' + escapeHtml(b.name) + ' (port ' + b.port + ')</span>' +
+   '<span class="lifeline-value ' + cls + '">' + escapeHtml(st) + (b.latency_ms ? " " + b.latency_ms + "ms" : "") + '</span>' +
+   '</div>';
+ }).join("");
+}
+
+function renderInferenceAvailability(providers) {
+ if (!providers || !providers.length) return '<div class="muted">No providers</div>';
+ const healthy = providers.filter(p => p.health === "healthy").length;
+ const total = providers.length;
+ return '<div class="lifeline-row">' +
+  '<span class="lifeline-label">Providers Healthy</span>' +
+  '<span class="lifeline-value ' + (healthy === total ? "ok" : healthy > 0 ? "warn" : "error") + '">' + healthy + ' / ' + total + '</span>' +
+  '</div>' +
+  providers.map(p => {
+   const health = p.health || "unknown";
+   const cls = statusClass(health);
+   const models = (p.models||[]).map(m => {
+    const available = health === "healthy";
+    return '<span class="lifeline-value ' + (available ? "ok" : "error") + '" style="margin-right:8px">' + escapeHtml(m) + ': ' + (available ? "Available" : "Unavailable") + '</span>';
+   }).join("");
+   return '<div class="detail" style="margin:4px 0 8px"><strong>' + escapeHtml(p.name) + ':</strong> ' + models + '</div>';
+  }).join("");
+}
+
+function renderRateLimitTable(events) {
+ if (!events || !events.length) return '<div class="muted">No recent rate-limit events</div>';
+ return '<table class="rate-limit-table"><thead><tr>' +
+  '<th>Time</th><th>Provider</th><th>Model</th><th>Agent</th><th>Status</th><th>Cooldown</th><th>Quota Exhausted</th>' +
+  '</tr></thead><tbody>' +
+  events.slice(0, 20).map(e => {
+   const time = formatTime(e.timestamp);
+   const cls = e.is_quota_exhausted ? "error" : "warn";
+   const cooldown = e.cooldown_until ? formatTime(e.cooldown_until) : (e.retry_after_header ? e.retry_after_header + "s" : "—");
+   return '<tr>' +
+    '<td>' + escapeHtml(time) + '</td>' +
+    '<td>' + escapeHtml(e.provider_id) + '</td>' +
+    '<td>' + escapeHtml(e.model || "—") + '</td>' +
+    '<td>' + escapeHtml(e.agent_id || "—") + '</td>' +
+    '<td><span class="lifeline-value ' + cls + '">HTTP ' + e.http_status + '</span></td>' +
+    '<td>' + escapeHtml(cooldown) + '</td>' +
+    '<td>' + (e.is_quota_exhausted ? '<span class="lifeline-value error">YES</span>' : '<span class="lifeline-value ok">No</span>') + '</td>' +
+    '</tr>';
+  }).join("") +
+  '</tbody></table>';
+}
+
+function renderCooldownStatus(providers) {
+ if (!providers || !providers.length) return '<div class="muted">No providers</div>';
+ return providers.map(p => {
+  const cooldown = p.cooldown_until;
+  const health = p.health || "unknown";
+  if (!cooldown && health !== "rate_limited" && health !== "quota_exhausted") {
+   return '<div class="lifeline-row"><span class="lifeline-label"><span class="dot ok"></span>' + escapeHtml(p.name) + '</span><span class="lifeline-value ok">No cooldown</span></div>';
+  }
+  const cls = statusClass(health);
+  let retryAfter = "—";
+  if (cooldown) {
+   try {
+    const cd = new Date(cooldown.replace("Z", "+00:00"));
+    const now = new Date();
+    const diff = Math.max(0, Math.floor((cd - now) / 1000));
+    retryAfter = formatDuration(diff);
+   } catch {}
+  }
+  return '<div class="lifeline-row">' +
+   '<span class="lifeline-label"><span class="dot ' + cls + '"></span>' + escapeHtml(p.name) + '</span>' +
+   '<span class="lifeline-value ' + cls + '">' + escapeHtml(health) + '</span>' +
+   '</div><div class="detail" style="margin:-8px 0 8px;font-size:11px">Cooldown until: ' + escapeHtml(cooldown || "—") + ' | Retry after: ' + escapeHtml(retryAfter) + '</div>';
+ }).join("");
+}
+
+function renderTaskQueueSummary(tasks) {
+ if (!tasks) return '<div class="muted">No task data</div>';
+ const counts = {queued:0, running:0, checkpointed:0, completed:0, failed:0, awaiting_recovery:0};
+ (tasks||[]).forEach(t => { if (counts.hasOwnProperty(t.status)) counts[t.status]++; });
+ return '<div class="lifeline-row"><span class="lifeline-label">Queued</span><span class="lifeline-value">' + counts.queued + '</span></div>' +
+  '<div class="lifeline-row"><span class="lifeline-label">Running</span><span class="lifeline-value warn">' + counts.running + '</span></div>' +
+  '<div class="lifeline-row"><span class="lifeline-label">Checkpointed</span><span class="lifeline-value ok">' + counts.checkpointed + '</span></div>' +
+  '<div class="lifeline-row"><span class="lifeline-label">Completed</span><span class="lifeline-value ok">' + counts.completed + '</span></div>' +
+  '<div class="lifeline-row"><span class="lifeline-label">Failed</span><span class="lifeline-value error">' + counts.failed + '</span></div>' +
+  '<div class="lifeline-row"><span class="lifeline-label">Awaiting Recovery</span><span class="lifeline-value warn">' + counts.awaiting_recovery + '</span></div>';
+}
+
+function renderTasksAttention(tasks) {
+ if (!tasks || !tasks.length) return '<div class="muted">No tasks requiring attention</div>';
+ const attention = tasks.filter(t => ["running", "checkpointed", "failed", "awaiting_recovery"].includes(t.status));
+ if (!attention.length) return '<div class="muted">No tasks requiring attention</div>';
+ return '<table class="task-table"><thead><tr><th>Task ID</th><th>Agent</th><th>Status</th><th>Description</th><th>Retry</th><th>Checkpoint</th></tr></thead><tbody>' +
+  attention.slice(0, 15).map(t => {
+   const shortId = t.task_id.slice(0, 8) + "...";
+   const desc = t.description ? escapeHtml(t.description.slice(0, 50)) + (t.description.length > 50 ? "..." : "") : "—";
+   const cp = t.last_checkpoint_at ? formatTime(t.last_checkpoint_at) : "—";
+   return '<tr>' +
+    '<td title="' + escapeHtml(t.task_id) + '">' + shortId + '</td>' +
+    '<td>' + escapeHtml(t.agent_id) + '</td>' +
+    '<td>' + statusBadge(t.status) + '</td>' +
+    '<td>' + desc + '</td>' +
+    '<td>' + t.retry_count + '/' + t.max_retries + '</td>' +
+    '<td>' + cp + '</td>' +
+    '</tr>';
+  }).join("") +
+  '</tbody></table>';
+}
+
+function renderFallbackRegistry(registry) {
+ if (!registry || !registry.providers || !registry.providers.length) return '<div class="muted">No fallback providers registered</div>';
+ return '<table class="fallback-table"><thead><tr><th>Provider</th><th>Models</th><th>Capabilities</th><th>Priority</th><th>Auth</th><th>Status</th></tr></thead><tbody>' +
+  registry.providers.map(p => {
+   const health = p.health || "unknown";
+   const cls = statusClass(health);
+   return '<tr>' +
+    '<td>' + escapeHtml(p.name) + ' (' + escapeHtml(p.provider_id) + ')</td>' +
+    '<td>' + escapeHtml((p.models||[]).join(", ")) + '</td>' +
+    '<td>' + escapeHtml((p.capabilities||[]).join(", ")) + '</td>' +
+    '<td>' + p.priority + '</td>' +
+    '<td>' + (p.auth_configured ? '<span class="lifeline-value ok">✓</span>' : '<span class="lifeline-value warn">✗</span>') + '</td>' +
+    '<td><span class="lifeline-value ' + cls + '">' + escapeHtml(health) + '</span></td>' +
+    '</tr>';
+  }).join("") +
+  '</tbody></table>';
+}
+
+function renderFallbackDecisions(decisions) {
+ if (!decisions || !decisions.length) return '<div class="muted">No fallback decisions recorded</div>';
+ return '<table class="fallback-table"><thead><tr><th>Time</th><th>Task</th><th>Primary → Fallback</th><th>Model</th><th>Match</th><th>Reason</th><th>Authorised</th></tr></thead><tbody>' +
+  decisions.slice(0, 15).map(d => {
+   const time = formatTime(d.created_at);
+   const matchPct = Math.round((d.capability_match_score || 0) * 100);
+   let matchCls = "compat-high";
+   if (matchPct < 70) matchCls = "compat-low";
+   else if (matchPct < 85) matchCls = "compat-medium";
+   return '<tr>' +
+    '<td>' + escapeHtml(time) + '</td>' +
+    '<td title="' + escapeHtml(d.task_id) + '">' + d.task_id.slice(0, 8) + '...</td>' +
+    '<td>' + escapeHtml(d.primary_provider) + ' → ' + escapeHtml(d.fallback_provider) + '</td>' +
+    '<td>' + escapeHtml(d.fallback_model) + '</td>' +
+    '<td><div class="compat-bar"><div class="compat-fill ' + matchCls + '" style="width:' + matchPct + '%"></div></div> ' + matchPct + '%</td>' +
+    '<td>' + escapeHtml(d.reason) + '</td>' +
+    '<td>' + (d.authorised_by ? escapeHtml(d.authorised_by) : '<span class="muted">—</span>') + '</td>' +
+    '</tr>';
+  }).join("") +
+  '</tbody></table>';
+}
+
+function renderRecoveryHistory(incidents) {
+ if (!incidents || !incidents.length) return '<div class="muted">No incidents recorded</div>';
+ return '<div class="incident-list">' +
+  incidents.slice(0, 20).map(i => {
+   const time = formatTime(i.created_at);
+   const sevCls = "incident-" + (i.severity || "info");
+   const resolved = i.resolved ? " incident-resolved" : "";
+   const details = i.details ? '<div class="incident-details">' + escapeHtml(typeof i.details === "string" ? i.details : JSON.stringify(i.details)) + '</div>' : "";
+   return '<div class="incident' + resolved + '">' +
+    '<div class="incident-header"><span class="incident-type ' + sevCls + '">' + escapeHtml(i.type) + '</span><span>' + escapeHtml(time) + '</span></div>' +
+    '<div class="incident-desc">' + escapeHtml(i.description) + '</div>' +
+    details +
+    (i.recovery_action ? '<div class="detail" style="margin-top:4px"><strong>Recovery:</strong> ' + escapeHtml(i.recovery_action) + (i.resolved_at ? ' (resolved ' + formatTime(i.resolved_at) + ')' : '') + '</div>' : '') +
+    '</div>';
+  }).join("") +
+  '</div>';
+}
+
+async function refreshLifeline() {
+ document.getElementById("lifelineUpdated").textContent = "Loading LIFELINE data...";
+
+ // Fetch all data in parallel
+ const [status, providers, tasks, fallbackRegistry, fallbackDecisions, incidents, controlStatus] = await Promise.all([
+  fetchJson(LIFELINE_API + "/status"),
+  fetchJson(LIFELINE_API + "/providers"),
+  fetchJson(LIFELINE_API + "/tasks?limit=100"),
+  fetchJson(LIFELINE_API + "/fallback/registry"),
+  fetchJson(LIFELINE_API + "/fallback/decisions?limit=50"), // This endpoint might not exist yet
+  fetchJson(LIFELINE_API + "/incidents?limit=50"),
+  fetchJson(CONTROL_API)
+ ]);
+
+ // Handle degraded mode banner
+ const degraded = status && status.degraded_mode;
+ const banner = document.getElementById("degradedBanner");
+ const reasonEl = document.getElementById("degradedReason");
+ if (degraded) {
+  banner.classList.remove("hidden");
+  reasonEl.textContent = "Reason: " + (status.degraded_reason || "unknown");
+ } else {
+  banner.classList.add("hidden");
+ }
+
+ // Overall health
+ const overall = document.getElementById("overallHealth");
+ if (status) {
+  const providersSummary = status.providers || {};
+  const healthy = providersSummary.healthy || 0;
+  const total = providersSummary.total || 0;
+  overall.textContent = degraded ? "DEGRADED" : (healthy === total && total > 0 ? "HEALTHY" : healthy > 0 ? "DEGRADED" : "CRITICAL");
+  overall.className = degraded ? "lifeline-value warn" : (healthy === total && total > 0 ? "lifeline-value ok" : "lifeline-value error");
+ } else {
+  overall.textContent = "UNKNOWN";
+  overall.className = "lifeline-value unknown";
+ }
+
+ // Provider counts
+ const provHealthy = document.getElementById("providersHealthy");
+ if (status && status.providers) {
+  provHealthy.textContent = (status.providers.healthy || 0) + " / " + (status.providers.total || 0);
+  provHealthy.className = status.providers.healthy === status.providers.total ? "lifeline-value ok" : "lifeline-value warn";
+ }
+
+ // Tasks protected
+ const tasksProtected = document.getElementById("tasksProtected");
+ if (status && status.tasks) {
+  const protectedCount = (status.tasks.queued || 0) + (status.tasks.running || 0) + (status.tasks.checkpointed || 0) + (status.tasks.awaiting_recovery || 0);
+  tasksProtected.textContent = protectedCount;
+  tasksProtected.className = protectedCount > 0 ? "lifeline-value ok" : "lifeline-value muted";
+ }
+
+ // Incidents 24h
+ const incidents24h = document.getElementById("incidents24h");
+ if (incidents && incidents.length) {
+  const dayAgo = Date.now() - 24*60*60*1000;
+  const recent = incidents.filter(i => new Date(i.created_at.replace("Z", "+00:00")).getTime() > dayAgo).length;
+  incidents24h.textContent = recent;
+  incidents24h.className = recent > 0 ? "lifeline-value warn" : "lifeline-value ok";
+ }
+
+ // Render sections
+ document.getElementById("providerAvail").innerHTML = renderProviderAvailability(providers);
+ document.getElementById("agentProcessStatus").innerHTML = renderAgentProcessStatus(
+  status && status.bridges ? Object.values(status.bridges) : [],
+  status && status.hermes ? status.hermes : null
+ );
+ document.getElementById("bridgeStatus").innerHTML = renderBridgeStatus(
+  status && status.bridges ? Object.values(status.bridges) : []
+ );
+ document.getElementById("inferenceAvail").innerHTML = renderInferenceAvailability(providers);
+
+ document.getElementById("rateLimitTable").innerHTML = renderRateLimitTable(
+  (await fetchJson(LIFELINE_API + "/rate-limit-events?limit=50")) || []
+ );
+ document.getElementById("cooldownStatus").innerHTML = renderCooldownStatus(providers);
+
+ document.getElementById("taskQueueSummary").innerHTML = renderTaskQueueSummary(tasks);
+ document.getElementById("tasksAttention").innerHTML = renderTasksAttention(tasks);
+
+ document.getElementById("fallbackRegistry").innerHTML = renderFallbackRegistry(fallbackRegistry);
+ document.getElementById("fallbackDecisions").innerHTML = renderFallbackDecisions(fallbackDecisions);
+
+ document.getElementById("recoveryHistory").innerHTML = renderRecoveryHistory(incidents);
+
+ document.getElementById("lifelineUpdated").textContent = "Last updated: " + new Date().toLocaleTimeString();
+}
+
+function openControlCentre() {
+ window.open("http://127.0.0.1:4110", "_blank");
+}
+
+// Initial load and auto-refresh
+refreshLifeline();
+refreshInterval = setInterval(refreshLifeline, 10000);
+
+// Cleanup on unload
+window.addEventListener("beforeunload", () => {
+ if (refreshInterval) clearInterval(refreshInterval);
+});
+</script>
+</body>
+</html>

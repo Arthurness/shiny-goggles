@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTHURCORP — Approval Workflow</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { background: #1e293b; border-bottom: 2px solid #334155; padding: 16px 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5rem; color: #38bdf8; }
+        header .nav { display: flex; gap: 12px; }
+        header a { color: #94a3b8; text-decoration: none; padding: 6px 12px; border: 1px solid #475569; border-radius: 4px; font-size: 0.875rem; }
+        header a:hover { background: #334155; color: #f8fafc; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; }
+        .card h2 { font-size: 1rem; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat { font-size: 2rem; font-weight: bold; color: #38bdf8; }
+        .stat-label { font-size: 0.875rem; color: #64748b; margin-top: 4px; }
+        .status-pending { color: #fbbf24; }
+        .status-approved { color: #4ade80; }
+        .status-rejected { color: #f87171; }
+        .refresh-btn, .approve-btn, .reject-btn { padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.875rem; font-weight: 500; border: none; }
+        .refresh-btn { background: #334155; color: #e2e8f0; border: 1px solid #475569; }
+        .refresh-btn:hover { background: #475569; }
+        .approve-btn { background: #166534; color: #ffffff; }
+        .approve-btn:hover { background: #15803d; }
+        .reject-btn { background: #7f1d1d; color: #ffffff; margin-left: 8px; }
+        .reject-btn:hover { background: #991b1b; }
+        .approve-btn:disabled, .reject-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0f172a; color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #334155; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge-pending { background: #7c2d12; color: #fef3c7; }
+        .badge-approved { background: #14532d; color: #bbf7d0; }
+        .badge-rejected { background: #450a0a; color: #fecaca; }
+        .error { background: #7f1d1d; color: #fecaca; padding: 12px; border-radius: 4px; margin-bottom: 16px; border: 1px solid #991b1b; }
+        .hidden { display: none; }
+        .timestamp { font-size: 0.75rem; color: #64748b; font-family: monospace; }
+        .auto-refresh { font-size: 0.875rem; color: #94a3b8; margin-left: 12px; }
+        .actions { display: flex; gap: 8px; }
+        .policy-card { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+        .policy-card h3 { color: #38bdf8; margin-bottom: 8px; }
+        .policy-card p { color: #94a3b8; font-size: 0.875rem; margin-bottom: 8px; }
+        .policy-toggle { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .toggle-switch { position: relative; width: 44px; height: 24px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #475569; transition: .4s; border-radius: 24px; }
+        .toggle-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; transition: .4s; border-radius: 50%; }
+        input:checked + .toggle-slider { background: #166534; }
+        input:checked + .toggle-slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ARTHURCORP Approval Workflow</h1>
+            <div class="nav">
+                <a href="/">Control Centre</a>
+                <a href="/memory">Memory Dashboard</a>
+                <a href="/lifeline">LIFELINE Supervisor</a>
+                <button class="refresh-btn" onclick="loadAll()">Refresh</button>
+                <span id="autoRefresh" class="auto-refresh">Auto-refresh: 30s</span>
+            </div>
+        </header>
+
+        <div id="error" class="error hidden"></div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Pending Approvals</h2>
+                <div id="pendingCount" class="stat status-pending">—</div>
+                <div class="stat-label">Records awaiting Hermes review</div>
+            </div>
+            <div class="card">
+                <h2>Approved Today</h2>
+                <div id="approvedCount" class="stat status-approved">—</div>
+                <div class="stat-label">Records approved</div>
+            </div>
+            <div class="card">
+                <h2>Rejected Today</h2>
+                <div id="rejectedCount" class="stat status-rejected">—</div>
+                <div class="stat-label">Records rejected</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Pending Approval Records</h2>
+            <div id="approvalsLoading" class="stat-label">Loading pending approvals...</div>
+            <table id="approvalsTable" class="hidden">
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Agent</th>
+                        <th>Project</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="approvalsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Automatic Approval Policies</h2>
+            <div class="policy-card">
+                <h3>Routine Agent Memory Updates</h3>
+                <p>Auto-approve agent_memory records with confidence=confirmed and source=agent_capture</p>
+                <div class="policy-toggle">
+                    <label for="policy-agent-memory">Enable</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="policy-agent-memory" checked onchange="togglePolicy('agent_memory', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="policy-card">
+                <h3>Project Memory Updates</h3>
+                <p>Auto-approve project_memory records from verified agents</p>
+                <div class="policy-toggle">
+                    <label for="policy-project-memory">Enable</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="policy-project-memory" onchange="togglePolicy('project_memory', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="policy-card">
+                <h3>Organization Memory Updates</h3>
+                <p>Require manual Hermes approval for all org_memory changes</p>
+                <div class="policy-toggle">
+                    <label for="policy-org-memory">Enable auto-approve</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="policy-org-memory" onchange="togglePolicy('org_memory', this.checked)">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/memory';
+        let refreshInterval;
+
+        async function fetchJson(path) {
+            try {
+                const response = await fetch(`${API_BASE}${path}`, { cache: 'no-cache' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (err) {
+                throw err;
+            }
+        }
+
+        function showError(message) {
+            const el = document.getElementById('error');
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('error').classList.add('hidden');
+        }
+
+        async function loadStats() {
+            try {
+                const data = await fetchJson('/stats');
+                const records = data.records || {};
+                
+                // Count pending approvals
+                const pendingEl = document.getElementById('pendingCount');
+                // We need to query for pending records specifically
+                try {
+                    const pending = await fetchJson('/records?status=pending&page_size=100');
+                    const pendingCount = pending.records ? pending.records.length : 0;
+                    pendingEl.textContent = pendingCount;
+                    pendingEl.className = 'stat status-pending';
+                } catch (e) {
+                    pendingEl.textContent = '—';
+                }
+                
+                document.getElementById('approvedCount').textContent = records.approved || '—';
+                document.getElementById('rejectedCount').textContent = records.rejected || '—';
+            } catch (err) {
+                console.error('Stats error:', err);
+            }
+        }
+
+        async function loadApprovals() {
+            try {
+                const data = await fetchJson('/records?status=pending&page_size=20');
+                const records = data.records || [];
+                const body = document.getElementById('approvalsBody');
+                const loading = document.getElementById('approvalsLoading');
+                const table = document.getElementById('approvalsTable');
+
+                loading.classList.add('hidden');
+                table.classList.remove('hidden');
+
+                body.innerHTML = '';
+                if (records.length === 0) {
+                    body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;">No pending approvals</td></tr>';
+                    return;
+                }
+
+                for (const rec of records) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><span class="timestamp">${(rec.record_id || '—').substring(0, 12)}...</span></td>
+                        <td>${escapeHtml(rec.title || 'Untitled')}</td>
+                        <td>${escapeHtml(rec.record_type || 'unknown')}</td>
+                        <td>${escapeHtml(rec.agent_id || '—')}</td>
+                        <td>${escapeHtml(rec.project_id || '—')}</td>
+                        <td><span class="timestamp">${formatDate(rec.created_at || '')}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="approve-btn" onclick="approveRecord('${escapeHtml(rec.record_id || '')}')">Approve</button>
+                                <button class="reject-btn" onclick="rejectRecord('${escapeHtml(rec.record_id || '')}')">Reject</button>
+                            </div>
+                        </td>
+                    `;
+                    body.appendChild(row);
+                }
+            } catch (err) {
+                console.error('Approvals error:', err);
+                document.getElementById('approvalsLoading').textContent = 'Error loading approvals';
+                document.getElementById('approvalsLoading').classList.remove('hidden');
+            }
+        }
+
+        async function approveRecord(recordId) {
+            try {
+                const response = await fetch(`${API_BASE}/approvals/${recordId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ decision: 'approved', decided_by: 'hermes' })
+                });
+                if (response.ok) {
+                    loadAll();
+                } else {
+                    alert('Failed to approve record');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function rejectRecord(recordId) {
+            try {
+                const response = await fetch(`${API_BASE}/approvals/${recordId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ decision: 'rejected', decided_by: 'hermes' })
+                });
+                if (response.ok) {
+                    loadAll();
+                } else {
+                    alert('Failed to reject record');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function togglePolicy(policyType, enabled) {
+            console.log(`Policy ${policyType}: ${enabled}`);
+            // Policy toggle - stored in memory service as a record
+            try {
+                await fetch(`${API_BASE}/records`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        record_type: 'approval_policy',
+                        title: `Auto-approval policy: ${policyType}`,
+                        content: JSON.stringify({ policy_type: policyType, enabled: enabled }),
+                        created_by: 'hermes',
+                        agent_id: 'hermes',
+                        project_id: 'project-zero',
+                        source: 'policy_management',
+                        confidence: 'confirmed',
+                        tags: ['policy', 'auto-approve', policyType]
+                    })
+                });
+            } catch (err) {
+                console.error('Policy toggle error:', err);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '—';
+            try {
+                return new Date(iso).toLocaleString();
+            } catch (e) {
+                return iso;
+            }
+        }
+
+        async function loadAll() {
+            hideError();
+            try {
+                await Promise.all([
+                    loadStats(),
+                    loadApprovals()
+                ]);
+            } catch (err) {
+                showError(err.message);
+            }
+        }
+
+        // Initial load
+        loadAll();
+
+        // Auto-refresh every 30 seconds
+        refreshInterval = setInterval(loadAll, 30000);
+
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) clearInterval(refreshInterval);
+        });
+    </script>
+</body>
+</html>
