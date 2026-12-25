@@ -1,3 +1,4 @@
+/* Iris Desktop Mate - Floating Character on Screen */
 * {
   margin: 0;
   padding: 0;
@@ -5,323 +6,207 @@
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
-  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   width: 100vw;
-  overflow: hidden;
+  height: 100vh;
+  background: transparent;
+  pointer-events: none;
 }
 
-.iris-window {
+/* Iris Desktop Mate - Floating Character Window */
+#iris-mate {
   position: fixed;
-  right: 40px;
-  bottom: 40px;
-  width: 420px;
-  height: 700px;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border: 3px solid #6366f1;
-  border-radius: 24px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  right: 60px;
+  bottom: 60px;
+  width: 260px;
+  height: 420px;
   z-index: 999999;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  user-select: none;
+  pointer-events: auto;
+  cursor: default;
 }
 
-.drag-handle {
-  -webkit-app-region: drag;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 30px;
-  z-index: 10;
+#iris-mate.dragging {
+  cursor: move;
 }
 
-.iris-header {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.3);
-}
-
-.iris-avatar {
-  width: 48px;
-  height: 48px;
+/* Iris Avatar - Large and Prominent */
+#iris-avatar {
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   background: #fde2e4;
+  border: 4px solid #6366f1;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+  position: relative;
+  margin: 20px auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.face {
+  width: 100%;
+  height: 100%;
+  background: #fde2e4;
+  border-radius: 50%;
   border: 2px solid #fff;
   box-shadow: 0 0 15px rgba(255, 154, 162, 0.4);
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
+  overflow: hidden;
 }
 
-.iris-avatar.wink .left-eye {
-  transform: scaleY(0.2);
-  transition: transform 0.1s;
+.eye {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #8d4e25;
+  border-radius: 50%;
+  top: 40%;
 }
 
-.iris-info {
-  flex: 1;
+.eye.left { left: 28%; }
+.eye.right { right: 28%; }
+
+.mouth {
+  position: absolute;
+  width: 22px;
+  height: 8px;
+  background: #d4a373;
+  border-radius: 50%;
+  bottom: 38%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.iris-name {
+.blush {
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  background: #ff9aa2;
+  border-radius: 50%;
+  opacity: 0.6;
+  top: 55%;
+}
+
+.blush.left { left: 15%; }
+.blush.right { right: 15%; }
+
+.hair {
+  position: absolute;
+  top: -12px;
+  left: -5px;
+  width: 80px;
+  height: 40px;
+  background: #d4c4a8;
+  border-radius: 40px 40px 0 0;
+}
+
+.hair-clip {
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 14px;
+  height: 14px;
+  background: #c0c0c0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+.avatar-name {
   font-size: 16px;
   font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.5px;
+  color: #1e293b;
+  margin-top: 12px;
+  text-align: center;
 }
 
-.iris-tagline {
+.avatar-status {
   font-size: 11px;
-  color: rgba(255,255,255,0.8);
-  font-style: italic;
+  color: #64748b;
+  margin-top: 2px;
+  text-align: center;
 }
 
-.iris-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 20px;
-  background: rgba(16, 185, 129, 0.2);
-  color: #4ade80;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.9); }
-}
-
-.window-controls {
-  display: flex;
-  gap: 6px;
-}
-
-.window-btn {
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.2);
-  color: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.window-btn:hover {
-  background: rgba(255,255,255,0.3);
-}
-
-/* Chat Section */
-.chat-section {
-  flex: 1;
-  padding: 16px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: #0f172a;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.section-header h2 {
-  font-size: 15px;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-.chat-messages {
-  flex: 1;
-  background: rgba(30, 41, 59, 0.3);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
-  padding: 16px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.message {
-  display: flex;
-  gap: 10px;
-  max-width: 85%;
-  animation: slideIn 0.3s ease-out;
-}
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.message.iris-message {
-  align-self: flex-start;
-}
-
-.message.user-message {
-  align-self: flex-end;
-  flex-direction: row-reverse;
-}
-
-.message-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #6366f1;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.message-bubble {
-  padding: 10px 14px;
+/* Chat Bubble */
+.chat-bubble {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  background: #ffffff;
+  border: 2px solid #6366f1;
   border-radius: 16px;
+  padding: 12px 16px;
   font-size: 14px;
+  color: #1e293b;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  display: none;
+}
+
+.chat-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -10px;
+  border-width: 10px;
+  border-style: solid;
+  border-color: #6366f1 transparent transparent transparent;
+}
+
+.bubble-text {
+  font-size: 13px;
   line-height: 1.4;
-  max-width: 280px;
 }
 
-.message.iris-message .message-bubble {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
-  border: 1px solid #bae6fd;
-  border-bottom-left-radius: 4px;
-  color: #1e40af;
+.bubble-arrow {
+  display: none;
 }
 
-.message.user-message .message-bubble {
-  background: #6366f1;
-  color: white;
-  border-bottom-right-radius: 4px;
-}
-
-/* Input Area */
-.input-area {
-  padding: 16px;
-  background: #0f172a;
-  border-top: 1px solid #334155;
+/* Mate Controls - Small buttons at bottom */
+.mate-controls {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 8px;
 }
 
-#task-input {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  background: #020617;
-  color: #e2e8f0;
-  font-size: 14px;
-  outline: none;
-}
-
-#task-input:focus {
-  border-color: #6366f1;
-  outline: none;
-}
-
-#send-btn {
-  padding: 10px 20px;
-  background: #6366f1;
-  color: white;
+.mate-btn {
+  width: 32px;
+  height: 32px;
   border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-#send-btn:hover {
-  background: #4f46e5;
-}
-
-/* Controls Section */
-.controls-section {
-  padding: 16px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.section-header h2 {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.control-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.ctrl-btn {
-  width: 100%;
-  padding: 12px;
+  border-radius: 50%;
   background: #ffffff;
   border: 2px solid #e2e8f0;
-  border-radius: 10px;
   color: #475569;
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 600;
+  justify-content: center;
 }
 
-.ctrl-btn:hover {
+.mate-btn:hover {
   background: #f1f5f9;
   border-color: #cbd5e1;
-  color: #334155;
 }
 
-.ctrl-btn:active {
-  transform: scale(0.95);
+.mate-btn:active {
+  transform: scale(0.9);
 }
 
 /* Animations */
 @keyframes idle-bounce {
   0%, 100% { transform: translateY(0); }
-  33% { transform: translateY(-4px); }
-  66% { transform: translateY(-1px); }
+  33% { transform: translateY(-5px); }
+  66% { transform: translateY(-2px); }
 }
 
 @keyframes task-spin {
@@ -338,6 +223,18 @@ body {
   75% { transform: scale(1.1) rotate(-5deg); }
 }
 
+@keyframes walk-right {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(40px) scaleX(-1); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes walk-left {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-40px) scaleX(1); }
+  100% { transform: translateX(0); }
+}
+
 #iris-avatar.idle-bounce {
   animation: idle-bounce 2.5s ease-in-out infinite;
 }
@@ -350,7 +247,26 @@ body {
   animation: celebrate 0.4s ease-in-out;
 }
 
-/* Window controls */
-#min-btn, #close-btn {
-  font-size: 18px;
+#iris-avatar.walk-right {
+  animation: walk-right 2s ease-in-out infinite;
+}
+
+#iris-avatar.walk-left {
+  animation: walk-left 2s ease-in-out infinite;
+}
+
+#iris-avatar.wink {
+  animation: wink 3s ease-in-out infinite;
+}
+
+@keyframes wink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.2); }
+}
+
+/* Chat bubble text */
+.chat-bubble {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
 }

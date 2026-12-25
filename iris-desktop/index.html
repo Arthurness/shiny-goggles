@@ -3,70 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iris - ARTHURCORP Desktop Companion</title>
+  <title>Iris - Desktop Companion</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Iris Floating Window -->
-  <div id="iris-window" class="iris-window">
-    <div class="drag-handle"></div>
-    
-    <!-- Iris Avatar Area -->
-    <div class="avatar-container">
-      <div id="iris-avatar" class="iris-avatar idle-bounce">
-        <div class="avatar-face">
-          <div class="eye left"></div>
-          <div class="eye right"></div>
-          <div class="mouth"></div>
-          <div class="blush left"></div>
-          <div class="blush right"></div>
-        </div>
-        <div class="avatar-hair"></div>
-        <div class="avatar-clip"></div>
+  <!-- Iris Desktop Mate - Floating Character -->
+  <div id="iris-mate" class="iris-mate">
+    <!-- Iris Avatar - Large and Prominent -->
+    <div id="iris-avatar" class="iris-avatar idle-bounce">
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+        <div class="blush left"></div>
+        <div class="blush right"></div>
       </div>
-      <div class="iris-info">
-        <div class="iris-name" id="iris-name">Iris</div>
-        <div class="iris-tagline">Your Desktop Companion</div>
-        <div class="iris-status" id="iris-status">Online</div>
-      </div>
-      <div class="window-controls">
-        <button class="window-btn" id="min-btn">−</button>
-        <button class="window-btn" id="close-btn">✕</button>
-      </div>
+      <div class="hair"></div>
+      <div class="hair-clip"></div>
+    </div>
+    <div class="avatar-name">Iris</div>
+    <div class="avatar-status" id="iris-status">Ready to help!</div>
+
+    <!-- Chat Bubble (appears when Iris speaks) -->
+    <div class="chat-bubble" id="chat-bubble" style="display: none;">
+      <div class="bubble-text"></div>
+      <div class="bubble-arrow"></div>
     </div>
 
-    <!-- Chat Area -->
-    <div class="chat-section">
-      <div class="section-header">
-        <h2>💬 Chat with Iris</h2>
-      </div>
-      <div class="chat-messages" id="chat-messages">
-        <div class="message iris-message">
-          <div class="message-avatar">I</div>
-          <div class="message-bubble iris-bubble">
-            Hi Arthur! I'm Iris, your personal desktop companion! 💖<br>
-            I can control your desktop, open apps, type text, and help you with anything! What would you like me to do?
-          </div>
-        </div>
-      </div>
-      <div class="input-area">
-        <input type="text" id="task-input" placeholder="Ask Iris anything...">
-        <button id="send-btn">Send</button>
-      </div>
-    </div>
-
-    <!-- Controls Section -->
-    <div class="controls-section">
-      <div class="section-header">
-        <h2>🎛️ Controls</h2>
-      </div>
-      <div class="control-grid">
-        <button class="ctrl-btn" id="btn-desktop">🖥️ Desktop Control</button>
-        <button class="ctrl-btn" id="btn-android">📱 Android Control</button>
-        <button class="ctrl-btn" id="btn-skills">🧠 Skills</button>
-        <button class="ctrl-btn" id="btn-outfit">👗 Outfits</button>
-        <button class="ctrl-btn" id="btn-settings">⚙️ Settings</button>
-      </div>
+    <!-- Minimal Controls (small, at bottom) -->
+    <div class="mate-controls">
+      <button class="mate-btn" id="btn-settings">⚙️</button>
+      <button class="mate-btn" id="btn-mic">🎤</button>
+      <button class="mate-btn" id="btn-close">✕</button>
     </div>
   </div>
 
