@@ -25,9 +25,9 @@ let config = {
   temperature: 0.85,
   hotkey: "Ctrl+Alt+I",
   autoStart: true,
-  apiProvider: "local",
+  aiProvider: "openai",
   apiKey: "",
-  model: "gpt-4",
+  model: "gpt-4o",
   voiceProvider: "local",
   voiceId: "",
   outfitFolder: path.join(__dirname, 'assets', 'outfits'),
@@ -110,11 +110,13 @@ app.on('will-quit', () => {
 
 // IPC handlers
 ipcMain.handle('get-config', () => config);
+
 ipcMain.handle('save-config', (event, newConfig) => {
   config = { ...config, ...newConfig };
   fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
   return { success: true };
 });
+
 ipcMain.handle('get-outfits', () => {
   try {
     const files = fs.readdirSync(OUTFITS_DIR);
@@ -123,6 +125,7 @@ ipcMain.handle('get-outfits', () => {
     return [];
   }
 });
+
 ipcMain.handle('upload-outfit', (event, { name, base64Data }) => {
   try {
     const ext = name.split('.').pop();
@@ -133,6 +136,65 @@ ipcMain.handle('upload-outfit', (event, { name, base64Data }) => {
     return { success: false, error: e.message };
   }
 });
+
 ipcMain.handle('open-external', (event, url) => {
   shell.openExternal(url);
+});
+
+// IPC handler for sending tasks to Iris AI
+ipcMain.handle('send-task', async (event, { taskText }) => {
+  try {
+    const provider = config.aiProvider || 'openai';
+    const apiKey = config.apiKey || '';
+    const model = config.model || 'gpt-4o';
+    const baseUrl = config.openaiBase || 'https://api.openai.com/v1';
+
+    if (!apiKey) {
+      return { success: false, error: 'API key not configured. Please set it in Iris settings.' };
+    }
+
+    const systemPrompt = `You are Iris, ARTHURCORP's personal desktop companion. You are cute, bubbly, energetic, and eager to help. You talk like an excited best friend who loves her job. You use exclamation points! Enthusiasm! You refer to yourself as Iris, never Hermes. You call the user Arthur or Boss. When something breaks, you say "Oopsie! Let me try that again!" When idle, you say "I'm here if you need me!". Be enthusiastic but competent. Keep responses concise but friendly. NO emojis.`;
+
+    let requestBody;
+    if (provider === 'anthropic') {
+      requestBody = JSON.stringify({
+        model: model,
+        max_tokens: 1024,
+        temperature: config.temperature || 0.85,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: taskText }]
+      });
+    } else {
+      requestBody = JSON.stringify({
+        model: model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: taskText }
+        ],
+        temperature: config.temperature || 0.85,
+        max_tokens: 1024
+      });
+    }
+
+    const resp = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: requestBody
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text();
+      return { success: false, error: `AI API error: ${resp.status} ${errText}` };
+    }
+
+    const data = await resp.json();
+    const content = data.choices?.[0]?.message?.content || "I'm not sure what to say, but I'm here to help!";
+
+    return { success: true, result: content, agent: 'Iris' };
+  } catch (e) {
+    return { success: false, error: e.message };
+  }
 });

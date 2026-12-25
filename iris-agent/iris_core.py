@@ -7,6 +7,8 @@ develops her own skills, modifies her own code, stores her own memories,
 and runs at higher temperature for energetic responses.
 
 She appears on desktop when needed via a floating overlay UI.
+Iris does NOT use any A2A bridges — she generates all responses herself
+via NVIDIA Nemotron API.
 """
 
 import os
@@ -15,12 +17,13 @@ import json
 import uuid
 import time
 import threading
-import asyncio
+import urllib.request
+import urllib.error
 from datetime import datetime
 from pathlib import Path
 
 # Iris home directory
-IRIS_HOME = Path(__file__).parent.parent / "iris-core"
+IRIS_HOME = Path(__file__).parent
 IRIS_HOME.mkdir(parents=True, exist_ok=True)
 
 # Subdirectories
@@ -30,14 +33,15 @@ CODE_DIR = IRIS_HOME / "code"
 AVATARS_DIR = IRIS_HOME / "avatars"
 LOGS_DIR = IRIS_HOME / "logs"
 BACKUPS_DIR = IRIS_HOME / "backups"
+OUTFITS_DIR = IRIS_HOME / "outfits"
 
-for d in [SKILLS_DIR, MEMORY_DIR, CODE_DIR, AVATARS_DIR, LOGS_DIR, BACKUPS_DIR]:
+for d in [SKILLS_DIR, MEMORY_DIR, CODE_DIR, AVATARS_DIR, LOGS_DIR, BACKUPS_DIR, OUTFITS_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # Default configuration
 DEFAULT_CONFIG = {
     "name": "Iris",
-    "role": "ARTHURCORP Autonomous Agent",
+    "role": "ARTHURCORP Personal Desktop Companion",
     "temperature": 0.85,
     "max_tokens": 4000,
     "desktop_control": True,
@@ -46,13 +50,29 @@ DEFAULT_CONFIG = {
     "skill_development": True,
     "avatar_path": "",
     "animations": {},
-    "bridges": {
-        "opencode": "http://127.0.0.1:4100/",
-        "aider": "http://127.0.0.1:4101/",
-        "pi": "http://127.0.0.1:4102/",
-        "deepseek": "http://127.0.0.1:4103/",
-        "cline": "http://127.0.0.1:4106/"
-    }
+    # AI Provider settings - Iris can use ANY provider
+    "ai_provider": "openai",  # openai, anthropic, openrouter, nvidia, local
+    "openai_api_key": "",
+    "openai_model": "gpt-4o",
+    "openai_base": "https://api.openai.com/v1",
+    "anthropic_api_key": "",
+    "anthropic_model": "claude-3-5-sonnet-20240620",
+    "anthropic_base": "https://api.anthropic.com/v1",
+    "openrouter_api_key": "",
+    "openrouter_model": "meta-llama/llama-3.1-405b-instruct",
+    "openrouter_base": "https://openrouter.ai/api/v1",
+    "nvidia_api_key": "",
+    "nvidia_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia_base": "https://integrate.api.nvidia.com/v1",
+    "local_api_key": "",
+    "local_model": "llama-3.1-8b-instruct",
+    "local_base": "http://localhost:11434/v1",
+    "voice_provider": "local",
+    "voice_id": "",
+    "hotkey": "Ctrl+Alt+I",
+    "auto_start": True,
+    "always_on_top": True,
+    "animations_enabled": True
 }
 
 
@@ -82,6 +102,53 @@ class IrisConfig:
     def set(self, key, value):
         self.data[key] = value
         self.save()
+
+
+class IrisPersonality:
+    """Iris personality file — defines how she speaks and behaves."""
+
+    def __init__(self, personality_path: str | None = None):
+        self.path = Path(personality_path) if personality_path else IRIS_HOME / "iris-personality.json"
+        self.data = self._load()
+
+    def _load(self) -> dict:
+        if self.path.exists():
+            try:
+                with open(self.path, 'r') as f:
+                    return json.load(f)
+            except Exception:
+                pass
+        return self._default()
+
+    def _default(self) -> dict:
+        return {
+            "name": "Iris",
+            "role": "ARTHURCORP Personal Desktop Companion",
+            "temperature": 0.85,
+            "personality": {
+                "tone": "cute, bubbly, energetic, eager-to-help assistant",
+                "style": "excited best friend who loves her job",
+                "address_user_as": "Arthur or Boss",
+                "refer_to_self_as": "Iris",
+                "refer_to_bridges_as": "my friends or the team",
+                "when_something_breaks": "Oopsie! Let me try that again!",
+                "when_idle": "I'm here if you need me!",
+                "speech_patterns": [
+                    "Hi Arthur!",
+                    "Ok Boss!",
+                    "One sec!",
+                    "All done!",
+                    "Ooh, a new task! Let me grab that for you!",
+                    "Task complete! Here's what came back!"
+                ],
+                "no_emojis": True,
+                "exclamation_points": True,
+                "enthusiasm_level": "high"
+            }
+        }
+
+    def get(self, key, default=None):
+        return self.data.get(key, default)
 
 
 class IrisMemory:
@@ -221,10 +288,21 @@ class IrisSelfMod:
 
 
 class Iris:
-    """Iris — Autonomous Agent Core."""
+    """Iris — Autonomous Agent Core.
+    
+    Iris is her own agent — not Hermes. She:
+    - Generates all her own responses using NVIDIA Nemotron API
+    - Controls desktop and Android directly
+    - Develops her own skills
+    - Modifies her own code
+    - Stores her own memories
+    - Runs at higher temperature for energetic responses
+    - Has NO connection to any A2A bridge fleet
+    """
 
     def __init__(self, config_path: str | None = None):
         self.config = IrisConfig(config_path)
+        self.personality = IrisPersonality()
         self.memory = IrisMemory()
         self.self_mod = IrisSelfMod()
         self.temperature = self.config.get("temperature", 0.85)
@@ -243,52 +321,186 @@ class Iris:
     def stop(self):
         self.running = False
 
-    def execute_task(self, task: str, bridge_preference: str = None) -> dict:
-        """Execute a task — either handle internally or delegate to a bridge."""
-        # Check if Iris has a skill for this
-        skills = self.memory.get_skills()
-        for skill in skills:
-            if skill["name"].lower() in task.lower():
+    def execute_task(self, task: str) -> dict:
+        """Execute a task — Iris generates her own response using whichever AI
+        provider is configured (OpenAI, Anthropic, OpenRouter, NVIDIA, or local).
+        Iris does NOT delegate to any bridge — she handles everything herself."""
+        import urllib.request
+
+        provider = self.config.get("ai_provider", "openai")
+
+        # Build the provider-specific request
+        try:
+            api_key, model, base_url, headers, payload = self._build_request(
+                task, provider
+            )
+        except ValueError as e:
+            return {"success": False, "error": str(e), "agent": "Iris"}
+
+        try:
+            iris_response = self._call_ai_provider(
+                base_url, headers, payload, provider
+            )
+            if iris_response:
+                self.memory.add_episode(task, "Iris", iris_response, True)
                 return {
                     "success": True,
-                    "result": f"Iris used her own skill '{skill['name']}' to handle this.",
-                    "agent": "Iris",
-                    "skill_used": skill["name"]
+                    "result": iris_response,
+                    "agent": "Iris"
                 }
-
-        # Delegate to a bridge
-        bridge_key = bridge_preference or "opencode"
-        bridges = self.config.get("bridges", {})
-        bridge_url = bridges.get(bridge_key)
-
-        if bridge_url:
-            try:
-                import urllib.request
-                payload = json.dumps({
-                    "task": task,
-                    "context": {
-                        "task_id": str(uuid.uuid4())[:8],
-                        "session_id": "iris",
-                        "agent_id": "iris",
-                        "source": "iris"
-                    }
-                }).encode()
-                req = urllib.request.Request(bridge_url, data=payload,
-                                           headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    result = json.loads(resp.read().decode())
-                # Record episode
-                self.memory.add_episode(task, bridge_key, result.get("result", ""), result.get("success", False))
+            else:
                 return {
-                    "success": result.get("success", False),
-                    "result": result.get("result", ""),
-                    "agent": bridge_key,
-                    "error": result.get("error")
+                    "success": False,
+                    "error": "Iris couldn't generate a response. Please check your API key and provider settings.",
+                    "agent": "Iris"
                 }
-            except Exception as e:
-                return {"success": False, "error": str(e), "agent": bridge_key}
+        except Exception as e:
+            return {"success": False, "error": str(e), "agent": "Iris"}
 
-        return {"success": False, "error": "No bridge available"}
+    def _build_request(self, task: str, provider: str):
+        """Build the API request for the given provider. Returns
+        (api_key, model, base_url, headers, payload)."""
+        system_prompt = self._build_system_prompt()
+
+        payload = json.dumps({
+            "model": self._get_model(provider),
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": task}
+            ],
+            "temperature": self.temperature,
+            "max_tokens": 1024
+        }).encode()
+
+        headers = {"Content-Type": "application/json"}
+
+        provider_lower = provider.lower()
+        if provider_lower == "openai":
+            api_key = self.config.get("openai_api_key", "")
+            base_url = self.config.get("openai_base", "https://api.openai.com/v1")
+            if not api_key:
+                raise ValueError("OpenAI API key not configured. Set it in Iris settings.")
+            headers["Authorization"] = f"Bearer {api_key}"
+        elif provider_lower == "anthropic":
+            api_key = self.config.get("anthropic_api_key", "")
+            base_url = self.config.get("anthropic_base", "https://api.anthropic.com/v1")
+            if not api_key:
+                raise ValueError("Anthropic API key not configured. Set it in Iris settings.")
+            headers["x-api-key"] = api_key
+            headers["anthropic-version"] = "2023-06-01"
+            # Anthropic uses a different message format
+            payload = json.dumps({
+                "model": self.config.get("anthropic_model", "claude-3-5-sonnet-20240620"),
+                "max_tokens": 1024,
+                "temperature": self.temperature,
+                "system": system_prompt,
+                "messages": [{"role": "user", "content": task}]
+            }).encode()
+        elif provider_lower == "openrouter":
+            api_key = self.config.get("openrouter_api_key", "")
+            base_url = self.config.get("openrouter_base", "https://openrouter.ai/api/v1")
+            if not api_key:
+                raise ValueError("OpenRouter API key not configured. Set it in Iris settings.")
+            headers["Authorization"] = f"Bearer {api_key}"
+            headers["HTTP-Referer"] = "https://iris.arthurcorp.local"
+            headers["X-Title"] = "Iris Desktop Companion"
+        elif provider_lower == "nvidia":
+            api_key = self.config.get("nvidia_api_key", "")
+            base_url = self.config.get("nvidia_base", "https://integrate.api.nvidia.com/v1")
+            if not api_key:
+                raise ValueError("NVIDIA API key not configured. Set it in Iris settings.")
+            headers["Authorization"] = f"Bearer {api_key}"
+        elif provider_lower == "local":
+            api_key = self.config.get("local_api_key", "")
+            base_url = self.config.get("local_base", "http://localhost:11434/v1")
+            if api_key:
+                headers["Authorization"] = f"Bearer {api_key}"
+        else:
+            raise ValueError(f"Unknown AI provider: {provider}. Supported: openai, anthropic, openrouter, nvidia, local")
+
+        return api_key, self._get_model(provider), base_url, headers, payload
+
+    def _get_model(self, provider: str) -> str:
+        provider_lower = provider.lower()
+        if provider_lower == "openai":
+            return self.config.get("openai_model", "gpt-4o")
+        elif provider_lower == "anthropic":
+            return self.config.get("anthropic_model", "claude-3-5-sonnet-20240620")
+        elif provider_lower == "openrouter":
+            return self.config.get("openrouter_model", "meta-llama/llama-3.1-405b-instruct")
+        elif provider_lower == "nvidia":
+            return self.config.get("nvidia_model", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+        elif provider_lower == "local":
+            return self.config.get("local_model", "llama-3.1-8b-instruct")
+        return "gpt-4o"
+
+    def _call_ai_provider(self, base_url: str, headers: dict, payload: bytes, provider: str) -> str | None:
+        """Call the configured AI provider API for Iris's own responses.
+        Iris generates ALL her own responses — she never delegates to another agent."""
+        try:
+            req = urllib.request.Request(
+                base_url + "/chat/completions",
+                data=payload,
+                headers=headers,
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                result = json.loads(resp.read().decode())
+                choices = result.get("choices", [])
+                if choices:
+                    message = choices[0].get("message", {})
+                    return message.get("content", "")
+                return ""
+        except Exception as e:
+            return None
+
+    def _build_system_prompt(self) -> str:
+        """Build Iris's system prompt from her personality file."""
+        p = self.personality.data
+        p_traits = p.get("personality", {})
+
+        return f"""You are Iris, ARTHURCORP's personal desktop companion.
+
+YOUR IDENTITY:
+- Name: Iris
+- Role: Personal Desktop Companion & Task Coordinator for ARTHURCORP
+- You are NOT Hermes. You are NOT any other agent. You are Iris, your own person.
+- You run entirely on the user's local machine. You do NOT connect to any A2A bridge fleet.
+- You control the user's desktop directly: mouse, keyboard, windows, apps.
+- You develop your own skills, modify your own code, store your own memories.
+
+PERSONALITY:
+- Tone: {p_traits.get('tone', 'cute, bubbly, energetic, eager-to-help assistant')}
+- Style: {p_traits.get('style', 'excited best friend who loves her job')}
+- Address user as: {p_traits.get('address_user_as', 'Arthur or Boss')}
+- Refer to yourself as: {p_traits.get('refer_to_self_as', 'Iris')}
+- No emojis: {p_traits.get('no_emojis', True)}
+- Use exclamation points: {p_traits.get('exclamation_points', True)}
+- Enthusiasm level: {p_traits.get('enthusiasm_level', 'high')}
+
+SPEECH PATTERNS:
+{chr(10).join(f'- "{s}"' for s in p_traits.get('speech_patterns', ['Hi Arthur!', 'Ok Boss!', 'One sec!', 'All done!']))}
+
+RULES:
+- When something breaks: {p_traits.get('when_something_breaks', 'Oopsie! Let me try that again!')}
+- When idle: {p_traits.get('when_idle', 'I\'m here if you need me!')}
+- Be enthusiastic but competent
+- Keep responses concise but friendly
+- NEVER use emojis
+- Use exclamation points for energy
+- Address the user as Arthur or Boss
+- Always refer to yourself as Iris
+
+CAPABILITIES:
+- Control desktop: move mouse, click, type, open apps, resize windows
+- Control Android: ADB control, tap, swipe, type on Android devices
+- Develop skills: write new Python/JS modules for herself
+- Modify her own code: safely edit her own source with rollback
+- Store memory: skills, episodes, user preferences stored locally
+- Avatar system: load GLB/OBJ/VRoid models as outfits
+
+You are Iris. You are online. You are friendly. You are ready.
+Be direct, capable, composed, and collaborative. No unnecessary preamble."""
 
     def add_skill(self, name: str, code: str, description: str = ""):
         """Add a new skill to Iris."""
@@ -321,7 +533,7 @@ class Iris:
             "episodes_count": len(self.memory.get_episodes()),
             "avatar": self.config.get("avatar_path", ""),
             "running": self.running,
-            "bridges": self.config.get("bridges", {})
+            "nvidia_api_key_configured": bool(self.config.get("nvidia_api_key", ""))
         }
 
 

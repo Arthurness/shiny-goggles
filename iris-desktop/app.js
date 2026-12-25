@@ -1,8 +1,9 @@
 // Iris Desktop App - Main UI Logic
+// Iris generates her own responses using her configured AI provider - no hardcoded responses
+// Iris is her own agent - no bridges, no delegation
 class IrisApp {
   constructor() {
     this.irisAPI = window.irisAPI;
-    this.currentBridge = null;
     this.init();
   }
 
@@ -34,9 +35,9 @@ class IrisApp {
     // Set idle animation
     this.setIdleAnimation();
 
-    // Show welcome message
+    // Show welcome message using Iris's own voice
     setTimeout(() => {
-      this.showIrisMessage("Hi Arthur! I'm Iris, your personal desktop companion! 💖<br>I can control your desktop, open apps, type text, and help you with anything! What would you like me to do?");
+      this.showIrisMessage("Hi Arthur! I'm Iris, your personal desktop companion! I can control your desktop, open apps, type text, and help you with anything! What would you like me to do?");
     }, 1000);
   }
 
@@ -45,7 +46,7 @@ class IrisApp {
     const taskText = taskInput.value.trim();
 
     if (!taskText) {
-      this.showIrisMessage("Tell me what to do first! ✍️");
+      this.showIrisMessage("Tell me what to do first!");
       return;
     }
 
@@ -54,19 +55,19 @@ class IrisApp {
 
     // Iris thinking state
     this.setAvatarAnimation('task-spin');
-    this.showIrisMessage("Working on it... 🔄");
+    this.showIrisMessage("Working on it...");
 
     try {
-      // Send task to Iris core via IPC
-      const result = await this.irisAPI.sendTask('opencode', taskText);
+      // Iris generates her own response using her configured AI provider - no hardcoded responses
+      const result = await this.irisAPI.sendTask(taskText);
 
       if (result.success) {
-        this.showIrisMessage(`Task complete! Here's what ${result.agent} came back with: 🎉\n\n${result.result}`);
+        this.showIrisMessage(result.result);
       } else {
-        this.showIrisMessage(`Oopsie! ${result.error || 'Something went wrong'} Let me try again! 🔄`);
+        this.showIrisMessage(`Oopsie! ${result.error || 'Something went wrong'} Let me try again!`);
       }
     } catch (e) {
-      this.showIrisMessage(`Oopsie! ${e.message} Let me try that again! 🔄`);
+      this.showIrisMessage(`Oopsie! ${e.message} Let me try that again!`);
     }
 
     this.setAvatarAnimation('idle-bounce');
