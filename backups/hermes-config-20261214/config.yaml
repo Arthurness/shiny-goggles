@@ -1,0 +1,118 @@
+_config_version: 59
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+a2a_agents:
+  aider:
+    capabilities:
+      - code_editing
+      - refactoring
+      - git
+    timeout: 600
+    url: http://127.0.0.1:4101
+  opencode:
+    capabilities:
+      - coding
+      - software_development
+    timeout: 600
+    url: http://127.0.0.1:4100
+  pi:
+    url: http://127.0.0.1:4102
+    timeout: 600
+    capabilities:
+      - lightweight_coding
+      - scripting
+      - debugging
+      - technical_analysis
+  deepseek-harness:
+    url: http://127.0.0.1:4103
+    timeout: 600
+    capabilities:
+      - reasoning
+      - specialist_development
+      - complex_analysis
+      - planning
+agent:
+  reasoning_effort: high
+browser:
+  cloud_provider: local
+computer_use:
+  backend: cua
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+known_plugin_toolsets:
+  cli:
+    - a2a
+    - mobile_device
+model:
+  base_url: https://integrate.api.nvidia.com/v1
+  default: nvidia/nemotron-3-ultra-550b-a55b
+  provider: nvidia
+onboarding:
+  seen:
+    tool_progress_prompt: true
+    busy_input_prompt: true
+platform_toolsets:
+  cli:
+    - a2a
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - memory
+    - mobile_device
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+plugins:
+  disabled: []
+  enabled:
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+sessions:
+  auto_prune: false
+telemetry:
+  shared_metrics:
+    enabled: false
+    offer_version: 2
+    send: false
+terminal:
+  backend: local

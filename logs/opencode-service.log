@@ -1,0 +1,1 @@
+/data/user/0/ai.antigem/files/home/.opencode/bin/opencode: /data/user/0/ai.antigem/files/usr/glibc/lib/libc.so.6: version `LIBC' not found (required by /data/data/ai.antigem/files/usr/lib/libtermux-exec-ld-preload.so)

@@ -1,0 +1,204 @@
+2026-12-24 17:02:48,007 - bridges.base - INFO - Starting cline bridge on 127.0.0.1:4106
+2026-12-24 17:02:48,007 - bridges.base - INFO - Model: nvidia/nemotron-3.5-super-vl-120b-a12b, Provider: nvidia
+2026-12-24 17:02:49,624 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:02:52,756 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:02:52,781 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:02:59,711 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:03:09,804 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:03:19,929 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:03:29,995 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:03:40,041 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:03:50,086 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:00,135 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:10,203 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:20,268 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:30,318 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:40,380 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:04:50,431 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:00,497 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:10,552 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:20,654 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:30,712 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:40,776 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:05:50,827 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:00,877 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:10,926 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:20,984 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:31,045 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:41,094 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:06:51,153 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:01,203 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:11,256 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:21,326 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:31,369 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:41,427 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:07:51,490 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:01,547 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:11,599 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:21,675 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:31,851 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:41,970 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:08:52,020 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:02,137 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:12,182 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:22,223 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:32,292 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:42,346 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:09:52,390 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:02,426 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:12,467 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:22,531 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:32,578 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:42,622 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:10:52,665 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:11:13,442 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:11:23,480 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:11:39,180 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:11:49,244 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:11:59,302 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:09,346 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:19,399 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:22,725 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 17:12:22,760 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:29,455 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:39,501 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:49,540 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:12:59,594 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:09,663 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:19,711 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:29,755 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:39,801 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:49,855 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:13:59,903 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:14:09,946 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:14:20,017 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:14:30,065 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:14:40,107 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:14:50,146 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:15:00,191 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:15:10,226 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:15:20,265 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:15:30,350 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:16:58,761 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:08,829 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:18,862 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:28,905 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:38,947 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:49,000 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:17:59,062 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:01,387 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:11,451 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:21,535 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:31,598 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:36,062 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:19:41,846 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:23:50,090 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:00,255 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:10,323 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:20,401 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:30,468 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:40,557 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:24:50,874 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:25:00,924 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:25:11,004 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:25:21,116 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:25:31,214 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:25:41,268 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:26:09,016 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:26:19,209 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:26:29,292 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:26:39,557 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:26:49,827 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:00,693 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:10,883 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:20,988 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:31,141 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:41,322 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:27:51,439 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:28:01,748 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:28:11,916 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:29:20,794 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:29:30,982 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:29:41,107 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:29:51,243 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:30:01,433 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:30:11,559 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:30:21,726 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:30:54,934 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:05,165 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:15,341 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:25,464 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:35,611 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:45,755 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:31:55,873 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:32:05,969 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:32:16,058 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:32:48,020 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:32:58,234 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:33:08,405 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:33:18,612 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 17:33:28,773 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 21:30:30,809 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 21:31:53,212 - bridges.base - INFO - Received task for cline: Reply with exactly: BRIDGE WORKS...
+2026-12-24 21:31:53,219 - bridges.base - WARNING - Organisation memory file not found: /root/ai-workspace/ARTHURCORP_TEAM_MEMORY.md
+2026-12-24 21:31:53,220 - bridges.base - WARNING - Agent memory file not found: /root/ai-workspace/memory/agent-cline.md
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 21:31:55,482 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 21:46:55,573 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 22:05:35,930 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 22:06:01,437 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 22:32:57,277 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 22:33:13,680 - bridges.base - INFO - Received task for cline: Test Cline bridge: just say 'Cline bridge is working' and confirm you can access the memory service ...
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 22:33:18,389 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 22:48:31,393 - bridges.base - INFO - Received task for cline: Hi...
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 22:48:34,576 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 22:57:17,481 - bridges.base - INFO - Received task for cline: Cline - Software Development Specialist. We are upgrading the ARTHURCORP website.
+
+TASK: Design and ...
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 22:57:47,974 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:15:38,035 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 23:17:20,995 - bridges.base - INFO - Received task for cline: Just reply with OK to confirm A2A connectivity works....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 23:17:22,649 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:18:14,253 - bridges.base - INFO - Received task for cline: Just say OK....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 23:18:15,937 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:37:53,838 - bridges.base - INFO - Received task for cline: Say OK to confirm you're working....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 23:37:55,373 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:39:46,798 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 23:39:46,842 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 23:40:38,154 - bridges.base - INFO - Received task for cline: Say hello and confirm you are the cline bridge....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-24 23:40:42,714 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:53:44,895 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-25 09:06:00,426 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-25 09:06:07,396 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:07:11,831 - bridges.base - INFO - Received task for cline: Confirm you are online and list what memory you loaded....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 09:07:19,448 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:03:01,317 - bridges.base - INFO - Received task for cline: Say OK to confirm A2A works....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:03:03,046 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:17:28,743 - bridges.base - INFO - Received task for cline: ARTHURCORP PROJECT IRIS — Task: Control Centre Integration + Health Monitoring
+
+Build Iris integrati...
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:17:59,335 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:19:16,304 - bridges.base - INFO - Received task for cline: Say OK....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:19:17,891 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:21:21,580 - bridges.base - INFO - Received task for cline: Say OK....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:21:23,230 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:22:26,315 - bridges.base - INFO - Received task for cline: Write a Python function that takes a list of numbers and returns the sum of even numbers only. Inclu...
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:22:39,277 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 10:28:54,479 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-25 10:29:07,794 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 10:30:06,546 - bridges.base - INFO - Received task for cline: Confirm online status....
+CLINE: CLI not found, using direct NVIDIA inference
+2026-12-25 10:30:08,443 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -

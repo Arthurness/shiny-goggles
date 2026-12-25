@@ -1,0 +1,22 @@
+2026-12-24 23:38:40,783 - __main__ - INFO - OpenCode server connection verified
+2026-12-24 23:38:40,784 - __main__ - WARNING - NVIDIA_API_KEY not set - direct fallback unavailable
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/opencode-a2a-bridge.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/opencode-a2a-bridge.py", line 264, in main
+    bridge.start()
+    ~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/bridges/base.py", line 235, in start
+    self.server = HTTPServer((self.host, self.port), handler_class)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use

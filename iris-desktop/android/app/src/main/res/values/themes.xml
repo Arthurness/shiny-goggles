@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Iris" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryDark">@color/color_primary_dark</item>
+        <item name="colorSecondary">@color/color_secondary</item>
+        <item name="android:windowBackground">@color/color_background</item>
+    </style>

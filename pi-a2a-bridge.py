@@ -260,7 +260,7 @@ class PiBridge(AgentBridge):
                 env={**os.environ.copy(), "NVIDIA_API_KEY": self.nvidia_api_key},
                 capture_output=True,
                 text=True,
-                timeout=60
+                timeout=15
             )
             
             answer = result.stdout.strip() or result.stderr.strip()

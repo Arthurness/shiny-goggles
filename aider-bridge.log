@@ -1,0 +1,5 @@
+Aider A2A bridge listening on 127.0.0.1:4101
+AIDER: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+AIDER: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+AIDER: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+AIDER: "POST / HTTP/1.1" 200 -

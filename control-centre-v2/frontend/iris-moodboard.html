@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iris — Vroid Mood Board (Cute Professional)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a202c;
+      --ink-soft: #4a5568;
+      --line: #e2e8f0;
+      --bg: #f7fafc;
+      --bg-panel: #ffffff;
+      --accent: #38b2ac;
+      --accent-soft: #e6fffa;
+      --pastel-1: #feb2b2; /* soft red */
+      --pastel-2: #fed7aa; /* soft orange */
+      --pastel-3: #fef3c7; /* soft yellow */
+      --pastel-4: #c6f6d5; /* soft green */
+      --pastel-5: #bee3f8; /* soft blue */
+      --pastel-6: #d8b4fe; /* soft purple */
+      --font-head: 'Outfit', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(26, 32, 44, 0.06);
+    }
+    html, body, #root { height: 100%; }
+    body {
+      font-family: var(--font-head);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--pastel-6), var(--pastel-5));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(126, 52, 196, 0.25);
+    }
+    h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--ink); }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--ink-soft); font-size: 1.1rem; font-weight: 400; }
+    .divider { width: 100%; height: 3px; background: linear-gradient(90deg, var(--pastel-1), var(--pastel-2), var(--pastel-3), var(--pastel-4), var(--pastel-5), var(--pastel-6)); border-radius: 2px; margin: 32px 0; }
+    .section { margin-bottom: 48px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-number {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono);
+    }
+    .section-title { font-size: 1.25rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .section-desc { color: var(--ink-soft); font-size: 0.95rem; margin-top: 6px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.5; }
+    .swatch-row { display: flex; gap: 8px; margin-top: 10px; }
+    .swatch { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08); flex: 1; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+      margin-right: 6px;
+    }
+    .palette-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .palette-swatches { display: grid; grid-template-columns: repeat(6, 1fr); height: 80px; }
+    .palette-swatch { border-right: 1px solid rgba(255,255,255,0.6); }
+    .palette-info { padding: 16px; }
+    .palette-info h3 { font-size: 1rem; margin-bottom: 4px; }
+    .palette-info p { font-size: 0.85rem; color: var(--ink-soft); }
+    .vroid-notes {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+    .vroid-notes b { color: var(--ink); }
+    .vroid-notes .key { color: var(--accent); font-weight: 700; }
+    .mood-row { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+    .mood-text { flex: 1; }
+    .mood-image {
+      width: 220px; height: 260px; border-radius: var(--radius); background: var(--line-soft); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); overflow: hidden; position: relative;
+    }
+    .mood-image::before {
+      content: attr(data-label);
+      text-align: center;
+      padding: 12px;
+      line-height: 1.4;
+    }
+    .inspiration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .inspo-card { height: 160px; border-radius: 12px; background: var(--line-soft); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft); text-align: center; padding: 8px; line-height: 1.4; }
+    .summary-card { background: linear-gradient(135deg, var(--pastel-6) 0%, var(--pastel-5) 100%); color: #4c3a6b; border-radius: var(--radius); padding: 24px; margin-top: 32px; }
+    .summary-card h2 { color: #4c3a6b; font-size: 1.5rem; margin-bottom: 12px; }
+    .summary-card p { color: #5a3a8e; font-size: 1rem; line-height: 1.6; }
+    .summary-card .rainbow-line { width: 100%; height: 3px; background: linear-gradient(90deg, var(--pastel-1), var(--pastel-2), var(--pastel-3), var(--pastel-4), var(--pastel-5), var(--pastel-6)); border-radius: 2px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="name-chip">IRIS · VROID AVATAR · CUTE</div>
+      <div style="flex:1;"></div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft);">ARTHURCORP · Messenger Avatar Design</div>
+    </header>
+
+    <h1>Iris<span>, the Cute Messenger</span></h1>
+    <p class="subtitle">A female Vroid avatar designed to be approachable, soft, and friendly—professional without being stiff.</p>
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-title">Overall Vibe</div>
+      </div>
+      <p class="section-desc">Soft, friendly, and approachable. Think "office favorite who always has snacks and a smile"—cute without being childish, professional without being cold.</p>
+      <div class="mood-row">
+        <div class="mood-text">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 8px;">Keywords</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="tag">Pastel &amp; soft</span>
+            <span class="tag">Cute-professional</span>
+            <span class="tag">Approachable</span>
+            <span class="tag">Messenger</span>
+            <span class="tag">Oversized &amp; cozy</span>
+            <span class="tag">Friendly</span>
+          </div>
+        </div>
+        <div class="mood-image" data-label="Soft morning light<br>rounded features, pastel colors,<br>breathable and cozy"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div class="section-title">Color Palette</div>
+      </div>
+      <p class="section-desc">Soft pastels throughout—nothing harsh or neon. Everything feels gentle and welcoming.</p>
+      <div class="palette-card">
+        <div class="palette-swatches">
+          <div class="palette-swatch" style="background:#ffffff;"></div>
+          <div class="palette-swatch" style="background:#f8fafc;"></div>
+          <div class="palette-swatch" style="background:#38b2ac;"></div>
+          <div class="palette-swatch" style="background:#feb2b2;"></div>
+          <div class="palette-swatch" style="background:#bee3f8;"></div>
+          <div class="palette-swatch" style="background:#c6f6d5;"></div>
+        </div>
+        <div class="palette-info">
+          <h3>Core Colors</div>
+          <p>Slate &amp; white base · Sky blue primary · Rose · Cyan · Lime accents</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div class="section-title">Hair</div>
+      </div>
+      <p class="section-desc">Short, rounded, and soft. Something you'd want to hug.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Base Color</h3>
+          <p>Warm ash-blonde or pale honey—soft, not stark.</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#f5f0e1;"></div>
+            <div class="swatch" style="background:#d6c3a5;"></div>
+            <div class="swatch" style="background:#e2d8c2;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Rainbow Tips</h3>
+          <p>Just the very ends fade into soft pastel: pink → cyan → lime → amber. Gentle, not neon.</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#feb2b2;"></div>
+            <div class="swatch" style="background:#22d3ee;"></div>
+            <div class="swatch" style="background:#a3e635;"></div>
+            <div class="swatch" style="background:#fbbf24;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Style</h3>
+          <p>Rounded chin-length bob with soft bangs. One tiny braid or twist pinned back like a little headband. Cute, not severe.</p>
+          <div class="tag">Vroid: Rounded bob</div>
+          <div class="tag">Vroid: Soft bangs</div>
+          <div class="tag">Vroid: Gradient tips</div>
+          <div class="tag">Vroid: Small braid</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <div class="section-title">Eyes &amp; Face</div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Eye Size</h3>
+          <p>Slightly larger than average—cute but still natural. Big, alert, friendly.</p>
+          <div class="tag">Vroid: Large eyes</div>
+          <div class="tag">Vroid: Soft round shape</div>
+        </div>
+        <div class="card">
+          <h3>Eye Color</h3>
+          <p>Warm honey-brown or soft teal—gentle and welcoming.</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#d97706;"></div>
+            <div class="swatch" style="background:#2dd4bf;"></div>
+            <div class="swatch" style="background:#f1f5f9;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Face</h3>
+          <p>Soft rounded jawline, small nose, slight blush on cheeks. No sharp angles.</p>
+          <div class="tag">Vroid: Round face</div>
+          <div class="tag">Vroid: Soft jawline</div>
+          <div class="tag">Vroid: Rosy blush</div>
+          <div class="tag">Vroid: Small nose</div>
+        </div>
+        <div class="card">
+          <h3>Expression</h3>
+          <p>Default "happy to help"—slight smile, wide curious eyes, head tilt ready.</p>
+          <div class="tag">Vroid: Friendly default</div>
+          <div class="tag">Vroid: Slight smile</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <div class="section-title">Outfit</div>
+      </div>
+      <p class="section-desc">Oversized and cozy. Comfortable enough to nap in, professional enough for work.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Top</h3>
+          <p>Oversized button-up shirt or soft knit cardigan in slate or pale lavender, sleeves rolled up. One rainbow stripe down the sleeve.</p>
+          <div class="tag">Vroid: Oversized shirt</div>
+          <div class="tag">Vroid: Cardigan</div>
+          <div class="tag">Vroid: Rolled sleeves</div>
+          <div class="tag">Vroid: Rainbow stripe</div>
+        </div>
+        <div class="card">
+          <h3>Bottom</h3>
+          <p>High-waisted wide-leg trousers in charcoal, or a pleated mini skirt with big pockets.</p>
+          <div class="tag">Vroid: Wide-leg trousers</div>
+          <div class="tag">Vroid: Pleated skirt</div>
+          <div class="tag">Vroid: Big pockets</div>
+        </div>
+        <div class="card">
+          <h3>Shoes</h3>
+          <p>Chunky white sneakers with a single pastel lace (cyan or rose). Comfy for darting around.</p>
+          <div class="tag">Vroid: Chunky sneakers</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <div class="section-title">Accessories</div>
+      </div>
+      <p class="section-desc">Small, sweet details—nothing bulky or sharp.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Hair Clip</h3>
+          <p>Single small silver wing clip or pastel flower clip on one side.</p>
+          <div class="tag">Vroid: Wing hair clip</div>
+          <div class="tag">Vroid: Flower clip</div>
+        </div>
+        <div class="card">
+          <h3>Necklace</h3>
+          <p>Thin chain with a tiny envelope or heart pendant—messenger duty, but make it cute.</p>
+          <div class="tag">Vroid: Thin chain</div>
+          <div class="tag">Vroid: Tiny pendant</div>
+        </div>
+        <div class="card">
+          <h3>Wrist</h3>
+          <p>Fabric bracelet in rainbow thread, or a soft pastel watch band.</p>
+          <div class="tag">Vroid: Fabric bracelet</div>
+          <div class="tag">Vroid: Pastel watch</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">07</div>
+        <div class="section-title">Vroid Notes</div>
+      </div>
+      <div class="vroid-notes">
+        <p><span class="key">Hair:</span> Rounded chin-length bob (Vroid default or similar), slight wave, gradient-dyed tips (rose → cyan → lime). Avoid sharp angles.</p>
+        <p><span class="key">Eyes:</span> Larger than default, warm honey-brown or soft teal, slight blush on cheeks. Cute but not uncanny.</p>
+        <p><span class="key">Outfit:</span> Oversized button-up or cardigan + wide-leg trousers + chunky sneakers. Pastel palette throughout.</p>
+        <p><span class="key">Accessories:</span> Wing or flower hair clip, thin chain pendant, fabric bracelet. Keep everything small and soft.</p>
+        <p><span class="key">Expressions:</span> Default "happy to help"—slight smile, wide eyes, head tilt. Add blush activation when excited.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="section-number">08</div>
+        <div class="section-title">Inspiration</div>
+      </div>
+      <div class="inspiration-grid">
+        <div class="inspo-card" data-label="Soft pastel rainbow hair tips<br>gentle fade, never neon"></div>
+        <div class="inspo-card" data-label="Oversized pastel shirt<br>cozy, rolled sleeves</div>
+        <div class="inspo-card" data-label="Chunky white sneakers<br>single pastel lace</div>
+        <div class="inspo-card" data-label="Wing or flower hair clip<br>small, asymmetrical</div>
+        <div class="inspo-card" data-label="Honey-brown eyes<br>soft, rounded face</div>
+        <div class="inspo-card" data-label="Tiny envelope pendant<br>cute messenger nod</div>
+      </div>
+    </section>
+
+    <div class="summary-card">
+      <h2>Iris at a Glance</h2>
+      <div class="rainbow-line"></div>
+      <p>A cute female Vroid avatar built for friendliness and clarity. Rounded ash-blonde bob with pastel rainbow tips, honey-brown eyes, oversized utility shirt with chunky sneakers, and a single wing hair clip. She's the friendly face of ARTHURCORP's A2A fleet—approachable, cozy, and always ready to help.</p>
+    </div>
+  </div>
+</body>
+</html>

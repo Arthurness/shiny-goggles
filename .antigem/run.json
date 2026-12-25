@@ -1,0 +1,11 @@
+{
+    "version": "1.0",
+    "configurations": [
+        {
+            "name": "ARTHURCORP Workshop",
+            "type": "terminal",
+            "command": "bash ~/ai-workspace/start-workshop.sh",
+            "isDefault": false
+        }
+    ]
+}

@@ -1,0 +1,1259 @@
+DeepSeek Harness A2A bridge listening on 127.0.0.1:4103
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK HARNESS BRIDGE ERROR: ValueError('Empty task received')
+DEEPSEEK: "POST / HTTP/1.1" 500 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET / HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK HARNESS BRIDGE ERROR: ValueError('Empty task received')
+DEEPSEEK: "POST / HTTP/1.1" 500 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "POST / HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK HARNESS BRIDGE ERROR: ValueError('Empty task received')
+DEEPSEEK: "POST / HTTP/1.1" 500 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "POST / HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "POST / HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 43312)
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 412, in do_GET
+    
+    
+    ...<16 lines>...
+            http_status=401,
+            ^^^^^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 408, in send_json
+    p.get("text", "")
+    ^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /health HTTP/1.1" 404 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK HARNESS BRIDGE ERROR: ValueError('Empty task received')
+DEEPSEEK: "POST / HTTP/1.1" 500 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "POST / HTTP/1.1" 200 -
+DEEPSEEK HARNESS BRIDGE ERROR: BrokenPipeError(32, 'Broken pipe')
+DEEPSEEK: "POST / HTTP/1.1" 500 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 33936)
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 478, in do_POST
+    
+    ...<10 lines>...
+    
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 408, in send_json
+    p.get("text", "")
+    ^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 503, in do_POST
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 407, in send_json
+    prompt = "\n".join(
+    ^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 602, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 606, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50326)
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 412, in do_GET
+    
+    
+    ...<16 lines>...
+            http_status=401,
+            ^^^^^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 408, in send_json
+    p.get("text", "")
+    ^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58078)
+Traceback (most recent call last):
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/http/server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 412, in do_GET
+    
+    
+    ...<16 lines>...
+            http_status=401,
+            ^^^^^^
+  File "/data/user/0/ai.antigem/files/home/ai-workspace/deepseek-a2a-bridge.py", line 408, in send_json
+    p.get("text", "")
+    ^^^^^^^^^^^^^^
+  File "/data/user/0/ai.antigem/files/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+DEEPSEEK: "GET /.well-known/agent-card.json HTTP/1.1" 200 -

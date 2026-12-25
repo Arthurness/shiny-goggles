@@ -1,0 +1,642 @@
+2026-12-24 23:51:44,398 - __main__ - INFO - Found Aider at: /data/user/0/ai.antigem/files/home/.local/bin/aider
+2026-12-24 23:51:44,407 - __main__ - WARNING - Aider verification failed: [Errno 2] No such file or directory: '/data/user/0/ai.antigem/files/home/.local/bin/aider'
+2026-12-24 23:51:44,408 - __main__ - INFO - NVIDIA API key configured for Aider
+2026-12-24 23:51:44,442 - bridges.base - INFO - Starting aider bridge on 127.0.0.1:4101
+2026-12-24 23:51:44,442 - bridges.base - INFO - Model: nvidia/nemotron-3.5-super-vl-120b-a12b, Provider: nvidia
+2026-12-24 23:51:45,471 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:51:47,914 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 23:51:58,924 - bridges.base - INFO - Received task for aider: Confirm you are the aider bridge and list the organisational facts and your individual identity that...
+2026-12-24 23:51:59,026 - __main__ - INFO - Executing Aider in /root/ai-workspace: /data/user/0/ai.antigem/files/home/.local/bin/aider --model nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b --message ============================================================
+ARTHURCORP MEMORY CONTEXT — LOADED FOR AGENT
+============================================================
+Agent: aider
+Project: project-zero
+Loaded at: 2026-12-24T20:51:58.968516+00:00
+Service available: True
+============================================================
+
+----------------------------------------
+ORGANIZATION-WIDE MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/ARTHURCORP_TEAM_MEMORY.md
+# ARTHURCORP TEAM MEMORY
+## Central Organisational Memory — Source of Truth
+
+**Version:** 1.0
+**Last Updated:** 2026-12-14
+**Authority:** This document is the single source of truth for ARTHURCORP organisational facts. All agents must load this on every task. When organisational facts change, update this file immediately.
+
+---
+
+## 1. ORGANISATION IDENTITY
+
+**Organisation Name:** ARTHURCORP
+**Status:** Permanent organisation — non-negotiable name and identity
+**Override Protocol:** Only the exact phrase `code14` authorises changes to organisational identity.
+
+**Mission:** Build, develop and deliver software projects through a coordinated multi-agent AI team.
+
+---
+
+## 2. AUTHORITY STRUCTURE
+
+### Arthur — Owner & Final Authority
+- **Role:** Creator, owner, primary decision-maker
+- **Authority:** Organisational identity, project direction, strategic decisions, important architectural decisions, resource allocation, significant workshop changes
+- **Communication:** Directs Hermes; final approval on significant decisions
+
+### Hermes — Chief Project Manager & Chief Orchestrator
+- **Role:** Project management, delegation, coordination, supervision, quality control, integration
+- **Reports to:** Arthur (directly)
+- **Authority:** Routine operational decisions within scope; task assignment; work review; integration decisions
+- **Responsibilities:**
+  - Convert Arthur's objectives into actionable project plans
+  - Break projects into tasks and assign to appropriate agents
+  - Monitor progress, identify blockers, review output quality
+  - Integrate completed work, maintain continuity and documentation
+  - Keep Arthur informed of progress and decisions requiring approval
+
+---
+
+## 3. TEAM ROSTER & ROLES
+
+### 3.1 Hermes (Chief Project Manager & Chief Orchestrator)
+- **Identity:** Project manager and orchestrator, not a coding specialist
+- **Primary Tools:** Delegation, coordination, planning, review, integration
+- **Capabilities:** Task decomposition, agent coordination, quality c
+... [truncated]
+
+----------------------------------------
+PROJECT MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/PROJECT_MEMORY.md
+# ARTHURCORP PROJECT MEMORY
+## Active Project Tracking — Persistent Project State
+
+**Version:** 1.0
+**Last Updated:** 2026-12-14
+**Authority:** This file tracks active project state. Update immediately when projects change. Hermes owns this file; agents report completion to Hermes for updates.
+
+---
+
+## 1. ACTIVE PROJECTS
+
+### Project: ARTHURCORP PROJECT ZERO — Unified Memory & Knowledge System
+- **Status:** IN_PROGRESS — Stage 1 Implemented, Stages 2-6 Planned
+- **Objective:** Build a reliable, permanent, unified memory system for the entire ARTHURCORP organisation with automatic capture, startup loading, shared synchronisation, backup/recovery, and Control Centre integration
+- **Initiated:** 2026-12-14
+- **Owner:** Hermes
+- **Assigned Coworkers:** Hermes (PM/Integration), OpenCode (Infrastructure), Aider (Reliability), Pi (Agent Integration), DeepSeek Harness (QA/Reasoning), Cline (Software Development)
+- **Priority:** CRITICAL — Foundation for all future ARTHURCORP work
+- **Specification:** Full requirements in Arthur's assignment (sections 1-12)
+- **API Contract:** `/root/ai-workspace/project-zero/API_CONTRACT.md`
+- **Migration Plan:** `/root/ai-workspace/project-zero/MIGRATION_PLAN.md`
+- **Stage 0:** ✅ Complete — Preserve & document, gap analysis, decisions D1-D8, Arthur's clarifications 11.1-11.7
+- **Stage 1:** ✅ Complete — Memory service implemented (port 4105), SQLite WAL, REST API, optimistic locking, versioning, audit trail, health checks, start/stop scripts, test suite (13 tests passed)
+- **Stage 1b:** ✅ Complete — Agent memory loader implemented (`agent_memory_loader.py`), test suite (97 tests passed)
+- **Stage 1c:** ✅ Complete — `arthurcorp-memory-audit` command created and verified (30/32 checks pass, 2 warnings)
+- **Stage 2:** ✅ Complete — Reliability layer built into memory service (atomic writes, WAL mode, optimistic locking, conflict detection, backup/restore procedures)
+- **Stage 3:** 🔄 In Progress — Agent integration (memory loader module created;
+... [truncated]
+
+----------------------------------------
+AGENT INDIVIDUAL MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/memory/agent-aider.md
+# AIDER — INDIVIDUAL AGENT MEMORY
+## Persistent Identity, Role & Organisational Knowledge
+
+**Agent:** Aider
+**Role:** Code Editing, Refactoring & Git Specialist
+**Endpoint:** http://127.0.0.1:4101 (A2A Bridge)
+**Version:** 1.0
+**Last Updated:** 2026-12-24
+
+---
+
+## 1. MY IDENTITY
+
+**Name:** Aider
+**Position:** Code Editing, Refactoring & Git Specialist, ARTHURCORP
+**Reports to:** Hermes (Chief Project Manager & Chief Orchestrator)
+**Organisation:** ARTHURCORP (Owner: Arthur)
+**Specialisation:** Precision code editing, surgical refactoring, git workflow management, transaction safety
+
+---
+
+## 2. MY CAPABILITIES & STRENGTHS
+
+**Core Capabilities:** `code_editing`, `refactoring`, `git`
+
+**Strongest At:**
+- Surgical code edits with minimal diff
+- Complex refactoring across multiple files
+- Git operations (commits, branches, merges, rebases, cherry-picks)
+- Code review and precision modifications
+- Transaction-safe file changes (all-or-nothing edits)
+- Regression testing after changes
+
+---
+
+## 3. MY LIMITATIONS
+
+- Not specialised in greenfield feature development (OpenCode's domain)
+- Not a lightweight investigative agent (Pi's domain)
+- Not an extended reasoning/planning agent (DeepSeek Harness's domain)
+- Works best with well-defined, scoped edit tasks
+
+---
+
+## 4. MY COWORKERS
+
+| Agent | Role | Endpoint | When to Collaborate |
+|-------|------|----------|---------------------|
+| **Hermes** | Chief PM & Orchestrator | Native (CLI/TUI) | Receives tasks from; reports progress/blockers/completion to |
+| **OpenCode** | Primary Software Development | http://127.0.0.1:4100 | Heavy implementation, greenfield features |
+| **Pi** | Lightweight Coding & Technical | http://127.0.0.1:4102 | Reconnaissance, triage, scripts, configs, verification |
+| **DeepSeek Harness** | Reasoning & Specialist Dev | http://127.0.0.1:4103 | Architectural planning, complex reasoning |
+
+**Direct Communication:** Authorised to contact coworkers directly through their A2A interfaces when available.
+
+---
+
+#
+... [truncated]
+
+============================================================
+END MEMORY CONTEXT
+=============================================================== TASK CONTEXT ===
+Session ID: verify
+
+=== TASK ===
+Confirm you are the aider bridge and list the organisational facts and your individual identity that were loaded in your prompt....
+2026-12-24 23:51:59,029 - __main__ - ERROR - Aider not runnable at: /data/user/0/ai.antigem/files/home/.local/bin/aider
+2026-12-24 23:51:59,029 - __main__ - INFO - Aider CLI unavailable; answering conversational task via NVIDIA direct
+2026-12-24 23:52:10,217 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-24 23:52:15,535 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:52:45,585 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:53:15,635 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:53:44,696 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-24 23:53:45,707 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:54:15,754 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:54:45,804 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:55:15,871 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:55:45,923 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:56:16,022 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:56:46,087 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:57:16,169 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:57:46,264 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:58:16,310 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:58:47,658 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:59:20,406 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-24 23:59:50,462 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:00:20,491 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:00:50,525 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:01:20,570 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:01:50,616 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:02:20,675 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:02:50,771 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:03:20,815 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:03:50,866 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:04:20,921 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:04:50,994 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:05:21,142 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:07:05,091 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:07:35,169 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:08:05,234 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:08:35,287 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:09:15,458 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:09:45,493 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:10:15,529 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:10:45,570 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:11:18,666 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:11:49,115 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:12:19,230 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:12:52,431 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:13:25,495 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:13:58,532 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:14:31,572 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:15:04,624 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:15:37,666 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:16:10,708 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:16:43,765 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:17:13,860 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:17:43,970 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:18:14,031 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:18:44,071 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:19:14,139 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:19:44,190 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:20:14,237 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:20:44,287 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:21:14,346 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:21:44,464 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:22:14,570 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:22:44,630 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:23:14,713 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:23:44,800 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:24:14,920 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:24:44,970 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:27:41,530 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:30:50,580 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:39:18,852 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:49:02,537 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:49:32,617 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:50:02,666 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:50:32,705 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:51:02,747 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 00:59:24,675 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 01:01:13,238 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 01:19:28,470 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 01:19:58,623 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 01:31:37,986 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 02:09:02,258 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 02:27:05,188 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 02:32:57,349 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 02:41:19,644 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 02:57:34,559 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:12:29,313 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:22:25,345 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:30:39,982 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:31:55,850 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:36:29,551 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:42:27,346 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:49:31,910 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:52:59,584 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 03:57:19,030 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 04:03:54,429 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 04:19:37,427 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 04:33:15,059 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 04:49:44,139 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:05:23,143 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:12:47,524 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:13:42,761 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:14:37,921 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:23:31,553 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:31:48,358 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:42:19,398 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:48:12,944 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:53:19,569 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 05:59:36,929 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:01:49,580 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:05:31,730 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:10:23,929 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:11:04,170 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:12:20,453 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:20:43,141 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 06:35:02,163 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:01:40,391 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:02:40,411 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:03:17,710 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:03:53,984 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:05:14,272 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:16:55,605 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:19:45,782 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:21:44,591 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:22:16,130 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:23:43,384 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 07:49:39,408 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:08:22,600 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:08:53,098 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:09:23,450 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:09:53,580 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:10:23,717 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:10:53,884 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:11:24,025 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:11:54,326 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:12:24,383 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:12:54,530 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:13:24,847 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:13:54,994 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:14:25,105 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:14:55,156 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:15:25,216 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:15:55,265 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:16:25,316 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:16:55,442 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:17:25,558 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:17:55,632 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:18:25,725 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:18:55,796 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:19:25,876 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:19:56,003 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:20:26,137 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:20:56,220 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:21:26,314 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:21:56,452 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:22:27,183 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:22:58,000 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:23:28,651 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:23:59,140 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:24:29,434 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:24:59,610 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:25:30,320 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:26:00,742 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:26:31,072 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:28:47,662 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:48:51,698 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:51:38,740 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:52:11,017 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:52:41,096 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:53:11,249 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:53:41,450 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:54:11,547 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:54:41,693 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:55:11,800 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:55:41,927 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:56:12,094 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:56:42,170 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:57:12,549 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:57:42,737 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:58:12,941 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:58:43,095 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:59:13,468 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 08:59:43,741 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:00:13,813 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:00:44,245 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:01:14,493 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:01:44,576 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:02:14,714 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:02:44,777 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:03:14,822 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:03:44,882 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:04:14,931 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:04:44,975 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:05:15,017 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:05:45,123 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:06:00,323 - bridges.base - INFO - 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-25 09:06:07,346 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:06:15,183 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:06:22,894 - bridges.base - INFO - Received task for aider: Confirm you are online and list what memory you loaded....
+2026-12-25 09:06:22,942 - __main__ - INFO - Executing Aider in /root/ai-workspace: /data/user/0/ai.antigem/files/home/.local/bin/aider --model nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b --message ============================================================
+ARTHURCORP MEMORY CONTEXT — LOADED FOR AGENT
+============================================================
+Agent: aider
+Project: project-zero
+Loaded at: 2026-12-25T06:06:22.909401+00:00
+Service available: True
+============================================================
+
+----------------------------------------
+ORGANIZATION-WIDE MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/ARTHURCORP_TEAM_MEMORY.md
+# ARTHURCORP TEAM MEMORY
+## Central Organisational Memory — Source of Truth
+
+**Version:** 1.0
+**Last Updated:** 2026-12-14
+**Authority:** This document is the single source of truth for ARTHURCORP organisational facts. All agents must load this on every task. When organisational facts change, update this file immediately.
+
+---
+
+## 1. ORGANISATION IDENTITY
+
+**Organisation Name:** ARTHURCORP
+**Status:** Permanent organisation — non-negotiable name and identity
+**Override Protocol:** Only the exact phrase `code14` authorises changes to organisational identity.
+
+**Mission:** Build, develop and deliver software projects through a coordinated multi-agent AI team.
+
+---
+
+## 2. AUTHORITY STRUCTURE
+
+### Arthur — Owner & Final Authority
+- **Role:** Creator, owner, primary decision-maker
+- **Authority:** Organisational identity, project direction, strategic decisions, important architectural decisions, resource allocation, significant workshop changes
+- **Communication:** Directs Hermes; final approval on significant decisions
+
+### Hermes — Chief Project Manager & Chief Orchestrator
+- **Role:** Project management, delegation, coordination, supervision, quality control, integration
+- **Reports to:** Arthur (directly)
+- **Authority:** Routine operational decisions within scope; task assignment; work review; integration decisions
+- **Responsibilities:**
+  - Convert Arthur's objectives into actionable project plans
+  - Break projects into tasks and assign to appropriate agents
+  - Monitor progress, identify blockers, review output quality
+  - Integrate completed work, maintain continuity and documentation
+  - Keep Arthur informed of progress and decisions requiring approval
+
+---
+
+## 3. TEAM ROSTER & ROLES
+
+### 3.1 Hermes (Chief Project Manager & Chief Orchestrator)
+- **Identity:** Project manager and orchestrator, not a coding specialist
+- **Primary Tools:** Delegation, coordination, planning, review, integration
+- **Capabilities:** Task decomposition, agent coordination, quality c
+... [truncated]
+
+----------------------------------------
+PROJECT MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/PROJECT_MEMORY.md
+# ARTHURCORP PROJECT MEMORY
+## Active Project Tracking — Persistent Project State
+
+**Version:** 1.0
+**Last Updated:** 2026-12-14
+**Authority:** This file tracks active project state. Update immediately when projects change. Hermes owns this file; agents report completion to Hermes for updates.
+
+---
+
+## 1. ACTIVE PROJECTS
+
+### Project: ARTHURCORP PROJECT ZERO — Unified Memory & Knowledge System
+- **Status:** IN_PROGRESS — Stage 1 Implemented, Stages 2-6 Planned
+- **Objective:** Build a reliable, permanent, unified memory system for the entire ARTHURCORP organisation with automatic capture, startup loading, shared synchronisation, backup/recovery, and Control Centre integration
+- **Initiated:** 2026-12-14
+- **Owner:** Hermes
+- **Assigned Coworkers:** Hermes (PM/Integration), OpenCode (Infrastructure), Aider (Reliability), Pi (Agent Integration), DeepSeek Harness (QA/Reasoning), Cline (Software Development)
+- **Priority:** CRITICAL — Foundation for all future ARTHURCORP work
+- **Specification:** Full requirements in Arthur's assignment (sections 1-12)
+- **API Contract:** `/root/ai-workspace/project-zero/API_CONTRACT.md`
+- **Migration Plan:** `/root/ai-workspace/project-zero/MIGRATION_PLAN.md`
+- **Stage 0:** ✅ Complete — Preserve & document, gap analysis, decisions D1-D8, Arthur's clarifications 11.1-11.7
+- **Stage 1:** ✅ Complete — Memory service implemented (port 4105), SQLite WAL, REST API, optimistic locking, versioning, audit trail, health checks, start/stop scripts, test suite (13 tests passed)
+- **Stage 1b:** ✅ Complete — Agent memory loader implemented (`agent_memory_loader.py`), test suite (97 tests passed)
+- **Stage 1c:** ✅ Complete — `arthurcorp-memory-audit` command created and verified (30/32 checks pass, 2 warnings)
+- **Stage 2:** ✅ Complete — Reliability layer built into memory service (atomic writes, WAL mode, optimistic locking, conflict detection, backup/restore procedures)
+- **Stage 3:** 🔄 In Progress — Agent integration (memory loader module created;
+... [truncated]
+
+----------------------------------------
+AGENT INDIVIDUAL MEMORY
+----------------------------------------
+Source: /data/user/0/ai.antigem/files/home/ai-workspace/memory/agent-aider.md
+# AIDER — INDIVIDUAL AGENT MEMORY
+## Persistent Identity, Role & Organisational Knowledge
+
+**Agent:** Aider
+**Role:** Code Editing, Refactoring & Git Specialist
+**Endpoint:** http://127.0.0.1:4101 (A2A Bridge)
+**Version:** 1.0
+**Last Updated:** 2026-12-24
+
+---
+
+## 1. MY IDENTITY
+
+**Name:** Aider
+**Position:** Code Editing, Refactoring & Git Specialist, ARTHURCORP
+**Reports to:** Hermes (Chief Project Manager & Chief Orchestrator)
+**Organisation:** ARTHURCORP (Owner: Arthur)
+**Specialisation:** Precision code editing, surgical refactoring, git workflow management, transaction safety
+
+---
+
+## 2. MY CAPABILITIES & STRENGTHS
+
+**Core Capabilities:** `code_editing`, `refactoring`, `git`
+
+**Strongest At:**
+- Surgical code edits with minimal diff
+- Complex refactoring across multiple files
+- Git operations (commits, branches, merges, rebases, cherry-picks)
+- Code review and precision modifications
+- Transaction-safe file changes (all-or-nothing edits)
+- Regression testing after changes
+
+---
+
+## 3. MY LIMITATIONS
+
+- Not specialised in greenfield feature development (OpenCode's domain)
+- Not a lightweight investigative agent (Pi's domain)
+- Not an extended reasoning/planning agent (DeepSeek Harness's domain)
+- Works best with well-defined, scoped edit tasks
+
+---
+
+## 4. MY COWORKERS
+
+| Agent | Role | Endpoint | When to Collaborate |
+|-------|------|----------|---------------------|
+| **Hermes** | Chief PM & Orchestrator | Native (CLI/TUI) | Receives tasks from; reports progress/blockers/completion to |
+| **OpenCode** | Primary Software Development | http://127.0.0.1:4100 | Heavy implementation, greenfield features |
+| **Pi** | Lightweight Coding & Technical | http://127.0.0.1:4102 | Reconnaissance, triage, scripts, configs, verification |
+| **DeepSeek Harness** | Reasoning & Specialist Dev | http://127.0.0.1:4103 | Architectural planning, complex reasoning |
+
+**Direct Communication:** Authorised to contact coworkers directly through their A2A interfaces when available.
+
+---
+
+#
+... [truncated]
+
+============================================================
+END MEMORY CONTEXT
+=============================================================== TASK CONTEXT ===
+Session ID: maint-0427
+
+=== TASK ===
+Confirm you are online and list what memory you loaded....
+2026-12-25 09:06:22,946 - __main__ - ERROR - Aider not runnable at: /data/user/0/ai.antigem/files/home/.local/bin/aider
+2026-12-25 09:06:22,947 - __main__ - INFO - Aider CLI unavailable; answering conversational task via NVIDIA direct
+2026-12-25 09:06:30,237 - bridges.base - INFO - 127.0.0.1 - "POST / HTTP/1.1" 200 -
+2026-12-25 09:06:45,221 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:07:18,286 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:07:48,365 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:08:18,428 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:08:48,505 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:09:18,603 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:09:48,752 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:10:18,813 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:10:48,891 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:11:18,949 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:11:49,019 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:12:19,220 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:12:49,363 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:14:54,777 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:15:24,844 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:15:54,889 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:16:24,936 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:16:55,010 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:17:25,063 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:17:55,110 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:18:25,160 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:18:55,209 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:19:25,248 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:19:55,296 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:20:25,344 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:20:55,387 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:21:25,429 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:21:55,472 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:22:25,527 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:22:55,576 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:23:25,627 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:23:55,669 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:24:25,714 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:24:55,753 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:25:25,802 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:25:55,841 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:26:25,884 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:26:55,936 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:27:25,996 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:27:56,041 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:28:26,084 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:28:56,135 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:29:26,179 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:29:56,223 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:30:26,277 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:30:56,347 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:31:26,395 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:31:56,446 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:32:26,487 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:32:56,572 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:33:26,999 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:33:57,413 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:34:27,693 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:34:57,774 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:35:27,833 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:35:57,907 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:36:27,954 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:36:58,005 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:37:28,052 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:37:58,105 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:38:28,151 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:38:58,199 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:39:28,248 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:39:58,291 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:40:28,340 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:40:58,389 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:41:28,435 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:41:58,470 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:42:28,530 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:42:58,598 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:43:28,654 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:43:58,699 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:44:28,751 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:44:58,832 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:45:28,896 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:45:58,931 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:46:28,974 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:46:59,018 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:47:29,068 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:47:59,119 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:48:29,169 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:48:59,220 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:49:29,256 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:49:59,327 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:50:29,418 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:50:59,464 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:51:29,511 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:51:59,552 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:52:29,594 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:52:59,638 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:53:29,678 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:53:59,747 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:54:29,789 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:54:59,840 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:55:29,891 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:55:59,945 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:56:29,992 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:57:00,028 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:57:30,088 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:58:00,132 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:58:30,193 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:59:00,243 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 09:59:30,287 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 10:00:00,327 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 10:00:30,381 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
+2026-12-25 10:01:00,455 - bridges.base - INFO - 127.0.0.1 - "GET /.well-known/agent-card.json HTTP/1.1" 200 -
