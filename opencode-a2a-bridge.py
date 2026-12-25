@@ -45,6 +45,17 @@ class OpencodeBridge(AgentBridge):
     NVIDIA_API_BASE = "https://integrate.api.nvidia.com/v1"
     NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
     
+    # Try to load API key from Pi's models.json if env var not set
+    if not NVIDIA_API_KEY:
+        try:
+            import json as _json
+            _models_path = "/data/data/ai.antigem/files/home/.pi/agent/models.json"
+            with open(_models_path, 'r') as _f:
+                _models_data = _json.load(_f)
+            NVIDIA_API_KEY = _models_data.get("providers", {}).get("nvidia", {}).get("apiKey", "")
+        except Exception:
+            pass
+    
     def __init__(self, port: Optional[int] = None, host: str = "127.0.0.1"):
         super().__init__(port, host)
         self.session_id: Optional[str] = None

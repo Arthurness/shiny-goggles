@@ -298,20 +298,33 @@ class ClineBridge(AgentBridge):
                 env["OPENAI_API_KEY"] = api_key
                 env["OPENAI_API_BASE"] = "https://integrate.api.nvidia.com/v1"
 
-                result = subprocess.run(
-                    [
-                        self.cline_path,
-                        "-P", "nvidia",
-                        "-k", api_key,
-                        "-m", "nvidia/nemotron-3.5-super-vl-120b-a12b",
-                        full_prompt,
-                    ],
-                    cwd=WORKSPACE,
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    timeout=900
-                )
+                try:
+                    result = subprocess.run(
+                        [
+                            self.cline_path,
+                            "-P", "nvidia",
+                            "-k", api_key,
+                            "-m", "nvidia/nemotron-3.5-super-vl-120b-a12b",
+                            full_prompt,
+                        ],
+                        cwd=WORKSPACE,
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                        timeout=30  # 30s timeout - CLI must respond quickly or fall back
+                    )
+                except subprocess.TimeoutExpired:
+                    print(f"CLINE: CLI timed out - using direct NVIDIA inference", flush=True)
+                    answer = call_nvidia_directly(full_prompt)
+                    answer = extract_and_apply_memory_updates(answer)
+                    return {
+                        "success": True,
+                        "result": answer,
+                        "agent": self.get_agent_id(),
+                        "model": self.get_model_name(),
+                        "provider": self.get_provider_name(),
+                        "fallback": "cline-cli-timeout",
+                    }
 
                 answer = result.stdout.strip()
                 if not answer:

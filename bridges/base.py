@@ -159,22 +159,28 @@ class AgentBridge(ABC):
         class BridgeHandler(BaseHTTPRequestHandler):
             def do_POST(self):
                 bridge.handle_request(self)
-            
+
             def do_GET(self):
                 if self.path == "/health":
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json")
-                    self.end_headers()
-                    self.wfile.write(json.dumps({
-                        "status": "healthy",
-                        "agent": bridge.get_agent_id(),
-                        "model": bridge.get_model_name(),
-                        "provider": bridge.get_provider_name()
-                    }).encode())
+                    try:
+                        self.send_response(200)
+                        self.send_header("Content-Type", "application/json")
+                        self.end_headers()
+                        self.wfile.write(json.dumps({
+                            "status": "healthy",
+                            "agent": bridge.get_agent_id(),
+                            "model": bridge.get_model_name(),
+                            "provider": bridge.get_provider_name()
+                        }).encode())
+                    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                        pass
                 else:
-                    self.send_response(404)
-                    self.end_headers()
-            
+                    try:
+                        self.send_response(404)
+                        self.end_headers()
+                    except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                        pass
+
             def log_message(self, format, *args):
                 logger.info(f"{self.client_address[0]} - {format % args}")
         
@@ -216,18 +222,25 @@ class AgentBridge(ABC):
     
     def send_json_response(self, handler: BaseHTTPRequestHandler, status: int, data: Dict[str, Any]):
         """Send JSON response."""
-        handler.send_response(status)
-        handler.send_header("Content-Type", "application/json")
-        handler.end_headers()
-        handler.wfile.write(json.dumps(data).encode())
-    
+        try:
+            handler.send_response(status)
+            handler.send_header("Content-Type", "application/json")
+            handler.end_headers()
+            handler.wfile.write(json.dumps(data).encode())
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Client disconnected before we finished writing — not a real error
+            pass
+
     def send_error_response(self, handler: BaseHTTPRequestHandler, status: int, message: str):
         """Send error response."""
-        self.send_json_response(handler, status, {
-            "success": False,
-            "error": message,
-            "agent": self.get_agent_id()
-        })
+        try:
+            self.send_json_response(handler, status, {
+                "success": False,
+                "error": message,
+                "agent": self.get_agent_id()
+            })
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
     
     def start(self):
         """Start the HTTP server."""
@@ -235,7 +248,11 @@ class AgentBridge(ABC):
         self.server = HTTPServer((self.host, self.port), handler_class)
         logger.info(f"Starting {self.get_agent_id()} bridge on {self.host}:{self.port}")
         logger.info(f"Model: {self.get_model_name()}, Provider: {self.get_provider_name()}")
-        self.server.serve_forever()
+        try:
+            self.server.serve_forever()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Client disconnected — not a server error, keep running
+            pass
     
     def stop(self):
         """Stop the HTTP server."""
