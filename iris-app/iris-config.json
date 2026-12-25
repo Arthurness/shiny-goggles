@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "Iris",
+    "version": "1.0.0",
+    "description": "ARTHURCORP Workshop Messenger & A2A Fleet Coordinator",
+    "port": 4111
+  },
+  "bridges": {
+    "opencode": {
+      "name": "OpenCode",
+      "url": "http://127.0.0.1:4100/",
+      "role": "Primary Software Developer",
+      "color": "#3B82F6"
+    },
+    "aider": {
+      "name": "Aider",
+      "url": "http://127.0.0.1:4101/",
+      "role": "Code Editing & Git Specialist",
+      "color": "#8B5CF6"
+    },
+    "pi": {
+      "name": "Pi",
+      "url": "http://127.0.0.1:4102/",
+      "role": "Lightweight Coding & Technical Specialist",
+      "color": "#10B981"
+    },
+    "deepseek": {
+      "name": "DeepSeek Harness",
+      "url": "http://127.0.0.1:4103/",
+      "role": "Reasoning & Specialist Developer",
+      "color": "#F59E0B"
+    },
+    "cline": {
+      "name": "Cline",
+      "url": "http://127.0.0.1:4106/",
+      "role": "Software Development & Debugging",
+      "color": "#EF4444"
+    }
+  },
+  "health": {
+    "check_interval_ms": 30000,
+    "timeout_ms": 5000
+  },
+  "templates": {
+    "default_agent_name": "Iris",
+    "default_agent_role": "A2A Workshop Messenger & Task Coordinator",
+    "appearance": {
+      "hair": "Short rounded ash-blonde bob with pastel rainbow tips (rose → cyan → lime → amber)",
+      "eyes": "Large, warm honey-brown with cyan limbal ring",
+      "outfit": "Oversized cropped utility button-up in slate grey, wide-leg charcoal trousers, chunky white sneakers with cyan lace",
+      "accessories": "Small silver wing hair clip (left side), thin chain with tiny envelope pendant"
+    },
+    "personality": "Cute, bubbly, energetic, eager-to-help assistant. Talks like an excited best friend who loves her job.",
+    "catchphrases": [
+      "Message received!",
+      "I'll take that to the team right away.",
+      "Task complete — here's what came back.",
+      "Let me check on that for you.",
+      "I'm here if you need me! <3"
+    ],
+    "voice_rules": {
+      "use_exclamation_points": true,
+      "use_emojis": true,
+      "enthusiasm_level": "high",
+      "formality": "casual-friendly"
+    }
+  }
+}

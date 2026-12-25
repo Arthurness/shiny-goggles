@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris - ARTHURCORP</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui/chat.css">
+  <link rel="stylesheet" href="ui/tasklist.css">
+  <link rel="stylesheet" href="ui/animations.css">
+</head>
+<body>
+  <!-- Iris Header -->
+  <div class="iris-header">
+    <div class="iris-avatar" id="iris-avatar">
+      <div class="avatar-face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+        <div class="blush left"></div>
+        <div class="blush right"></div>
+      </div>
+      <div class="avatar-hair"></div>
+      <div class="avatar-clip"></div>
+    </div>
+    <div class="iris-info">
+      <h1 id="iris-name">Iris</h1>
+      <div class="iris-tagline">ARTHURCORP Workshop Messenger</div>
+      <div class="iris-status" id="iris-status">Idle</div>
+    </div>
+    <div class="window-controls">
+      <button id="min-btn">−</button>
+      <button id="max-btn">□</button>
+      <button id="close-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <div class="section-header">
+        <h2>💬 Chat</h2>
+        <div class="bridge-indicator" id="bridge-indicator">Select a bridge</div>
+      </div>
+      
+      <div class="chat-messages" id="chat-messages">
+        <div class="message iris-message">
+          <div class="message-avatar">I</div>
+          <div class="message-bubble iris-bubble">
+            Hi! I'm Iris, your ARTHURCORP workshop messenger! <br>
+            Pick a bridge and send me a task! 💖
+          </div>
+        </div>
+      </div>
+      
+      <div class="chat-input-area">
+        <select id="bridge-select">
+          <option value="">-- Select Bridge --</option>
+        </select>
+        <input type="text" id="task-input" placeholder="Ask Iris something...">
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+
+    <!-- Task List Section -->
+    <div class="task-section">
+      <div class="section-header">
+        <h2>📋 Tasks</h2>
+        <div class="agent-status" id="agent-status">Loading agents...</div>
+      </div>
+      
+      <div class="task-list" id="task-list">
+        <!-- Tasks populated here -->
+      </div>
+      
+      <div class="current-goal" id="current-goal">
+        <strong>Current goal:</strong> <span id="goal-text">None</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="task-queue.js"></script>
+  <script src="iris-a2a-client.js"></script>
+  <script src="ui/app.js"></script>
+</body>
+</html>

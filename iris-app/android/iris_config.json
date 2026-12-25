@@ -1,0 +1,32 @@
+{
+  "app": {
+    "name": "Iris",
+    "version": "1.0.0",
+    "package": "com.arthurcorp.iris"
+  },
+  "a2a_bridges": {
+    "base_url": "http://127.0.0.1",
+    "ports": [4100, 4101, 4102, 4103, 4105, 4106],
+    "agents": {
+      "4100": { "id": "opencode", "role": "Software Development" },
+      "4101": { "id": "aider", "role": "Code Editing & Git" },
+      "4102": { "id": "pi", "role": "Lightweight Coding & Technical Specialist" },
+      "4103": { "id": "deepseek-harness", "role": "Reasoning & Specialist Dev" },
+      "4105": { "id": "memory-service", "role": "Memory Service" },
+      "4106": { "id": "cline", "role": "AI Coding Assistant" }
+    },
+    "timeout_ms": 30000,
+    "health_endpoint": "/health"
+  },
+  "storage": {
+    "type": "sqlite",
+    "db_name": "iris.db",
+    "version": 1,
+    "tables": [ "tasks", "messages" ]
+  },
+  "ui": {
+    "theme": "mobile",
+    "orientation": "portrait",
+    "chat_max_history": 100
+  }
+}

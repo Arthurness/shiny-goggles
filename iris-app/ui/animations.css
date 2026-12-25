@@ -1,0 +1,71 @@
+/* Iris Animations - Cute, bubbly, energetic */
+
+@keyframes idle-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  33% { transform: translateY(-6px) scale(1.02); }
+  66% { transform: translateY(-2px) scale(1.01); }
+}
+
+@keyframes task-spin {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.15) rotate(-10deg); }
+  50% { transform: scale(0.95) rotate(10deg); }
+  75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+@keyframes wink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.2); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+/* Idle state - Iris bounces gently */
+#iris-avatar.idle-bounce {
+  animation: idle-bounce 3s ease-in-out infinite;
+}
+
+/* Task in progress - Iris spins excitedly */
+#iris-avatar.task-spin {
+  animation: task-spin 0.8s linear infinite;
+}
+
+/* Task complete - Iris celebrates */
+#iris-avatar.celebrate {
+  animation: celebrate 0.6s ease-in-out;
+}
+
+/* Iris winking periodically */
+#iris-avatar.wink {
+  animation: wink 4s infinite;
+}
+
+/* Message animations */
+.message {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Status badge pulse for running tasks */
+.status-running {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Avatar blink */
+#iris-avatar.blink .eye {
+  animation: wink 4s infinite;
+}

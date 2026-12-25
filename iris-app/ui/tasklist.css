@@ -1,0 +1,20 @@
+/* Task list specific styles */
+.task-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+.task-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-badge {
+  white-space: nowrap;
+}
