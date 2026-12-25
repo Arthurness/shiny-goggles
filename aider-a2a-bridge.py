@@ -9,9 +9,12 @@ Inherits from unified AgentBridge base class.
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Dict, Any, Optional, List
 
@@ -148,7 +151,81 @@ class AiderBridge(AgentBridge):
             logger.info("NVIDIA API key configured for Aider")
         else:
             logger.warning("NVIDIA_API_KEY not set - Aider will not work without API key")
-    
+
+    # ─── Conversational / general A2A handling ──────────────────────────
+
+    _CODE_TASK_KEYWORDS = (
+        "review", "refactor", "edit", "fix", "change", "modify", "rewrite",
+        "code", "git", "commit", "diff", "lint", "bug", "error", "exception",
+        "optimize", "performance", "security", "architecture", "this file",
+        "this code", "this function", "this class", "this module", "these files",
+        "todo", "fixme", "static analysis", "code review", "pull request",
+        "merge", "rebase", "squash", "branch",
+    )
+
+    def _is_code_task(self, task: str) -> bool:
+        """Heuristic: does the task ask for code editing/review rather than chat?"""
+        lower = task.lower()
+        return any(kw in lower for kw in self._CODE_TASK_KEYWORDS)
+
+    def _call_nvidia_directly(self, prompt: str, timeout: int = 40) -> str:
+        """Call NVIDIA API directly when the Aider CLI is unavailable."""
+        key = self.nvidia_api_key
+        if not key:
+            raise RuntimeError("NVIDIA_API_KEY not configured")
+        data = json.dumps({
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": 3000,
+            "temperature": 0.7,
+        }).encode()
+        req = urllib.request.Request(
+            "https://integrate.api.nvidia.com/v1/chat/completions",
+            data=data,
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                result = json.loads(r.read().decode())
+                choices = result.get("choices", [])
+                if choices:
+                    return choices[0].get("message", {}).get("content", "")
+                return ""
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")[:200]
+            raise RuntimeError(f"NVIDIA direct HTTP {e.code}: {body}")
+        except Exception as e:
+            raise RuntimeError(f"NVIDIA direct call failed: {e}")
+
+    def _respond_conversationally(self, task: str, context: Dict[str, Any]) -> Dict[str, Any]:
+        """Answer a conversational/general A2A task directly via NVIDIA + memory."""
+        try:
+            full_prompt = self.build_full_prompt(task, context)
+        except Exception:
+            full_prompt = task
+        try:
+            answer = self._call_nvidia_directly(full_prompt)
+        except Exception as e:
+            # Last-resort static reply without NVIDIA.
+            answer = (
+                "I am the aider bridge (ARTHURCORP Reliability — Code Editing & Git). "
+                f"My A2A endpoint is `http://127.0.0.1:{self.port}`. "
+                "The Aider CLI is unavailable in this environment, so I am operating in "
+                "limited conversational mode. I can still confirm status, memory loading, "
+                "and identity. Direct NVIDIA call failed: "
+                f"{e}. Ask me to confirm memory loading or report status."
+            )
+        return {
+            "success": True,
+            "result": answer,
+            "model": self.MODEL_NAME,
+            "provider": "nvidia-direct",
+            "fallback": "aider-cli-unavailable",
+        }
+
     def get_agent_id(self) -> str:
         return self.AGENT_ID
     
@@ -209,86 +286,93 @@ class AiderBridge(AgentBridge):
         # Build full prompt with memory context (handled by base class)
         full_prompt = self.build_full_prompt(task, context)
         
-        return self._call_aider(full_prompt, context)
+        return self._call_aider(full_prompt, context, original_task=task)
     
-    def _call_aider(self, prompt: str, context: Dict[str, Any]) -> Dict[str, Any]:
-        """Call Aider CLI with the given prompt."""
+    def _call_aider(self, prompt: str, context: Dict[str, Any], original_task: Optional[str] = None) -> Dict[str, Any]:
+        """Call Aider — tries the CLI first, falls back to NVIDIA direct code editing."""
         try:
             # Determine working directory
             repo_path = context.get("repo_path", "/root/ai-workspace")
             if not os.path.exists(repo_path):
                 repo_path = "/root/ai-workspace"
-            
-            # Prepare environment
-            env = os.environ.copy()
-            env["NVIDIA_API_KEY"] = self.nvidia_api_key
-            env["OPENAI_API_KEY"] = self.nvidia_api_key
-            env["OPENAI_API_BASE"] = "https://integrate.api.nvidia.com/v1"
-            env["LD_LIBRARY_PATH"] = "/data/data/ai.antigem/files/usr/lib:" + env.get("LD_LIBRARY_PATH", "")
-            
-            # Build Aider command
-            if self.aider_path.startswith("python"):
-                cmd = self.aider_path.split()
-            else:
-                cmd = [self.aider_path]
-            
-            cmd.extend([
-                "--model", self.AIDER_MODEL,
-                "--message", prompt,
-                "--yes-always",
-                "--no-input",
-                "--no-pretty",
-                "--no-stream",
-                "--dark-mode",
-            ])
-            
-            # Add repo-map if in a git repo
-            if os.path.exists(os.path.join(repo_path, ".git")):
-                cmd.append("--repo-map")
-            
-            logger.info(f"Executing Aider in {repo_path}: {' '.join(cmd[:5])}...")
-            
-            # Execute
+
+            # Try Aider CLI with short timeout (it's broken in this env but try once)
             try:
+                env = os.environ.copy()
+                env["NVIDIA_API_KEY"] = self.nvidia_api_key
+                env["OPENAI_API_KEY"] = self.nvidia_api_key
+                env["OPENAI_API_BASE"] = "https://integrate.api.nvidia.com/v1"
+                env["LD_LIBRARY_PATH"] = "/data/data/ai.antigem/files/usr/lib:" + env.get("LD_LIBRARY_PATH", "")
+
+                if self.aider_path.startswith("python"):
+                    cmd = self.aider_path.split()
+                else:
+                    cmd = [self.aider_path]
+
+                cmd.extend([
+                    "--model", self.AIDER_MODEL,
+                    "--message", prompt,
+                    "--yes-always",
+                    "--no-input",
+                    "--no-pretty",
+                    "--no-stream",
+                    "--dark-mode",
+                ])
+                if os.path.exists(os.path.join(repo_path, ".git")):
+                    cmd.append("--repo-map")
+
                 result = subprocess.run(
                     cmd,
                     cwd=repo_path,
                     env=env,
                     capture_output=True,
                     text=True,
-                    timeout=30  # 30 second timeout - aider CLI hangs in this env
+                    timeout=5,  # 5s — CLI is broken, fail fast
                 )
-            except subprocess.TimeoutExpired:
-                logger.error("Aider CLI timed out - CLI is broken in this environment")
-                return self._fallback_code_review(prompt, context)
-            
-            if result.returncode == 0:
-                # Extract meaningful output
-                output = result.stdout.strip()
-                # Aider outputs to stdout; stderr may have progress info
+                if result.returncode == 0 and result.stdout.strip():
+                    return {
+                        "success": True,
+                        "result": result.stdout.strip(),
+                        "model": self.AIDER_MODEL,
+                        "provider": "aider-nvidia",
+                    }
+            except (subprocess.TimeoutExpired, FileNotFoundError, Exception):
+                pass  # CLI is broken, fall through to NVIDIA direct
+
+            # Fallback: NVIDIA direct code editing (this works in this environment)
+            try:
+                code_system = (
+                    "You are Aider, ARTHURCORP's code editing and refactoring specialist. "
+                    "You edit files precisely, make minimal changes, preserve existing style, "
+                    "and never introduce unrelated modifications. You work with NVIDIA Nemotron. "
+                    "Respond with the edited code or a clear explanation of what was changed. "
+                    "Do not ask questions — just do the edit and report back."
+                )
+                full_prompt = code_system + "\n\nTASK:\n" + prompt
+                answer = self._call_nvidia_directly(full_prompt, timeout=60)
                 return {
                     "success": True,
-                    "result": output,
+                    "result": answer,
                     "model": self.AIDER_MODEL,
-                    "provider": "aider-nvidia"
+                    "provider": "nvidia-direct",
+                    "fallback": "aider-cli-unavailable",
                 }
-            else:
-                error_msg = result.stderr.strip() or result.stdout.strip() or "Unknown error"
-                logger.error(f"Aider failed (exit {result.returncode}): {error_msg}")
-                # Aider CLI is broken in this environment (PIL/libc, hangs) -
-                # fall back to stdlib code review instead of returning an error
-                if "PIL" in error_msg or "ImportError" in error_msg or result.returncode != 0:
-                    logger.info("Falling back to stdlib code review - Aider CLI unavailable")
-                    return self._fallback_code_review(prompt, context)
-                return {"success": False, "error": f"Aider error: {error_msg}"}
-                
-        except subprocess.TimeoutExpired:
-            logger.error("Aider CLI timed out - CLI is broken in this environment")
-            return self._fallback_code_review(prompt, context)
-        except FileNotFoundError:
-            return {"success": False, "error": f"Aider not found at: {self.aider_path}"}
+            except Exception as e:
+                logger.error(f"NVIDIA direct also failed: {e}")
+                # Last resort: static code review
+                return self._fallback_code_review(original_task or "", context)
+
         except Exception as e:
             return {"success": False, "error": f"Aider exception: {str(e)}"}
+
+    def _choose_fallback(self, task: str, prompt: str, context: Dict[str, Any]) -> Dict[str, Any]:
+        """Pick code-review fallback for code tasks, conversational response otherwise."""
+        if self._is_code_task(task):
+            logger.info("Falling back to stdlib code review - Aider CLI unavailable")
+            return self._fallback_code_review(prompt, context)
+        # Conversational/general task: answer directly via NVIDIA + memory.
+        logger.info("Aider CLI unavailable; answering conversational task via NVIDIA direct")
+        return self._respond_conversationally(task, context)
     
     def _fallback_code_review(self, prompt: str, context: Dict[str, Any]) -> Dict[str, Any]:
         """Fallback: Python stdlib-based code review when Aider unavailable."""

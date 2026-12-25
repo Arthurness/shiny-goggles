@@ -420,22 +420,18 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 prompt = "TASK FROM HERMES:\n" + prompt
 
-            # Try DSH first
+            # Try DSH first — if it hangs or fails, go straight to NVIDIA direct
             nvidia_key = get_nvidia_api_key()
             if not nvidia_key:
-                print(f"DSH: No NVIDIA API key, falling back to direct NVIDIA call", flush=True)
-                raise ProviderUnavailableError(
-                    "NVIDIA_API_KEY not available",
-                    http_status=401,
-                    retry_after=None
-                )
-
-            try:
-                answer = invoke_dsh_headless(prompt)
-            except (subprocess.TimeoutExpired, ProviderUnavailableError, Exception) as e:
-                # DSH failed — fall back to direct NVIDIA call
-                print(f"DSH: Failed ({e}), falling back to direct NVIDIA call", flush=True)
+                print(f"DSH: No NVIDIA API key, using direct NVIDIA call", flush=True)
                 answer = call_nvidia_directly(prompt)
+            else:
+                try:
+                    answer = invoke_dsh_headless(prompt)
+                except (subprocess.TimeoutExpired, ProviderUnavailableError, Exception) as e:
+                    # DSH failed — fall back to direct NVIDIA call (this works)
+                    print(f"DSH: Failed ({e}), using direct NVIDIA call", flush=True)
+                    answer = call_nvidia_directly(prompt)
 
             # Process memory updates in the response
             answer = extract_and_apply_memory_updates(answer)
