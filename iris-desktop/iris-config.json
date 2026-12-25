@@ -1,0 +1,19 @@
+{
+  "name": "Iris",
+  "role": "ARTHURCORP Personal Desktop Companion",
+  "temperature": 0.85,
+  "maxTokens": 4000,
+  "desktopControl": true,
+  "androidControl": true,
+  "selfModification": true,
+  "skillDevelopment": true,
+  "avatarPath": "",
+  "animations": {},
+  "bridges": {},
+  "voiceProvider": "local",
+  "voiceId": "",
+  "hotkey": "Ctrl+Alt+I",
+  "autoStart": true,
+  "alwaysOnTop": true,
+  "animationsEnabled": true
+}
