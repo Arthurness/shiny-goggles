@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris - ARTHURCORP Agent</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Iris Floating Window */
+    #iris-window {
+      position: fixed;
+      right: 40px;
+      bottom: 40px;
+      width: 420px;
+      height: 620px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 3px solid #8b5cf6;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #iris-window.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+    }
+
+    /* Iris Header */
+    .iris-header {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .iris-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fde2e4;
+      border: 2px solid #fff;
+      box-shadow: 0 0 15px rgba(255, 154, 162, 0.4);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .iris-avatar.wink .left-eye {
+      transform: scaleY(0.2);
+      transition: transform 0.1s;
+    }
+
+    .iris-info {
+      flex: 1;
+    }
+
+    .iris-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .iris-tagline {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .iris-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #4ade80;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .window-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0f172a;
+    }
+
+    .message {
+      display: flex;
+      gap: 10px;
+      max-width: 85%;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.iris {
+      align-self: flex-start;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #6366f1;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .message-bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      max-width: 280px;
+    }
+
+    .message.iris .message-bubble {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-bottom-left-radius: 4px;
+      color: #e2e8f0;
+    }
+
+    .message.user .message-bubble {
+      background: #6366f1;
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-typing {
+      font-style: italic;
+      opacity: 0.7;
+      font-size: 12px;
+      margin-left: 38px;
+    }
+
+    /* Input Area */
+    .input-area {
+      padding: 16px;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      display: flex;
+      gap: 8px;
+    }
+
+    #task-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background: #020617;
+      color: #e2e8f0;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #task-input:focus {
+      border-color: #6366f1;
+      outline: none;
+    }
+
+    #send-btn {
+      padding: 10px 20px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #send-btn:hover {
+      background: #4f46e5;
+    }
+
+    .task-status {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Bridge Status */
+    .bridge-indicator {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    /* Iris Avatar Animation */
+    @keyframes idle-bounce {
+      0%, 100% { transform: translateY(0); }
+      33% { transform: translateY(-4px); }
+      66% { transform: translateY(-1px); }
+    }
+
+    @keyframes task-spin {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-12deg); }
+      75% { transform: rotate(12deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes celebrate {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15) rotate(-8deg); }
+      50% { transform: scale(0.95) rotate(8deg); }
+      75% { transform: scale(1.08) rotate(-4deg); }
+    }
+
+    #iris-avatar.idle-bounce {
+      animation: idle-bounce 2.5s ease-in-out infinite;
+    }
+
+    #iris-avatar.task-spin {
+      animation: task-spin 0.5s linear infinite;
+    }
+
+    #iris-avatar.celebrate {
+      animation: celebrate 0.4s ease-in-out;
+    }
+
+    /* Window Controls */
+    #drag-handle {
+      -webkit-app-region: drag;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="drag-handle"></div>
+
+  <div id="iris-window" class="window-drag">
+    <div class="iris-header">
+      <div id="iris-avatar" class="iris-avatar idle-bounce">I</div>
+      <div class="iris-info">
+        <div class="iris-name" id="iris-name">Iris</div>
+        <div class="iris-tagline">ARTHURCORP Workshop Messenger</div>
+        <div class="iris-status">
+          <span class="status-dot"></span>
+          <span>Online</span>
+        </div>
+      </div>
+      <div class="window-controls">
+        <button class="window-btn" id="min-btn">−</button>
+        <button class="window-btn" id="hide-btn">✕</button>
+      </div>
+    </div>
+
+    <div class="main-content" style="flex: 1; display: flex; flex-direction: column;">
+      <div class="chat-section" style="flex: 1;">
+        <div class="section-header">
+          <h2 style="font-size: 15px; font-weight: 600; color: #e2e8f0;">Chat</h2>
+          <div class="bridge-indicator" id="bridge-indicator">Bridge: Select one</div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="message iris">
+            <div class="message-avatar">I</div>
+            <div class="message-bubble iris-bubble">
+              Hi! I'm Iris, your ARTHURCORP workshop messenger! 💖<br>
+              Pick a bridge and send me a task — I'll coordinate with my team!
+            </div>
+          </div>
+        </div>
+        <div class="input-area">
+          <select id="bridge-select" style="padding: 8px 12px; border: 1px solid #334155; border-radius: 8px; background: #020617; color: #e2e8f0; font-size: 13px;">
+            <option value="">-- Select Bridge --</option>
+            <option value="opencode">OpenCode (Software Dev)</option>
+            <option value="aider">Aider (Code Editing)</option>
+            <option value="pi">Pi (Lightweight Technical)</option>
+            <option value="deepseek">DeepSeek Harness (Reasoning)</option>
+            <option value="cline">Cline (Software Dev)</option>
+          </select>
+          <input type="text" id="task-input" placeholder="Ask Iris something...">
+          <button id="send-btn" style="padding: 10px 20px; background: #6366f1; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Send</button>
+        </div>
+      </div>
+
+      <div class="task-section" style="padding: 0 16px 16px 16px;">
+        <div class="section-header">
+          <h2 style="font-size: 15px; font-weight: 600; color: #e2e8f0;">Tasks</h2>
+          <div class="bridge-indicator" id="agent-status">Loading bridges...</div>
+        </div>
+        <div class="task-list" id="task-list" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; overflow-y: auto; max-height: 200px;"></div>
+        <div class="current-goal" style="margin-top: 10px; padding: 10px; background: #1e293b; border: 1px solid #334155; border-radius: 10px;">
+          <div style="font-size: 11px; color: #94a3b8;">Current Goal</div>
+          <div id="goal-text" style="font-size: 13px; color: #e2e8f0;">None</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Iris Frontend Logic
+    const bridgeSelect = document.getElementById('bridge-select');
+    const taskInput = document.getElementById('task-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatMessages = document.getElementById('chat-messages');
+    const taskList = document.getElementById('task-list');
+    const goalText = document.getElementById('goal-text');
+    const irisStatus = document.getElementById('iris-status');
+    const irisAvatar = document.getElementById('iris-avatar');
+    const bridgeIndicator = document.getElementById('bridge-indicator');
+    const hideBtn = document.getElementById('hide-btn');
+
+    let currentTask = null;
+
+    // Populate bridges
+    bridgeSelect.innerHTML = '<option value="">-- Select Bridge --</option>';
+    const bridges = [
+      { key: 'opencode', name: 'OpenCode', role: 'Software Dev' },
+      { key: 'aider', name: 'Aider', role: 'Code Editing' },
+      { key: 'pi', name: 'Pi', role: 'Technical Specialist' },
+      { key: 'deepseek', name: 'DeepSeek Harness', role: 'Reasoning' },
+      { key: 'cline', name: 'Cline', role: 'Software Dev' }
+    ];
+    bridges.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.key;
+      opt.textContent = `${b.name} (${b.role})`;
+      bridgeSelect.appendChild(opt);
+    });
+
+    // Hide window
+    hideBtn.addEventListener('click', () => {
+      document.getElementById('iris-window').classList.add('hidden');
+    });
+
+    // Send task
+    sendBtn.addEventListener('click', sendTask);
+    taskInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendTask(); });
+
+    async function sendTask() {
+      const bridgeKey = bridgeSelect.value;
+      const taskText = taskInput.value.trim();
+
+      if (!bridgeKey) {
+        showIrisMessage("Please pick a bridge first! 🙈");
+        return;
+      }
+      if (!taskText) {
+        showIrisMessage("Tell me what to do first! ✍️");
+        return;
+      }
+
+      taskInput.value = '';
+      showUserMessage(taskText);
+
+      // Iris thinking state
+      irisAvatar.className = 'iris-avatar task-spin';
+      irisStatus.textContent = "Working...";
+      showIrisMessage(`Sending to ${bridgeSelect.options[bridgeSelect.selectedIndex].text.split(' ')[0]}... ⏳`);
+
+      try {
+        const response = await fetch('/api/task', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            task: taskText,
+            bridge: bridgeKey
+          })
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showIrisMessage(`Task complete! Here's what ${result.agent} came back with: 🎉\n\n${result.result}`);
+        } else {
+          showIrisMessage(`Oopsie! ${result.error || 'Something went wrong'} Let me try again! 🔄`);
+        }
+      } catch (e) {
+        showIrisMessage(`Oopsie! ${e.message} Let me try that again! 🔄`);
+      }
+
+      irisAvatar.className = 'iris-avatar idle-bounce';
+      irisStatus.textContent = "Idle";
+    }
+
+    function showUserMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'message user';
+      div.innerHTML = '<div class="message-bubble">' + escapeHtml(text) + '</div>';
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showIrisMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'message iris';
+      div.innerHTML = '<div class="message-avatar">I</div><div class="message-bubble iris-bubble">' + escapeHtml(text) + '</div>';
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initialize
+    async function init() {
+      try {
+        const status = await fetch('/api/status').then(r => r.json());
+        irisStatus.textContent = status.status.charAt(0).toUpperCase() + status.status.slice(1);
+        document.getElementById('iris-name').textContent = status.name;
+        document.getElementById('iris-tagline').textContent = status.role;
+
+        // Check bridge health
+        const bridgeStatus = await fetch('/api/desktop/windows').catch(() => ({}));
+      } catch (e) {
+        console.error('Failed to init:', e);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
