@@ -183,7 +183,7 @@ def call_nvidia_directly(prompt: str) -> str:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=15) as r:
             result = json.loads(r.read().decode())
             choices = result.get("choices", [])
             if choices:
@@ -420,18 +420,14 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 prompt = "TASK FROM HERMES:\n" + prompt
 
-            # Try DSH first — if it hangs or fails, go straight to NVIDIA direct
-            nvidia_key = get_nvidia_api_key()
-            if not nvidia_key:
-                print(f"DSH: No NVIDIA API key, using direct NVIDIA call", flush=True)
+            # Skip DSH (hangs in this env) — go straight to NVIDIA direct
+            # If NVIDIA is down too, fall back to stdlib architecture review
+            try:
                 answer = call_nvidia_directly(prompt)
-            else:
-                try:
-                    answer = invoke_dsh_headless(prompt)
-                except (subprocess.TimeoutExpired, ProviderUnavailableError, Exception) as e:
-                    # DSH failed — fall back to direct NVIDIA call (this works)
-                    print(f"DSH: Failed ({e}), using direct NVIDIA call", flush=True)
-                    answer = call_nvidia_directly(prompt)
+            except (ProviderUnavailableError, Exception) as e:
+                # NVIDIA unavailable — fall back to stdlib architecture review
+                print(f"NVIDIA unavailable ({e}), using stdlib architecture review", flush=True)
+                answer = python_architecture_review(prompt, extract_file_paths_from_prompt(prompt))
 
             # Process memory updates in the response
             answer = extract_and_apply_memory_updates(answer)
