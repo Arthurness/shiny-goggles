@@ -1,0 +1,71 @@
+name: Build Iris Desktop Companion
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Build Windows .exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          cd iris-desktop
+          npm install
+
+      - name: Build Windows executable
+        run: |
+          cd iris-desktop
+          npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Iris-Windows-Setup
+          path: iris-desktop/dist/Iris*.exe
+          retention-days: 30
+
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+          channel: 'stable'
+
+      - name: Get Flutter dependencies
+        working-directory: iris-desktop/android
+        run: |
+          flutter pub get
+
+      - name: Build Android APK
+        working-directory: iris-desktop/android
+        run: |
+          flutter build apk --release
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Iris-Android-APK
+          path: iris-desktop/android/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
